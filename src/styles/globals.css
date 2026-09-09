@@ -114,6 +114,19 @@
     box-shadow: 30px 0 60px rgba(255,153,0,.55), inset -24px 0 32px rgba(112,16,0,.45);
   }
 
+  .frontier-orbit-astra .frontier-planet {
+    width: 176px;
+    height: 176px;
+    left: 50%;
+    top: -8px;
+    transform: translateX(-50%);
+    background:
+      radial-gradient(circle at 34% 28%, rgba(255,255,255,.95) 0 2%, transparent 3%),
+      radial-gradient(circle at 62% 66%, rgba(87,245,255,.75) 0 4%, transparent 5%),
+      radial-gradient(circle at 42% 38%, #8edcff 0, #5b63ff 28%, #46209a 56%, #120d2f 82%, #05040c 100%);
+    box-shadow: 0 0 52px rgba(94,119,255,.55), inset -24px -12px 38px rgba(0,0,0,.72);
+  }
+
   .frontier-orbit-terra .frontier-planet {
     width: 180px;
     height: 180px;

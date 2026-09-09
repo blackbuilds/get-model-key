@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { Lang } from '@/lib/shared';
 
 type FrontierModel = {
-  key: 'sol' | 'terra' | 'luna';
+  key: 'astra' | 'sol' | 'terra' | 'luna';
   name: string;
   modelId: string;
   alias?: string;
@@ -15,9 +15,31 @@ type FrontierModel = {
   contextWindow: string;
   knowledgeCutoff: string;
   tools: Record<Lang, string>;
+  reasoningLevels: string[];
 };
 
 const MODELS: FrontierModel[] = [
+  {
+    key: 'astra',
+    name: 'GPT-6 Astra',
+    modelId: 'gpt-6-astra',
+    description: {
+      en: 'OpenAI’s most capable model for hard end-to-end and agentic work.',
+      zh: '面向高难度端到端任务与智能体工作流的最强模型。',
+    },
+    input: '$10.00',
+    cachedInput: '$1.00',
+    cacheWrite: '$12.50',
+    output: '$50.00',
+    maxOutput: '128K tokens',
+    contextWindow: '1.05M',
+    knowledgeCutoff: 'Apr 30, 2026',
+    tools: {
+      en: 'Functions, Web search, File search, Computer use',
+      zh: '函数调用、网页搜索、文件搜索、计算机操作',
+    },
+    reasoningLevels: ['low', 'medium', 'high', 'xhigh', 'max'],
+  },
   {
     key: 'sol',
     name: 'GPT-5.6 Sol',
@@ -27,10 +49,10 @@ const MODELS: FrontierModel[] = [
       en: 'Frontier reasoning and coding for complex professional work.',
       zh: '面向复杂专业任务的前沿推理与编程模型。',
     },
-    input: '$5.00',
-    cachedInput: '$0.50',
-    cacheWrite: '$6.25',
-    output: '$30.00',
+    input: '$4.00',
+    cachedInput: '$0.40',
+    cacheWrite: '$5.00',
+    output: '$20.00',
     maxOutput: '128K tokens',
     contextWindow: '1.05M',
     knowledgeCutoff: 'Feb 16, 2026',
@@ -38,6 +60,7 @@ const MODELS: FrontierModel[] = [
       en: 'Functions, Web search, File search, Computer use',
       zh: '函数调用、网页搜索、文件搜索、计算机操作',
     },
+    reasoningLevels: ['none', 'low', 'medium', 'high', 'xhigh', 'max'],
   },
   {
     key: 'terra',
@@ -58,6 +81,7 @@ const MODELS: FrontierModel[] = [
       en: 'Functions, Web search, File search, Computer use',
       zh: '函数调用、网页搜索、文件搜索、计算机操作',
     },
+    reasoningLevels: ['none', 'low', 'medium', 'high', 'xhigh', 'max'],
   },
   {
     key: 'luna',
@@ -78,14 +102,15 @@ const MODELS: FrontierModel[] = [
       en: 'Functions, Web search, File search, Computer use',
       zh: '函数调用、网页搜索、文件搜索、计算机操作',
     },
+    reasoningLevels: ['none', 'low', 'medium', 'high', 'xhigh', 'max'],
   },
 ];
 
 const COPY = {
   en: {
-    eyebrow: 'OpenAI frontier family',
-    title: 'Three orbits. One model family.',
-    intro: 'Choose Sol for maximum capability, Terra for balance, or Luna for cost-sensitive scale.',
+    eyebrow: 'OpenAI frontier models',
+    title: 'Astra leads the frontier.',
+    intro: 'Choose Astra for the hardest end-to-end work, Sol for a lower-priced flagship, Terra for balance, or Luna for cost-sensitive scale.',
     modelId: 'Model ID',
     alias: 'Alias',
     reasoning: 'Reasoning',
@@ -98,13 +123,13 @@ const COPY = {
     knowledgeCutoff: 'Knowledge cutoff',
     tools: 'Tools',
     unit: 'USD per 1M tokens · Standard · short context',
-    checked: 'Price snapshot checked August 10, 2026. Verify final charges with OpenAI.',
+    checked: 'Price snapshot checked September 9, 2026. Verify final charges with OpenAI.',
     full: 'Explore the complete pricing guide',
   },
   zh: {
-    eyebrow: 'OpenAI 前沿模型家族',
-    title: '三种轨道，同一模型家族',
-    intro: '复杂任务选择 Sol，能力与成本平衡选择 Terra，高并发低成本场景选择 Luna。',
+    eyebrow: 'OpenAI 前沿模型',
+    title: 'Astra 领航前沿模型',
+    intro: '最复杂的端到端任务选择 Astra，较低价格的旗舰能力选择 Sol，平衡场景选择 Terra，高并发低成本场景选择 Luna。',
     modelId: '模型 ID',
     alias: '别名',
     reasoning: '推理强度',
@@ -117,7 +142,7 @@ const COPY = {
     knowledgeCutoff: '知识截止日期',
     tools: '工具能力',
     unit: '美元 / 百万 tokens · Standard · 短上下文',
-    checked: '价格快照核验于 2026 年 8 月 10 日，最终费用请以 OpenAI 为准。',
+    checked: '价格快照核验于 2026 年 9 月 9 日，最终费用请以 OpenAI 为准。',
     full: '查看完整定价指南',
   },
 } as const;
@@ -127,7 +152,7 @@ function ModelOrb({ model }: { model: FrontierModel }) {
     <div className={`frontier-orbit frontier-orbit-${model.key}`} aria-hidden="true">
       <div className="frontier-stars" />
       <div className="frontier-planet" />
-      <span>{model.key === 'sol' ? 'Sol' : model.key === 'terra' ? 'Terra' : 'Luna'}</span>
+      <span>{model.key === 'astra' ? 'Astra' : model.key === 'sol' ? 'Sol' : model.key === 'terra' ? 'Terra' : 'Luna'}</span>
     </div>
   );
 }
@@ -155,7 +180,7 @@ export default function OpenAIFrontierModels({
         </div>
       </div>
 
-      <div className="grid lg:grid-cols-3">
+      <div className="grid md:grid-cols-2 xl:grid-cols-4">
         {MODELS.map((model) => (
           <article key={model.modelId} className="border-b border-white-06 p-5 last:border-b-0 lg:border-r lg:border-b-0 lg:last:border-r-0 md:p-6">
             <ModelOrb model={model} />
@@ -178,7 +203,7 @@ export default function OpenAIFrontierModels({
               <div className="flex items-center justify-between gap-4 py-3">
                 <dt className="text-text-tertiary">{copy.reasoning}</dt>
                 <dd className="flex flex-wrap justify-end gap-1">
-                  {['none', 'low', 'medium', 'high', 'xhigh', 'max'].map((level) => (
+                  {model.reasoningLevels.map((level) => (
                     <span key={level} className="rounded border border-white-08 bg-white-04 px-1.5 py-0.5 font-mono text-[10px] text-text-secondary">{level}</span>
                   ))}
                 </dd>

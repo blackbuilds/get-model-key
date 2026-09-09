@@ -1,0 +1,405 @@
+{
+  "slug": "chatgpt-images-2-5-api-guide",
+  "status": "published",
+  "topic": "api-key-setup",
+  "publishedAt": "2026-09-09",
+  "updatedAt": "2026-09-09",
+  "verification": {
+    "method": "official-sources",
+    "checkedAt": "2026-09-09",
+    "note": {
+      "en": "Model IDs, pricing, availability, features, and code patterns were checked against the OpenAI sources listed below. Get Model Key has not independently run Flare or Sunburst through the API, so output quality and latency claims are attributed to OpenAI and should be verified in your own project.",
+      "zh": "模型 ID、价格、开放范围、功能和代码写法均已对照下方列出的 OpenAI 官方资料核验。Get Model Key 尚未独立调用 Flare 或 Sunburst API，因此图片质量和延迟相关信息均归因于 OpenAI，并应在你自己的项目中再次验证。"
+    }
+  },
+  "readingMinutes": 12,
+  "coverImage": {
+    "en": "/images/guides/chatgpt-images-2-5-api-guide.webp",
+    "zh": "/images/guides/chatgpt-images-2-5-api-guide.webp"
+  },
+  "coverImageAlt": {
+    "en": "OpenAI ChatGPT Images 2.5 cover comparing Flare generation with precise Sunburst image editing",
+    "zh": "OpenAI ChatGPT Images 2.5 封面：对比 Flare 快速生成与 Sunburst 精细编辑"
+  },
+  "primaryCta": {
+    "label": {
+      "en": "Create an OpenAI API key",
+      "zh": "创建 OpenAI API Key"
+    },
+    "href": "https://platform.openai.com/api-keys",
+    "note": {
+      "en": "ChatGPT Images access and API usage are separate. API image generation is billed through your OpenAI Platform project.",
+      "zh": "ChatGPT Images 权限与 API 用量分开计算；API 图片生成费用记入 OpenAI Platform 项目。"
+    }
+  },
+  "title": {
+    "en": "ChatGPT Images 2.5 API Guide: Flare vs Sunburst, Pricing & Code",
+    "zh": "ChatGPT Images 2.5 API 指南：Flare、Sunburst、价格与代码"
+  },
+  "excerpt": {
+    "en": "Understand ChatGPT Images 2.5 and its two API models: GPT-Image-2.5 Flare for fast everyday generation and Sunburst for precision editing. Compare pricing, model IDs, features, and working API examples.",
+    "zh": "了解 ChatGPT Images 2.5 及两个 API 模型：Flare 面向快速日常生成，Sunburst 面向精细编辑。对比价格、模型 ID、功能和调用示例。"
+  },
+  "tags": [
+    "chatgpt images 2.5",
+    "gpt image 2.5",
+    "gpt-image-2.5-flare",
+    "gpt-image-2.5-sunburst",
+    "openai image api",
+    "image 2.5 api pricing"
+  ],
+  "providerSlugs": ["openai"],
+  "pillar": false,
+  "cluster": "openai",
+  "pillarSlug": "openai-api-key-complete-guide",
+  "sections": [
+    {
+      "id": "what-launched",
+      "heading": {
+        "en": "What OpenAI released with Images 2.5",
+        "zh": "OpenAI Images 2.5 发布了什么？"
+      },
+      "paragraphs": {
+        "en": [
+          "OpenAI announced ChatGPT Images 2.5 on September 8, 2026. The product update brings sharper details, more natural lighting and textures, more reliable targeted edits, and better consistency across multiple editing turns. OpenAI says generation latency is reduced by up to 50% compared with Images 2.0.",
+          "The naming matters: ChatGPT Images 2.5 is the experience inside ChatGPT, while developers choose between two API model IDs—gpt-image-2.5-flare and gpt-image-2.5-sunburst. There is no single documented gpt-image-2.5 model ID in the launch materials."
+        ],
+        "zh": [
+          "OpenAI 于 2026 年 9 月 8 日发布 ChatGPT Images 2.5。新版提升了细节、自然光照与材质表现，能更可靠地执行局部修改，并在多轮编辑中维持一致性。OpenAI 表示，相比 Images 2.0，图片生成延迟最多降低 50%。",
+          "名称需要分清：ChatGPT Images 2.5 是 ChatGPT 内的产品体验；开发者调用 API 时需要在 gpt-image-2.5-flare 与 gpt-image-2.5-sunburst 两个模型 ID 之间选择。发布资料没有提供单独的 gpt-image-2.5 通用模型 ID。"
+        ]
+      },
+      "bullets": {
+        "en": [
+          "Product name: ChatGPT Images 2.5",
+          "Fast API model: gpt-image-2.5-flare",
+          "Precision API model: gpt-image-2.5-sunburst",
+          "Release date: September 8, 2026"
+        ],
+        "zh": [
+          "产品名称：ChatGPT Images 2.5",
+          "快速 API 模型：gpt-image-2.5-flare",
+          "精细 API 模型：gpt-image-2.5-sunburst",
+          "发布日期：2026 年 9 月 8 日"
+        ]
+      }
+    },
+    {
+      "id": "flare-vs-sunburst",
+      "heading": {
+        "en": "GPT-Image-2.5 Flare vs Sunburst",
+        "zh": "GPT-Image-2.5 Flare 与 Sunburst 对比"
+      },
+      "paragraphs": {
+        "en": [
+          "Flare is the default choice for most applications. OpenAI positions it as the fastest high-quality model for everyday generation, creator tools, social content, product experiences, visual search, rapid prototyping, and high-volume workloads.",
+          "Sunburst is the premium choice when editing precision matters more than turnaround time. It is designed for production campaign assets, polished product imagery, and workflows where requested changes must preserve the rest of the composition."
+        ],
+        "zh": [
+          "Flare 是大多数应用的默认选择。OpenAI 将它定位为高质量日常生成中速度最快的模型，适合创作者工具、社交内容、产品体验、视觉搜索、快速原型和高调用量业务。",
+          "当编辑精度比响应速度更重要时，选择 Sunburst。它适合生产级广告素材、精修商品图，以及只修改指定内容、同时尽量保持其余构图不变的工作流。"
+        ]
+      },
+      "table": {
+        "headers": {
+          "en": ["Model", "Priority", "Best for", "Snapshot"],
+          "zh": ["模型", "优先目标", "适合场景", "快照 ID"]
+        },
+        "rows": [
+          {
+            "en": [
+              "gpt-image-2.5-flare",
+              "Speed + quality",
+              "Everyday and high-volume generation",
+              "gpt-image-2.5-flare-2026-09-08"
+            ],
+            "zh": [
+              "gpt-image-2.5-flare",
+              "速度与质量",
+              "日常及高调用量生成",
+              "gpt-image-2.5-flare-2026-09-08"
+            ]
+          },
+          {
+            "en": [
+              "gpt-image-2.5-sunburst",
+              "Editing precision",
+              "Premium creative and product editing",
+              "gpt-image-2.5-sunburst-2026-09-08"
+            ],
+            "zh": [
+              "gpt-image-2.5-sunburst",
+              "编辑精度",
+              "高要求创意与商品图编辑",
+              "gpt-image-2.5-sunburst-2026-09-08"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "api-pricing",
+      "heading": {
+        "en": "GPT-Image-2.5 API pricing",
+        "zh": "GPT-Image-2.5 API 价格"
+      },
+      "paragraphs": {
+        "en": [
+          "Both official model pages list the same token rates: $5.00 per million text-input tokens, $1.25 cached text input, $8.00 image input, $2.00 cached image input, and $30.00 image output. Text output is not billed because these models output images.",
+          "Token rates are not a fixed price per picture. Final cost depends on the request, source images, dimensions, quality, and output token usage. OpenAI also notes that the GPT-Image-2 calculator does not estimate GPT-Image-2.5 token consumption, so measure real requests in your usage dashboard before forecasting production spend."
+        ],
+        "zh": [
+          "两个官方模型页给出的 token 单价相同：文本输入每百万 token 5 美元、缓存文本输入 1.25 美元、图片输入 8 美元、缓存图片输入 2 美元、图片输出 30 美元。由于模型输出的是图片，因此没有文本输出费用。",
+          "这些 token 单价不等于每张图片的固定价格。最终费用会受到请求内容、参考图、尺寸、质量和输出 token 用量影响。OpenAI 还说明，GPT-Image-2 价格计算器不能估算 GPT-Image-2.5 的 token 消耗，因此生产预算应基于 Usage 面板中的真实请求测量。"
+        ]
+      },
+      "table": {
+        "caption": {
+          "en": "Token rates shared by Flare and Sunburst, checked September 9, 2026",
+          "zh": "Flare 与 Sunburst 共用的 token 单价，核验于 2026 年 9 月 9 日"
+        },
+        "headers": {
+          "en": ["Token type", "Price per 1M tokens"],
+          "zh": ["Token 类型", "每百万 token 价格"]
+        },
+        "rows": [
+          {
+            "en": ["Text input", "$5.00"],
+            "zh": ["文本输入", "$5.00"]
+          },
+          {
+            "en": ["Cached text input", "$1.25"],
+            "zh": ["缓存文本输入", "$1.25"]
+          },
+          {
+            "en": ["Image input", "$8.00"],
+            "zh": ["图片输入", "$8.00"]
+          },
+          {
+            "en": ["Cached image input", "$2.00"],
+            "zh": ["缓存图片输入", "$2.00"]
+          },
+          {
+            "en": ["Image output", "$30.00"],
+            "zh": ["图片输出", "$30.00"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "first-generation",
+      "heading": {
+        "en": "Generate your first image with Flare",
+        "zh": "使用 Flare 生成第一张图片"
+      },
+      "paragraphs": {
+        "en": [
+          "Create an OpenAI API key, keep it in the OPENAI_API_KEY environment variable, and start with Flare. The model supports low, medium, high, xhigh, max, and auto quality settings. Use auto while evaluating unless your workflow has a clear latency or fidelity target.",
+          "The example writes the returned base64 image to a local PNG file. Keep API calls on your server; exposing the key in frontend JavaScript lets anyone spend against your account."
+        ],
+        "zh": [
+          "创建 OpenAI API Key 并保存到 OPENAI_API_KEY 环境变量，然后从 Flare 开始测试。模型支持 low、medium、high、xhigh、max 与 auto 质量设置；如果还没有明确的延迟或画质目标，评测阶段先使用 auto。",
+          "下面的示例把返回的 base64 图片写入本地 PNG 文件。API 调用必须放在服务端，若把 Key 暴露在前端 JavaScript 中，任何人都可能盗用你的额度。"
+        ]
+      },
+      "codeBlocks": [
+        {
+          "language": "python",
+          "code": "from openai import OpenAI\nimport base64\n\nclient = OpenAI()\nresult = client.images.generate(\n    model=\"gpt-image-2.5-flare\",\n    prompt=\"A clean editorial product photo of a translucent blue desk lamp\",\n    size=\"1536x1024\",\n    quality=\"auto\",\n)\n\nimage_bytes = base64.b64decode(result.data[0].b64_json)\nwith open(\"flare-output.png\", \"wb\") as image_file:\n    image_file.write(image_bytes)",
+          "caption": {
+            "en": "Python image-generation example using the Flare model ID.",
+            "zh": "使用 Flare 模型 ID 的 Python 图片生成示例。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "precision-editing",
+      "heading": {
+        "en": "Use Sunburst for precision editing",
+        "zh": "使用 Sunburst 进行精细编辑"
+      },
+      "paragraphs": {
+        "en": [
+          "Sunburst accepts text and image input and is designed to preserve subjects, composition, and visual identity across targeted edits. State both the requested change and the invariants that must remain untouched. A vague prompt such as 'make it better' gives the model no reliable edit boundary.",
+          "For repeatable production output, pin the dated snapshot and keep your prompt, source asset, quality, and output settings in an evaluation fixture. Compare both visual quality and the number of manual corrections required."
+        ],
+        "zh": [
+          "Sunburst 接受文本和图片输入，重点是在局部修改时保留主体、构图和视觉特征。提示词既要写清楚修改目标，也要列出不能改变的内容。“优化一下”这类模糊指令无法给模型提供可靠的编辑边界。",
+          "需要可重复的生产输出时，可以固定日期快照，并把提示词、源图片、质量和输出设置保存到评测用例。评估时不仅比较画质，也要记录完成一张图需要多少次人工修正。"
+        ]
+      },
+      "codeBlocks": [
+        {
+          "language": "python",
+          "code": "from openai import OpenAI\nimport base64\n\nclient = OpenAI()\nwith open(\"product.png\", \"rb\") as source_image:\n    result = client.images.edit(\n        model=\"gpt-image-2.5-sunburst-2026-09-08\",\n        image=source_image,\n        prompt=(\n            \"Replace only the background with a warm studio gradient. \"\n            \"Keep the product, label, proportions, camera angle, and shadows unchanged.\"\n        ),\n        quality=\"high\",\n    )\n\nwith open(\"sunburst-edit.png\", \"wb\") as output_file:\n    output_file.write(base64.b64decode(result.data[0].b64_json))",
+          "caption": {
+            "en": "Precision-edit example using the dated Sunburst snapshot.",
+            "zh": "使用 Sunburst 日期快照的精细编辑示例。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "chatgpt-features",
+      "heading": {
+        "en": "What is new inside ChatGPT Images 2.5?",
+        "zh": "ChatGPT Images 2.5 新增了什么？"
+      },
+      "paragraphs": {
+        "en": [
+          "Images 2.5 is rolling out across ChatGPT, ChatGPT Work, and Codex on desktop, mobile, and web. Inside ChatGPT, Sketch lets you draw a visual reference, templates provide starting formats such as flyers and product photos, comments target edits to a specific part of an image, and shared prompts let other people recreate an idea with their own details.",
+          "Those ChatGPT interface features are not the same as API parameters. The API exposes generation and editing models; your application must build its own canvas, comments, version history, storage, and collaboration layer."
+        ],
+        "zh": [
+          "Images 2.5 正在 ChatGPT、ChatGPT Work 与 Codex 的桌面端、移动端和网页端开放。ChatGPT 内的 Sketch 可以手绘参考，模板提供海报和商品图等常见起点，图片评论可以指定修改区域，提示词分享则方便他人用自己的素材复现创意。",
+          "这些 ChatGPT 界面功能并不等同于 API 参数。API 提供生成和编辑模型，但画布、评论、版本历史、文件存储和协作功能需要应用自行实现。"
+        ]
+      }
+    },
+    {
+      "id": "prompting-and-evaluation",
+      "heading": {
+        "en": "Prompting and evaluation checklist",
+        "zh": "提示词与评测清单"
+      },
+      "paragraphs": {
+        "en": [
+          "Structure prompts around subject, environment, composition, lighting, materials, exact text, and constraints. For edits, explicitly repeat what must not change. When text accuracy matters, put the exact copy in quotation marks and validate the rendered result instead of assuming it is correct.",
+          "Evaluate on your own asset set. Track prompt success rate, edit preservation, text accuracy, identity consistency where permitted, latency, token cost, and human correction time. Flare and Sunburst have the same listed token rates, so model selection should focus on workflow results rather than a presumed price difference."
+        ],
+        "zh": [
+          "提示词可以按主体、环境、构图、光线、材质、准确文字和限制条件组织。做编辑时，要明确重复哪些部分不能改变；如果图片中的文字必须准确，把原文放在引号中，并对生成结果进行人工或程序校验。",
+          "使用自己的素材集评测，记录提示成功率、编辑保留度、文字准确率、允许场景下的身份一致性、延迟、token 成本和人工修正时间。Flare 与 Sunburst 当前公布的 token 单价相同，因此选型重点应是工作流效果，而不是假定二者存在价格差。"
+        ]
+      },
+      "bullets": {
+        "en": [
+          "Use Flare as the default baseline",
+          "Use Sunburst when edit precision reduces costly rework",
+          "Pin dated snapshots for repeatable production evaluations",
+          "Keep API keys server-side and set project spending limits",
+          "Preserve C2PA metadata where your delivery pipeline allows it"
+        ],
+        "zh": [
+          "默认先用 Flare 建立基线",
+          "精细编辑能显著减少返工时再使用 Sunburst",
+          "需要可重复评测时固定日期快照",
+          "API Key 只放服务端，并设置项目消费上限",
+          "交付链路允许时保留 C2PA 元数据"
+        ]
+      }
+    },
+    {
+      "id": "safety-and-provenance",
+      "heading": {
+        "en": "Safety, provenance, and production controls",
+        "zh": "安全、内容来源与生产控制"
+      },
+      "paragraphs": {
+        "en": [
+          "OpenAI says Images 2.5 continues to use prompt and image safety checks, C2PA metadata, and invisible watermarking. Do not remove provenance metadata merely to make generated media appear human-made, and do not assume these controls replace your own moderation or rights review.",
+          "For production, record the model ID, snapshot, prompt version, source-asset rights, user consent, and moderation outcome. Require human approval for public campaigns, sensitive edits, identity-related work, and any output that could be mistaken for documentary evidence."
+        ],
+        "zh": [
+          "OpenAI 表示 Images 2.5 延续了提示词与图片安全检查、C2PA 元数据和不可见水印。不要为了把生成内容伪装成人工作品而主动移除来源信息，也不要把平台保护措施当作自身内容审核与版权检查的替代品。",
+          "生产环境应记录模型 ID、快照、提示词版本、源素材权利、用户授权和审核结果。公开广告、敏感编辑、身份相关内容，以及可能被误认为纪实证据的图片，都应保留人工批准。"
+        ]
+      }
+    }
+  ],
+  "faq": [
+    {
+      "question": {
+        "en": "What are the GPT-Image-2.5 API model IDs?",
+        "zh": "GPT-Image-2.5 的 API 模型 ID 是什么？"
+      },
+      "answer": {
+        "en": "Use gpt-image-2.5-flare for fast everyday generation or gpt-image-2.5-sunburst for precision editing. Dated snapshots ending in 2026-09-08 are also available.",
+        "zh": "快速日常生成使用 gpt-image-2.5-flare，精细编辑使用 gpt-image-2.5-sunburst；两者也提供以 2026-09-08 结尾的日期快照。"
+      }
+    },
+    {
+      "question": {
+        "en": "Is ChatGPT Images 2.5 the same as GPT-Image-2.5?",
+        "zh": "ChatGPT Images 2.5 和 GPT-Image-2.5 是一回事吗？"
+      },
+      "answer": {
+        "en": "They belong to the same release, but the names refer to different surfaces. ChatGPT Images 2.5 is the ChatGPT product experience; the API exposes Flare and Sunburst model IDs.",
+        "zh": "它们属于同一次发布，但指向不同产品层。ChatGPT Images 2.5 是 ChatGPT 内的体验，API 则提供 Flare 与 Sunburst 两个模型 ID。"
+      }
+    },
+    {
+      "question": {
+        "en": "Should I use Flare or Sunburst?",
+        "zh": "应该选择 Flare 还是 Sunburst？"
+      },
+      "answer": {
+        "en": "Start with Flare for most generation workloads. Test Sunburst when preserving exact details across edits is more important than speed.",
+        "zh": "大多数生成任务先使用 Flare；当跨轮编辑中准确保留细节比速度更重要时，再测试 Sunburst。"
+      }
+    },
+    {
+      "question": {
+        "en": "How much does GPT-Image-2.5 cost per image?",
+        "zh": "GPT-Image-2.5 每张图片多少钱？"
+      },
+      "answer": {
+        "en": "There is no single fixed per-image price in the official model pages. Cost depends on text input, image input, output tokens, dimensions, quality, and the request. Measure representative calls in your API usage dashboard.",
+        "zh": "官方模型页没有给出统一的单图固定价。费用取决于文本输入、图片输入、输出 token、尺寸、质量和具体请求，应在 API Usage 面板中测量代表性调用。"
+      }
+    },
+    {
+      "question": {
+        "en": "Is Images 2.5 available in ChatGPT?",
+        "zh": "ChatGPT 中可以使用 Images 2.5 吗？"
+      },
+      "answer": {
+        "en": "OpenAI says it is rolling out to ChatGPT, ChatGPT Work, and Codex users across all tiers on desktop, mobile, and web. Feature visibility can still vary during rollout.",
+        "zh": "OpenAI 表示它正在向所有层级的 ChatGPT、ChatGPT Work 和 Codex 用户开放，覆盖桌面端、移动端与网页端；分批开放期间，不同账号看到功能的时间可能不同。"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "Introducing ChatGPT Images 2.5",
+      "url": "https://openai.com/index/introducing-chatgpt-images-2-5/",
+      "site": "OpenAI",
+      "checkedAt": "2026-09-09"
+    },
+    {
+      "label": "GPT-Image-2.5 Flare model reference",
+      "url": "https://developers.openai.com/api/docs/models/gpt-image-2.5-flare",
+      "site": "OpenAI Developers",
+      "checkedAt": "2026-09-09"
+    },
+    {
+      "label": "GPT-Image-2.5 Sunburst model reference",
+      "url": "https://developers.openai.com/api/docs/models/gpt-image-2.5-sunburst",
+      "site": "OpenAI Developers",
+      "checkedAt": "2026-09-09"
+    },
+    {
+      "label": "OpenAI image generation guide",
+      "url": "https://developers.openai.com/api/docs/guides/image-generation",
+      "site": "OpenAI Developers",
+      "checkedAt": "2026-09-09"
+    },
+    {
+      "label": "Images in ChatGPT",
+      "url": "https://help.openai.com/en/articles/11084440-images-in-chatgpt",
+      "site": "OpenAI Help Center",
+      "checkedAt": "2026-09-09"
+    }
+  ],
+  "seo": {
+    "title": {
+      "en": "ChatGPT Images 2.5 API: Flare vs Sunburst | Get Model Key",
+      "zh": "ChatGPT Images 2.5 API：Flare、Sunburst 与价格 | Get Model Key"
+    },
+    "description": {
+      "en": "ChatGPT Images 2.5 API guide: compare GPT-Image-2.5 Flare and Sunburst model IDs, token pricing, features, generation and editing code, and availability.",
+      "zh": "ChatGPT Images 2.5 API 指南：对比 Flare 与 Sunburst 模型 ID、token 价格、功能、生成与编辑代码和开放范围。"
+    }
+  }
+}

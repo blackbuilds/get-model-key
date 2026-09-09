@@ -14,8 +14,8 @@
       "zh": "创始人 & 编辑"
     },
     "bio": {
-      "en": "Full-stack developer and AI integration specialist. Has configured and tested API integrations with 20+ AI model providers including OpenAI, Anthropic, Google, DeepSeek, and more. Every guide on this site is based on hands-on testing with real API keys.",
-      "zh": "全栈开发者，AI 集成方向。已实际配置并测试过 20+ AI 模型供应商的 API 集成，包括 OpenAI、Anthropic、Google、DeepSeek 等。本站每篇指南都基于真实 API Key 的亲手测试。"
+      "en": "Full-stack developer and AI integration specialist with experience configuring and testing API integrations across more than 20 AI model providers. New and updated guides distinguish hands-on API testing from information checked against cited official sources.",
+      "zh": "全栈开发者，专注 AI 集成，拥有配置和测试 20 多家 AI 模型供应商 API 的经验。新发布和更新后的指南会区分 API 实测与基于所列官方资料的信息核验。"
     },
     "experience": {
       "en": "8+ years building web applications, 3+ years integrating LLM APIs in production",
@@ -27,7 +27,7 @@
   },
   "foundedDate": "2026-06",
   "editorialProcess": {
-    "en": "Every guide follows a hands-on testing protocol: we register a real account, generate an actual API key, write and run test code, and document the entire process. We re-verify all information at least once per quarter and update guides when providers change their APIs, pricing, or dashboards.",
-    "zh": "每篇指南都遵循实测流程：注册真实账号、生成实际 API Key、编写并运行测试代码、记录全过程。我们至少每季度重新验证一次所有信息，并在供应商更改 API、定价或控制台时更新指南。"
+    "en": "We start with primary provider documentation and cite sources and check dates. When model access is available, we run API requests and label the guide as hands-on tested. When independent access is unavailable, new and updated guides are labeled as official-sources checked and state that limitation. Guides are revised when providers change their APIs, pricing, or dashboards.",
+    "zh": "我们优先查阅供应商官方资料，并列出来源和核验日期。能够获得模型权限时，我们会实际运行 API 请求并标注为“API 实测验证”；无法独立访问时，新发布和更新后的指南会标注为“已核验官方资料”并明确说明限制。供应商调整 API、价格或控制台后，我们会更新相关指南。"
   }
 }

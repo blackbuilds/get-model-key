@@ -1,0 +1,438 @@
+{
+  "slug": "gpt-6-astra-api-guide",
+  "status": "published",
+  "topic": "api-key-setup",
+  "publishedAt": "2026-09-09",
+  "updatedAt": "2026-09-09",
+  "verification": {
+    "method": "official-sources",
+    "checkedAt": "2026-09-09",
+    "note": {
+      "en": "Model IDs, pricing, availability, specifications, and code patterns were checked against the OpenAI sources listed below. Get Model Key has not independently run GPT-6 Astra through the API, so the examples should be verified in your own project before production use.",
+      "zh": "模型 ID、价格、开放范围、规格和代码写法均已对照下方列出的 OpenAI 官方资料核验。Get Model Key 尚未独立调用 GPT-6 Astra API，请在用于生产环境前先在自己的项目中验证示例。"
+    }
+  },
+  "readingMinutes": 13,
+  "coverImage": {
+    "en": "/images/guides/gpt-6-astra-api-guide.webp",
+    "zh": "/images/guides/gpt-6-astra-api-guide.webp"
+  },
+  "coverImageAlt": {
+    "en": "OpenAI GPT-6 Astra cover showing an AI core coordinating code, research, browser, document, and computer workflows",
+    "zh": "OpenAI GPT-6 Astra 封面：AI 核心协调代码、研究、浏览器、文档与计算机工作流"
+  },
+  "primaryCta": {
+    "label": {
+      "en": "Create an OpenAI API key",
+      "zh": "创建 OpenAI API Key"
+    },
+    "href": "https://platform.openai.com/api-keys",
+    "note": {
+      "en": "API access is billed separately from ChatGPT subscriptions. GPT-6 Astra is not supported on the API Free tier.",
+      "zh": "API 与 ChatGPT 订阅分开计费；GPT-6 Astra 不支持 API Free 层级。"
+    }
+  },
+  "title": {
+    "en": "GPT-6 Astra API Guide: Pricing, Model ID, Context & Migration",
+    "zh": "GPT-6 Astra API 指南：价格、模型 ID、上下文与迁移"
+  },
+  "excerpt": {
+    "en": "Use GPT-6 Astra through the OpenAI API with the correct model ID. Check pricing, the 1.05M-token context window, supported tools, reasoning settings, and migration changes before production rollout.",
+    "zh": "使用正确的模型 ID 调用 GPT-6 Astra，了解价格、105 万 token 上下文、工具能力、推理强度，以及上线前需要处理的迁移变化。"
+  },
+  "tags": [
+    "gpt-6 astra",
+    "gpt-6 astra api",
+    "gpt-6 astra pricing",
+    "gpt-6 astra model id",
+    "openai api",
+    "gpt-6 api key"
+  ],
+  "providerSlugs": ["openai"],
+  "pillar": false,
+  "cluster": "openai",
+  "pillarSlug": "openai-api-key-complete-guide",
+  "sections": [
+    {
+      "id": "release-and-availability",
+      "heading": {
+        "en": "What is GPT-6 Astra and when was it released?",
+        "zh": "GPT-6 Astra 是什么？什么时候发布？"
+      },
+      "paragraphs": {
+        "en": [
+          "OpenAI announced GPT-6 Astra on September 3, 2026. It is the company's flagship model for difficult end-to-end work across reasoning, coding, research, computer use, and document creation. The API model ID is gpt-6-astra.",
+          "Availability is rolling out in phases across ChatGPT plans and the API. An API key does not guarantee immediate model access: your organization, usage tier, region, and rollout status still apply. Check the model list returned to your project before treating access as production-ready."
+        ],
+        "zh": [
+          "OpenAI 于 2026 年 9 月 3 日发布 GPT-6 Astra。它是面向高难度端到端任务的旗舰模型，重点覆盖推理、编程、研究、计算机操作和文档制作。API 模型 ID 为 gpt-6-astra。",
+          "ChatGPT 与 API 都采用分阶段开放。拥有 API Key 不等于账号已经获得模型权限，实际可用性仍取决于组织、用量层级、地区和开放进度。正式上线前，应先确认项目的模型列表中已经出现该模型。"
+        ]
+      },
+      "bullets": {
+        "en": [
+          "Release date: September 3, 2026",
+          "API model ID: gpt-6-astra",
+          "Best fit: complex, multi-step professional and agentic work",
+          "API Free tier: not supported"
+        ],
+        "zh": [
+          "发布日期：2026 年 9 月 3 日",
+          "API 模型 ID：gpt-6-astra",
+          "适合场景：复杂、多步骤的专业任务与智能体工作流",
+          "API Free 层级：不支持"
+        ]
+      }
+    },
+    {
+      "id": "specifications",
+      "heading": {
+        "en": "GPT-6 Astra specifications at a glance",
+        "zh": "GPT-6 Astra 规格速览"
+      },
+      "paragraphs": {
+        "en": [
+          "Astra accepts text and image input and returns text. It provides a 1,050,000-token context window, up to 128,000 output tokens, and an April 30, 2026 knowledge cutoff. Audio and video input are not supported by the model itself.",
+          "The Responses API is the recommended interface for tool-based applications. Astra supports streaming, function calling, Structured Outputs, web search, file search, image generation, code interpreter, hosted shell, computer use, apply patch, and skills through supported API tools."
+        ],
+        "zh": [
+          "Astra 支持文本和图片输入，输出文本；上下文窗口为 1,050,000 token，最大输出为 128,000 token，知识截止日期为 2026 年 4 月 30 日。模型本身不支持音频和视频输入。",
+          "需要调用工具的应用优先使用 Responses API。Astra 可配合流式输出、函数调用、Structured Outputs、网页搜索、文件搜索、图片生成、代码解释器、托管 Shell、计算机操作、apply patch 和 skills 等能力。"
+        ]
+      },
+      "table": {
+        "caption": {
+          "en": "Official GPT-6 Astra model specifications checked September 9, 2026",
+          "zh": "GPT-6 Astra 官方规格，核验于 2026 年 9 月 9 日"
+        },
+        "headers": {
+          "en": ["Item", "GPT-6 Astra"],
+          "zh": ["项目", "GPT-6 Astra"]
+        },
+        "rows": [
+          {
+            "en": ["Model ID", "gpt-6-astra"],
+            "zh": ["模型 ID", "gpt-6-astra"]
+          },
+          {
+            "en": ["Context window", "1,050,000 tokens"],
+            "zh": ["上下文窗口", "1,050,000 token"]
+          },
+          {
+            "en": ["Maximum output", "128,000 tokens"],
+            "zh": ["最大输出", "128,000 token"]
+          },
+          {
+            "en": ["Knowledge cutoff", "April 30, 2026"],
+            "zh": ["知识截止日期", "2026 年 4 月 30 日"]
+          },
+          {
+            "en": ["Reasoning effort", "low, medium, high, xhigh, max"],
+            "zh": ["推理强度", "low、medium、high、xhigh、max"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "api-pricing",
+      "heading": {
+        "en": "GPT-6 Astra API pricing",
+        "zh": "GPT-6 Astra API 价格"
+      },
+      "paragraphs": {
+        "en": [
+          "Standard API pricing is $10.00 per million input tokens, $1.00 per million cached input tokens, $12.50 per million cache-write tokens, and $50.00 per million output tokens. These rates exclude separate tool-call charges.",
+          "Prompts longer than 272K input tokens use long-context pricing for the full request: input and cache rates are multiplied by 2, while output is multiplied by 1.5. Batch and Flex are priced at 50% of Standard; Fast mode is 2 times the applicable Standard rate. Always verify the live invoice rules on OpenAI's pricing page."
+        ],
+        "zh": [
+          "Standard API 价格为：输入每百万 token 10 美元、缓存输入 1 美元、缓存写入 12.50 美元、输出 50 美元。网页搜索、计算机操作等工具调用可能另行收费。",
+          "当输入超过 272K token 时，整个请求按长上下文规则计费：输入与缓存价格乘以 2，输出价格乘以 1.5。Batch 与 Flex 为 Standard 的 50%，Fast 模式为对应 Standard 价格的 2 倍。最终账单规则请以 OpenAI 官方价格页为准。"
+        ]
+      },
+      "table": {
+        "headers": {
+          "en": ["Token type", "Standard price per 1M tokens"],
+          "zh": ["Token 类型", "Standard 每百万 token 价格"]
+        },
+        "rows": [
+          {
+            "en": ["Input", "$10.00"],
+            "zh": ["输入", "$10.00"]
+          },
+          {
+            "en": ["Cached input", "$1.00"],
+            "zh": ["缓存输入", "$1.00"]
+          },
+          {
+            "en": ["Cache writes", "$12.50"],
+            "zh": ["缓存写入", "$12.50"]
+          },
+          {
+            "en": ["Output", "$50.00"],
+            "zh": ["输出", "$50.00"]
+          }
+        ]
+      },
+      "cta": {
+        "label": {
+          "en": "Compare current OpenAI API prices",
+          "zh": "对比当前 OpenAI API 价格"
+        },
+        "href": "/guides/openai-api-pricing/",
+        "note": {
+          "en": "See Astra alongside GPT-5.6 Sol, Terra, and Luna.",
+          "zh": "对比 Astra 与 GPT-5.6 Sol、Terra、Luna。"
+        }
+      }
+    },
+    {
+      "id": "first-api-call",
+      "heading": {
+        "en": "Make your first GPT-6 Astra API request",
+        "zh": "发起第一次 GPT-6 Astra API 请求"
+      },
+      "paragraphs": {
+        "en": [
+          "Create a key on the OpenAI Platform, store it in the OPENAI_API_KEY environment variable, and use the Responses API. Never place a production key in browser code or a public repository.",
+          "Start with low or medium reasoning effort for routine work, then measure quality and cost before moving to high, xhigh, or max. Astra does not support the none reasoning setting."
+        ],
+        "zh": [
+          "先在 OpenAI Platform 创建密钥并保存到 OPENAI_API_KEY 环境变量，再通过 Responses API 调用。不要把生产密钥放进浏览器代码或公开仓库。",
+          "普通任务可以先从 low 或 medium 开始，根据质量和成本测试再提高到 high、xhigh 或 max。Astra 不支持 none 推理强度。"
+        ]
+      },
+      "codeBlocks": [
+        {
+          "language": "python",
+          "code": "from openai import OpenAI\n\nclient = OpenAI()\nresponse = client.responses.create(\n    model=\"gpt-6-astra\",\n    input=\"Review this deployment plan and identify the three highest risks.\",\n    reasoning={\"effort\": \"medium\"},\n)\n\nprint(response.output_text)",
+          "caption": {
+            "en": "Python example using the recommended Responses API.",
+            "zh": "使用推荐的 Responses API 的 Python 示例。"
+          }
+        },
+        {
+          "language": "typescript",
+          "code": "import OpenAI from \"openai\";\n\nconst openai = new OpenAI();\nconst response = await openai.responses.create({\n  model: \"gpt-6-astra\",\n  input: \"Review this deployment plan and identify the three highest risks.\",\n  reasoning: { effort: \"medium\" },\n});\n\nconsole.log(response.output_text);",
+          "caption": {
+            "en": "TypeScript example. The SDK reads OPENAI_API_KEY from the environment.",
+            "zh": "TypeScript 示例。SDK 会从环境变量读取 OPENAI_API_KEY。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "astra-vs-gpt-5-6",
+      "heading": {
+        "en": "GPT-6 Astra vs GPT-5.6 Sol, Terra, and Luna",
+        "zh": "GPT-6 Astra 与 GPT-5.6 Sol、Terra、Luna 怎么选？"
+      },
+      "paragraphs": {
+        "en": [
+          "Choose Astra when task completion quality matters more than per-token price: long agent trajectories, computer workflows, complex research, demanding coding, and professional documents. GPT-5.6 Sol remains a lower-priced flagship option, Terra balances capability and cost, and Luna is designed for high-volume cost-sensitive work.",
+          "Do not choose from benchmark headlines alone. Build a representative evaluation set and compare successful-task cost, latency, tool-call reliability, and human review time. A model with a higher token rate can still cost less per completed task if it needs fewer retries or fewer output tokens."
+        ],
+        "zh": [
+          "当任务完成质量比 token 单价更重要时，优先测试 Astra，例如长链路智能体、计算机工作流、复杂研究、高难度编程和专业文档。GPT-5.6 Sol 是价格更低的旗舰选择，Terra 平衡能力与成本，Luna 则适合高调用量、成本敏感的任务。",
+          "不要只看榜单决定生产模型。应使用自己的真实任务集，对比成功任务成本、延迟、工具调用稳定性和人工复核时间。单价更高的模型如果能减少重试和冗余输出，单次成功任务的总成本仍可能更低。"
+        ]
+      },
+      "table": {
+        "headers": {
+          "en": ["Model", "Input / output per 1M", "Best starting point"],
+          "zh": ["模型", "每百万输入 / 输出", "优先场景"]
+        },
+        "rows": [
+          {
+            "en": [
+              "GPT-6 Astra",
+              "$10 / $50",
+              "Hard end-to-end and agentic work"
+            ],
+            "zh": ["GPT-6 Astra", "$10 / $50", "高难度端到端任务与智能体"]
+          },
+          {
+            "en": [
+              "GPT-5.6 Sol",
+              "$4 / $20",
+              "Flagship quality at a lower token rate"
+            ],
+            "zh": ["GPT-5.6 Sol", "$4 / $20", "更低单价的旗舰能力"]
+          },
+          {
+            "en": [
+              "GPT-5.6 Terra",
+              "$2 / $12",
+              "Balanced production workloads"
+            ],
+            "zh": ["GPT-5.6 Terra", "$2 / $12", "能力与成本平衡的生产负载"]
+          },
+          {
+            "en": [
+              "GPT-5.6 Luna",
+              "$0.20 / $1.20",
+              "High-volume, cost-sensitive tasks"
+            ],
+            "zh": ["GPT-5.6 Luna", "$0.20 / $1.20", "高调用量、成本敏感任务"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "new-agent-features",
+      "heading": {
+        "en": "New agent features: async tools and mid-turn steering",
+        "zh": "智能体新能力：异步工具与中途调整指令"
+      },
+      "paragraphs": {
+        "en": [
+          "Async tool calling allows Astra to continue reasoning or handle independent work while a slow tool runs. Your application still executes the tool and must return the result using the original call ID. Use it only where work is genuinely independent; otherwise you can create race conditions or use stale assumptions.",
+          "With a WebSocket connection, mid-turn steering lets a user add a correction or new requirement without restarting the whole task. Configuration-update items can also change reasoning effort during a conversation while preserving cache-friendly prompt prefixes."
+        ],
+        "zh": [
+          "异步工具调用允许 Astra 在慢速工具运行时继续推理或处理互不依赖的工作。工具仍由应用执行，并需要使用原始 call ID 回传结果。只有真正独立的工作才适合异步，否则可能产生竞态或继续使用过时假设。",
+          "使用 WebSocket 时，中途调整指令可以在不重启整个任务的情况下加入修正或新要求。configuration_update 项还可以在对话过程中改变推理强度，同时保留有利于缓存命中的提示词前缀。"
+        ]
+      }
+    },
+    {
+      "id": "migration-checklist",
+      "heading": {
+        "en": "Migration checklist for GPT-6 Astra",
+        "zh": "迁移到 GPT-6 Astra 的检查清单"
+      },
+      "paragraphs": {
+        "en": [
+          "Changing only the model string is not enough for a reliable migration. OpenAI recommends the Responses API for tool calling. Remove unsupported sampling fields such as temperature, top_p, and top_logprobs, and replace none or minimal reasoning with low.",
+          "Re-run safety, latency, cost, and tool-use evaluations before changing production traffic. If your prompts rely on implicit behavior, make task boundaries and stopping conditions explicit. Astra follows repository skills and instruction files closely, so audit files such as AGENTS.md before granting computer or shell access."
+        ],
+        "zh": [
+          "稳定迁移不能只替换模型字符串。工具调用应优先使用 Responses API；移除 temperature、top_p、top_logprobs 等不支持的采样参数，并把 none 或 minimal 推理强度改为 low。",
+          "切换生产流量前，重新执行安全、延迟、成本和工具使用评测。如果旧提示词依赖模型自行猜测，应明确任务边界和停止条件。Astra 会更严格地读取仓库中的 skills 与指令文件，因此在开放计算机或 Shell 权限前还要审查 AGENTS.md 等文件。"
+        ]
+      },
+      "bullets": {
+        "en": [
+          "Use gpt-6-astra and prefer the Responses API",
+          "Replace none or minimal reasoning effort with low",
+          "Remove unsupported sampling and log-probability parameters",
+          "Test long-context cost above 272K input tokens",
+          "Audit tool permissions, skills, and repository instructions",
+          "Keep a GPT-5.6 fallback until production evaluations pass"
+        ],
+        "zh": [
+          "使用 gpt-6-astra，并优先采用 Responses API",
+          "把 none 或 minimal 推理强度改为 low",
+          "移除不支持的采样与 log-probability 参数",
+          "单独测试超过 272K 输入时的长上下文成本",
+          "审查工具权限、skills 与仓库指令文件",
+          "生产评测通过前保留 GPT-5.6 回退方案"
+        ]
+      }
+    },
+    {
+      "id": "benchmarks-and-safety",
+      "heading": {
+        "en": "Benchmarks and safety limits",
+        "zh": "官方测试与安全限制"
+      },
+      "paragraphs": {
+        "en": [
+          "OpenAI reports 59.3% on Agents' Last Exam, 72.6% on OSWorld 2.0, 92.7% on ScreenSpot-Pro, and 41.4% on AutomationBench. These figures describe controlled evaluations, not a guarantee for your application, and some comparisons use different harnesses or unavailable third-party scores.",
+          "OpenAI classifies Astra at the Critical cybersecurity capability level under its Preparedness Framework and applies stronger deployment safeguards. Use the model only for authorized work, keep human review around high-impact actions, apply least-privilege tool permissions, and log complete task trajectories."
+        ],
+        "zh": [
+          "OpenAI 公布的成绩包括 Agents' Last Exam 59.3%、OSWorld 2.0 72.6%、ScreenSpot-Pro 92.7% 和 AutomationBench 41.4%。这些数据来自受控测试，不代表你的业务效果；部分对比还可能使用不同工具框架，或缺少第三方模型成绩。",
+          "OpenAI 按 Preparedness Framework 将 Astra 的网络安全能力划为 Critical，并为部署增加了更严格的保护。使用时必须限定在获得授权的工作中；高影响操作保留人工复核，工具权限遵循最小化原则，并记录完整任务轨迹。"
+        ]
+      }
+    }
+  ],
+  "faq": [
+    {
+      "question": {
+        "en": "What is the GPT-6 Astra API model ID?",
+        "zh": "GPT-6 Astra 的 API 模型 ID 是什么？"
+      },
+      "answer": {
+        "en": "Use gpt-6-astra. Confirm that the model is available to your organization before routing production traffic.",
+        "zh": "使用 gpt-6-astra。切换生产流量前，请先确认你的组织已经获得该模型权限。"
+      }
+    },
+    {
+      "question": {
+        "en": "How much does GPT-6 Astra cost?",
+        "zh": "GPT-6 Astra 多少钱？"
+      },
+      "answer": {
+        "en": "Standard API rates are $10 per million input tokens, $1 cached input, $12.50 cache writes, and $50 output. Long-context, tools, Batch, Flex, and Fast pricing can change the final cost.",
+        "zh": "Standard API 每百万 token 输入 $10、缓存输入 $1、缓存写入 $12.50、输出 $50；长上下文、工具、Batch、Flex 和 Fast 会改变最终费用。"
+      }
+    },
+    {
+      "question": {
+        "en": "Is GPT-6 Astra available on the API Free tier?",
+        "zh": "API Free 层级可以使用 GPT-6 Astra 吗？"
+      },
+      "answer": {
+        "en": "No. The official model page lists the Free API tier as unsupported. ChatGPT plan availability and API billing are separate.",
+        "zh": "不可以。官方模型页标注 API Free 层级不支持。ChatGPT 套餐权限与 API 计费是两套系统。"
+      }
+    },
+    {
+      "question": {
+        "en": "Does GPT-6 Astra support temperature?",
+        "zh": "GPT-6 Astra 支持 temperature 吗？"
+      },
+      "answer": {
+        "en": "OpenAI's migration guidance says to remove temperature, top_p, and top_logprobs. Control reasoning with reasoning.effort instead.",
+        "zh": "OpenAI 迁移指南要求移除 temperature、top_p 和 top_logprobs，改用 reasoning.effort 控制推理强度。"
+      }
+    },
+    {
+      "question": {
+        "en": "Should every application migrate from GPT-5.6 to Astra?",
+        "zh": "所有应用都应该从 GPT-5.6 迁移到 Astra 吗？"
+      },
+      "answer": {
+        "en": "No. Astra targets the hardest end-to-end work and has higher token rates. Evaluate it against GPT-5.6 Sol, Terra, and Luna on your own quality, latency, and successful-task cost targets.",
+        "zh": "不一定。Astra 面向最复杂的端到端任务，token 单价也更高。应基于自己的质量、延迟和成功任务成本，与 GPT-5.6 Sol、Terra、Luna 实测比较。"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "GPT-6 Astra: A new generation of intelligence",
+      "url": "https://openai.com/index/gpt-6-astra/",
+      "site": "OpenAI",
+      "checkedAt": "2026-09-09"
+    },
+    {
+      "label": "GPT-6 Astra model reference",
+      "url": "https://developers.openai.com/api/docs/models/gpt-6-astra",
+      "site": "OpenAI Developers",
+      "checkedAt": "2026-09-09"
+    },
+    {
+      "label": "GPT-6 Astra model guidance and migration",
+      "url": "https://developers.openai.com/api/docs/guides/latest-model",
+      "site": "OpenAI Developers",
+      "checkedAt": "2026-09-09"
+    },
+    {
+      "label": "GPT-6 Astra safety overview",
+      "url": "https://openai.com/index/safety-overview-gpt-6-astra/",
+      "site": "OpenAI",
+      "checkedAt": "2026-09-09"
+    }
+  ],
+  "seo": {
+    "title": {
+      "en": "GPT-6 Astra API: Pricing & Model ID (2026) | Get Model Key",
+      "zh": "GPT-6 Astra API 指南：价格、模型 ID 与迁移（2026）| Get Model Key"
+    },
+    "description": {
+      "en": "GPT-6 Astra API guide with model ID, $10/$50 pricing, 1.05M context, reasoning settings, Python and TypeScript examples, availability, and migration steps.",
+      "zh": "GPT-6 Astra API 完整指南：模型 ID、$10/$50 价格、105 万上下文、推理设置、Python 与 TypeScript 示例、开放范围和迁移步骤。"
+    }
+  }
+}
