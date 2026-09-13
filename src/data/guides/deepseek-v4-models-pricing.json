@@ -3,16 +3,30 @@
   "status": "published",
   "topic": "comparison",
   "publishedAt": "2026-08-10",
-  "updatedAt": "2026-08-21",
+  "updatedAt": "2026-09-13",
   "readingMinutes": 9,
   "pillar": false,
   "cluster": "deepseek",
   "pillarSlug": "deepseek-api-key-complete-guide",
-  "title": {"en": "DeepSeek V4 Flash vs V4 Pro: Models & API Pricing", "zh": "DeepSeek V4 Flash 与 V4 Pro：模型能力和 API 价格"},
-  "excerpt": {"en": "Compare official DeepSeek V4 Flash and V4 Pro pricing after the August 2026 rate update, including peak vs idle rates, cache pricing, 1M context, 384K output, API compatibility, and concurrency limits.", "zh": "对比 DeepSeek 2026 年 8 月调价后的 V4 Flash 与 V4 Pro 官方价格，包含高峰/空闲费率、缓存价格、1M 上下文、384K 输出、API 兼容性和并发限制。"},
+  "title": {"en": "DeepSeek V4 Flash vs V4 Pro: August 2026 Pricing Archive", "zh": "DeepSeek V4 Flash 与 V4 Pro：2026 年 8 月价格存档"},
+  "excerpt": {"en": "Archived August 2026 comparison of DeepSeek V4 Flash and V4 Pro pricing. Both routes are being replaced by V4.1 Flash; use the current V4.1 guide for new API decisions.", "zh": "DeepSeek V4 Flash 与 V4 Pro 的 2026 年 8 月价格存档。两条路由正被 V4.1 Flash 取代，新的 API 决策请查看 V4.1 指南。"},
   "tags": ["deepseek", "v4", "pricing", "models"],
   "providerSlugs": ["deepseek"],
   "sections": [
+    {
+      "id": "archived-status",
+      "heading": {"en": "Archived: V4.1 Flash replaced these routes", "zh": "存档说明：这些路由正被 V4.1 Flash 取代"},
+      "paragraphs": {
+        "en": [
+          "This page preserves the August 21, 2026 V4 Flash and V4 Pro price snapshot. It is no longer the current buying guide. DeepSeek released V4.1 Flash on September 10 under the canonical deepseek-flash model ID; the old Flash aliases now route to it.",
+          "DeepSeek says deepseek-v4-pro will route to V4.1 Flash from September 14 at 04:00 UTC and use Flash pricing until V4.1 Pro launches. Read [[guide:deepseek-v4-1-flash-api-guide|the current DeepSeek V4.1 Flash API guide]] for live prices, benchmarks, and migration steps."
+        ],
+        "zh": [
+          "本页保留 2026 年 8 月 21 日的 V4 Flash 与 V4 Pro 价格快照，不再作为当前选型指南。DeepSeek 已于 9 月 10 日发布 V4.1 Flash，官方模型 ID 为 deepseek-flash；旧 Flash 名称现已路由到新模型。",
+          "DeepSeek 表示，deepseek-v4-pro 将从 9 月 14 日 04:00 UTC 起路由到 V4.1 Flash，并按 Flash 价格计费，直到 V4.1 Pro 发布。当前价格、跑分和迁移步骤请查看[[guide:deepseek-v4-1-flash-api-guide|DeepSeek V4.1 Flash API 指南]]。"
+        ]
+      }
+    },
     {
       "id": "model-overview",
       "heading": {"en": "DeepSeek V4 Flash and V4 Pro Overview", "zh": "DeepSeek V4 Flash 与 V4 Pro 概览"},
@@ -139,7 +153,7 @@
     {"label": "DeepSeek API Introduction", "url": "https://api-docs.deepseek.com/zh-cn/", "site": "DeepSeek API Docs", "checkedAt": "2026-08-21"}
   ],
   "seo": {
-    "title": {"en": "DeepSeek V4 Flash vs Pro Pricing & Models | Get Model Key", "zh": "DeepSeek V4 Flash vs Pro 模型与价格 | Get Model Key"},
-    "description": {"en": "Official DeepSeek V4 Flash and V4 Pro price snapshot after the August 2026 update, with peak vs idle rates, cache pricing, 1M context, 384K output, API features and concurrency limits.", "zh": "DeepSeek 2026 年 8 月调价后的 V4 Flash 与 V4 Pro 官方价格快照，包含高峰/空闲费率、缓存价格、1M 上下文、384K 输出、API 功能和并发限制。"}
+    "title": {"en": "DeepSeek V4 Flash vs Pro: August 2026 Price Archive", "zh": "DeepSeek V4 Flash vs Pro：2026 年 8 月价格存档"},
+    "description": {"en": "Archived August 2026 DeepSeek V4 Flash and V4 Pro pricing. See the linked V4.1 Flash guide for the current model ID, prices, and migration date.", "zh": "DeepSeek V4 Flash 与 V4 Pro 的 2026 年 8 月价格存档。当前模型 ID、价格与迁移时间请查看文中链接的 V4.1 Flash 指南。"}
   }
 }

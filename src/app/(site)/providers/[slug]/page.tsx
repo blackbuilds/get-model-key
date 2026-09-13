@@ -9,7 +9,6 @@ import ProviderLogo from '@/components/providers/ProviderLogo';
 import ProviderContentSections from '@/components/providers/ProviderContentSections';
 import OpenAIFrontierModels from '@/components/providers/OpenAIFrontierModels';
 import GoogleGeminiModels from '@/components/providers/GoogleGeminiModels';
-import DeepSeekV4Models from '@/components/providers/DeepSeekV4Models';
 import ClaudeModelFamily from '@/components/providers/ClaudeModelFamily';
 import { getActiveOffers, getAllProviders, getProviderBySlug, getSiteConfig } from '@/lib/providers';
 import { getGuidesByProviderSlug } from '@/lib/guides';
@@ -149,7 +148,6 @@ export default async function ProviderPage({ params }: Props) {
 
             {provider.slug === 'openai' ? <OpenAIFrontierModels lang="en" compact /> : null}
             {provider.slug === 'google' ? <GoogleGeminiModels lang="en" compact /> : null}
-            {provider.slug === 'deepseek' ? <DeepSeekV4Models lang="en" compact /> : null}
             {provider.slug === 'anthropic' ? <ClaudeModelFamily lang="en" compact /> : null}
 
             <Card variant="emphasis">

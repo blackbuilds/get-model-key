@@ -1,0 +1,415 @@
+{
+  "slug": "deepseek-v4-1-flash-api-guide",
+  "status": "published",
+  "topic": "comparison",
+  "publishedAt": "2026-09-13",
+  "updatedAt": "2026-09-13",
+  "verification": {
+    "method": "official-sources",
+    "checkedAt": "2026-09-13",
+    "note": {
+      "en": "Release details, model IDs, architecture, pricing, migration dates, and benchmark settings were checked against DeepSeek's announcement, API documentation, technical report, and model card. Benchmark results are vendor-reported; Get Model Key has not independently benchmarked the model.",
+      "zh": "发布日期、模型 ID、架构、价格、迁移时间和评测设置均已对照 DeepSeek 官方公告、API 文档、技术报告与模型卡核验。文中跑分来自厂商测试，Get Model Key 尚未独立复测。"
+    }
+  },
+  "readingMinutes": 11,
+  "primaryCta": {
+    "label": {
+      "en": "Create a DeepSeek API key",
+      "zh": "创建 DeepSeek API Key"
+    },
+    "href": "https://platform.deepseek.com/api_keys",
+    "note": {
+      "en": "Use the canonical model ID deepseek-flash for new integrations. Verify live pricing before moving production traffic.",
+      "zh": "新接入建议使用官方模型 ID deepseek-flash；迁移生产流量前请再次核对实时价格。"
+    }
+  },
+  "title": {
+    "en": "DeepSeek V4.1 Flash API Guide: Pricing, Benchmarks & Migration",
+    "zh": "DeepSeek V4.1 Flash 发布：API 价格、跑分与迁移指南"
+  },
+  "excerpt": {
+    "en": "DeepSeek V4.1 Flash adds native vision, a 1M-token context window, lower API rates, and a new cache-efficient architecture. See what changes for V4 Flash and V4 Pro users before the September 14 routing switch.",
+    "zh": "DeepSeek V4.1 Flash 带来原生视觉、100 万 token 上下文、更低 API 价格和更省缓存的新架构。本文说明 V4 Flash 与 V4 Pro 用户在 9 月 14 日路由切换前需要处理什么。"
+  },
+  "tags": [
+    "deepseek v4.1 flash",
+    "deepseek flash api",
+    "deepseek v4.1 pricing",
+    "deepseek api",
+    "deepseek benchmark",
+    "deepseek v4 pro migration"
+  ],
+  "providerSlugs": ["deepseek"],
+  "pillar": false,
+  "cluster": "deepseek",
+  "pillarSlug": "deepseek-api-key-complete-guide",
+  "sections": [
+    {
+      "id": "release-overview",
+      "heading": {
+        "en": "What DeepSeek released on September 10",
+        "zh": "9 月 10 日发布了什么"
+      },
+      "paragraphs": {
+        "en": [
+          "DeepSeek released V4.1 Flash on September 10, 2026. It is a new multimodal Mixture-of-Experts model rather than another V4 Flash post-training update. The model accepts text and images, supports contexts up to one million tokens, and is available through the DeepSeek API under the canonical ID deepseek-flash.",
+          "The release changes existing integrations too. The retired deepseek-v4-flash and deepseek-v4-flash-vision-exp names temporarily route to V4.1 Flash. At 04:00 UTC on September 14, 2026 (12:00 Beijing time), deepseek-v4-pro will also route to V4.1 Flash and use Flash pricing until V4.1 Pro launches. DeepSeek has not announced a V4.1 Pro release date."
+        ],
+        "zh": [
+          "DeepSeek 于 2026 年 9 月 10 日发布 V4.1 Flash。它不是给 V4 Flash 再做一次后训练，而是一款采用新架构的多模态混合专家模型。模型可接收文本和图片，支持最长 100 万 token 上下文，官方 API 模型 ID 为 deepseek-flash。",
+          "这次发布也会改变旧接口的实际返回模型。已经退役的 deepseek-v4-flash 和 deepseek-v4-flash-vision-exp 暂时都会路由到 V4.1 Flash。2026 年 9 月 14 日 04:00 UTC（北京时间 12:00）起，deepseek-v4-pro 也会切到 V4.1 Flash，并按 Flash 价格计费，直到 V4.1 Pro 上线。DeepSeek 尚未公布 V4.1 Pro 的发布日期。"
+        ]
+      },
+      "bullets": {
+        "en": [
+          "Release date: September 10, 2026",
+          "Canonical API model ID: deepseek-flash",
+          "Input: text and images; output: text",
+          "Context window: up to 1M tokens; maximum output: 384K tokens",
+          "Open weights: MIT license on Hugging Face"
+        ],
+        "zh": [
+          "发布日期：2026 年 9 月 10 日",
+          "官方 API 模型 ID：deepseek-flash",
+          "输入：文本与图片；输出：文本",
+          "上下文最长 100 万 token；最大输出 38.4 万 token",
+          "开放权重：Hugging Face 提供，MIT 许可证"
+        ]
+      }
+    },
+    {
+      "id": "architecture",
+      "heading": {
+        "en": "Why the new architecture matters",
+        "zh": "新架构解决的不是参数数量，而是缓存账单"
+      },
+      "paragraphs": {
+        "en": [
+          "V4.1 Flash has a 552B-parameter backbone, but its Causal Encoder-Decoder architecture activates only 8B parameters per token during input prefill and 16B during output decoding. DeepSeek says the design reduces compute and memory pressure for input-heavy agent workflows without shrinking the available knowledge capacity to the same degree.",
+          "The practical number is the KV cache footprint: 890 bytes per token, about one quarter of V4 Flash. Persistent sliding-window states are reduced further through bounded replay. A smaller cache does not make every answer better, but it can lower the serving cost of long repository sessions, repeated tool calls, and document-heavy agents."
+        ],
+        "zh": [
+          "V4.1 Flash 的骨干参数为 552B，但新的 Causal Encoder-Decoder 架构在输入预填充时每个 token 只激活 8B 参数，生成阶段激活 16B。它的目标很直接：长上下文 Agent 吃进去的内容很多，先把输入侧的计算和显存压力压下来。",
+          "更值得看的是 KV Cache：每个 token 约 890 字节，只有 V4 Flash 的四分之一。模型还会通过 bounded replay 重建部分滑动窗口状态，减少持久化存储。缓存更小不等于答案一定更好，但对代码仓库会话、连续工具调用和大文档任务，部署成本会更容易控制。"
+        ]
+      },
+      "table": {
+        "caption": {
+          "en": "Architecture figures reported by DeepSeek",
+          "zh": "DeepSeek 公布的架构数据"
+        },
+        "headers": {
+          "en": ["Specification", "DeepSeek V4.1 Flash"],
+          "zh": ["规格", "DeepSeek V4.1 Flash"]
+        },
+        "rows": [
+          {
+            "en": ["Backbone parameters", "552B MoE"],
+            "zh": ["骨干参数", "552B MoE"]
+          },
+          {
+            "en": ["Active parameters", "8B prefill / 16B decode"],
+            "zh": ["激活参数", "输入预填充 8B / 生成 16B"]
+          },
+          {
+            "en": ["Global KV cache", "890 bytes per token"],
+            "zh": ["全局 KV Cache", "890 字节 / token"]
+          },
+          {
+            "en": ["Training", "45T multimodal tokens; context extended to 1M"],
+            "zh": ["训练", "45T 多模态 token；上下文扩展至 1M"]
+          },
+          {
+            "en": ["Reasoning control", "Continuous effort setting from 1 to 100"],
+            "zh": ["推理强度", "1–100 连续可调"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "benchmarks",
+      "heading": {
+        "en": "Benchmarks: strong agent results, not a clean sweep",
+        "zh": "跑分很强，但不是全面领先"
+      },
+      "paragraphs": {
+        "en": [
+          "DeepSeek reports 74.2 on DeepSWE v1.1, 90.6 on Terminal-Bench 2.1, 54.8 on AutomationBench, and 31.8 on Agent's Last Exam. In the same vendor-run table, V4.1 Flash scores above V4 Pro on those tests. That supports testing it for coding agents and long tool-driven workflows.",
+          "The same report shows clear limits. V4 Pro remains ahead on GPQA Diamond and the comparable text-only HLE subset, while Opus 5 and GPT-5.6 Sol lead V4.1 Flash on several harder terminal, security, and programming tests. Scores also change with the agent scaffold: DeepSeek evaluated code tasks with different harnesses and maximum reasoning effort. Treat these numbers as a shortlist for evaluation, not a production verdict."
+        ],
+        "zh": [
+          "DeepSeek 公布的成绩包括 DeepSWE v1.1 74.2、Terminal-Bench 2.1 90.6、AutomationBench 54.8，以及 Agent's Last Exam 31.8。在同一份厂商测试表中，这几项都高于 V4 Pro，足以让它进入代码 Agent 和长链路工具任务的候选名单。",
+          "但这不是一张全胜成绩单。V4 Pro 在 GPQA Diamond 和可比的 HLE 纯文本子集上仍然更高；到了更难的终端、安全与编程测试，Opus 5 和 GPT-5.6 Sol 也有多项领先。代码任务还使用了不同的 Agent 框架，并把推理强度开到最高。比较时应把这些成绩当作筛选线索，而不是生产结论。"
+        ]
+      },
+      "table": {
+        "caption": {
+          "en": "Selected vendor-reported results at maximum reasoning effort",
+          "zh": "最大推理强度下的部分厂商自测结果"
+        },
+        "headers": {
+          "en": ["Benchmark", "V4.1 Flash", "V4 Pro", "V4 Flash"],
+          "zh": ["评测", "V4.1 Flash", "V4 Pro", "V4 Flash"]
+        },
+        "rows": [
+          {
+            "en": ["DeepSWE v1.1", "74.2", "62.7", "54.4"],
+            "zh": ["DeepSWE v1.1", "74.2", "62.7", "54.4"]
+          },
+          {
+            "en": ["Terminal-Bench 2.1", "90.6", "87.9", "82.7"],
+            "zh": ["Terminal-Bench 2.1", "90.6", "87.9", "82.7"]
+          },
+          {
+            "en": ["AutomationBench", "54.8", "43.2", "37.7"],
+            "zh": ["AutomationBench", "54.8", "43.2", "37.7"]
+          },
+          {
+            "en": ["Agent's Last Exam", "31.8", "25.7", "25.2"],
+            "zh": ["Agent's Last Exam", "31.8", "25.7", "25.2"]
+          },
+          {
+            "en": ["GPQA Diamond", "90.9", "92.4", "89.9"],
+            "zh": ["GPQA Diamond", "90.9", "92.4", "89.9"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "api-pricing",
+      "heading": {
+        "en": "DeepSeek V4.1 Flash API pricing",
+        "zh": "DeepSeek V4.1 Flash API 价格"
+      },
+      "paragraphs": {
+        "en": [
+          "DeepSeek charges separate rates for cached input, uncached input, and output. Off-peak rates are half the weekday peak rates. The prices below are for the official direct API and took effect at 04:00 UTC on September 10, 2026.",
+          "Peak windows are Monday through Friday, 01:00–04:00 and 06:00–10:00 UTC. In Beijing time, that is 09:00–12:00 and 14:00–18:00. Other hours use the off-peak rate. A gateway or cloud reseller may use different prices."
+        ],
+        "zh": [
+          "DeepSeek 分别计算缓存命中输入、缓存未命中输入和输出费用。工作日高峰价是空闲价的两倍。下表为官方直连 API 价格，自 2026 年 9 月 10 日 12:00（北京时间）起生效。",
+          "高峰时段为周一至周五的北京时间 09:00–12:00、14:00–18:00，其余时间按空闲价计费。第三方网关或云平台可能采用不同单价，不能直接套用这张表。"
+        ]
+      },
+      "table": {
+        "caption": {
+          "en": "Official direct API price per 1M tokens",
+          "zh": "官方直连 API 每百万 token 单价"
+        },
+        "headers": {
+          "en": ["Billable usage", "Off-peak", "Peak"],
+          "zh": ["计费项", "空闲时段", "高峰时段"]
+        },
+        "rows": [
+          {
+            "en": ["Cached input", "$0.003 / ¥0.02", "$0.006 / ¥0.04"],
+            "zh": ["缓存命中输入", "¥0.02", "¥0.04"]
+          },
+          {
+            "en": ["Uncached input", "$0.15 / ¥1", "$0.30 / ¥2"],
+            "zh": ["缓存未命中输入", "¥1", "¥2"]
+          },
+          {
+            "en": ["Output", "$0.60 / ¥4", "$1.20 / ¥8"],
+            "zh": ["输出", "¥4", "¥8"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "migration",
+      "heading": {
+        "en": "Migration checklist before the V4 Pro switch",
+        "zh": "V4 Pro 切换前要做的事"
+      },
+      "paragraphs": {
+        "en": [
+          "If your application already uses deepseek-v4-flash, it is probably receiving V4.1 Flash through the compatibility route. Move new configuration to deepseek-flash so the intended model is explicit. DeepSeek has not published an end date for the old aliases, so compatibility should not be treated as permanent.",
+          "V4 Pro users have a more important regression risk: the model behind the same deepseek-v4-pro string changes on September 14. Save accepted Pro outputs now, then replay representative prompts against deepseek-flash. Compare task success, tool-call arguments, latency, total output tokens, and image behavior. Keep the previous results as a baseline even if your code needs no endpoint change."
+        ],
+        "zh": [
+          "如果应用已经使用 deepseek-v4-flash，它很可能已通过兼容路由调用 V4.1 Flash。新配置建议改成 deepseek-flash，让模型选择保持明确。官方没有公布旧名称的停止时间，不能把临时兼容当成长期保证。",
+          "V4 Pro 用户更需要回归测试：9 月 14 日以后，deepseek-v4-pro 这个字符串不变，背后的模型却会改变。现在保存一组已经验收的 Pro 输出，再用 deepseek-flash 重放真实提示词。重点比较任务成功率、工具参数、延迟、总输出 token 和图片处理，不要只看一次回答的文风。"
+        ]
+      },
+      "bullets": {
+        "en": [
+          "Use deepseek-flash in new deployments",
+          "Record V4 Pro baselines before September 14 at 04:00 UTC",
+          "Test thinking effort and output length with real prompts",
+          "Validate tool schemas and structured output",
+          "Update cost alerts to the new cached, uncached, and output rates",
+          "Check the live API response and documentation again on cutover day"
+        ],
+        "zh": [
+          "新部署使用 deepseek-flash",
+          "在 9 月 14 日 04:00 UTC 前保存 V4 Pro 基线",
+          "用真实提示词测试推理强度与输出长度",
+          "重新验证工具 Schema 和结构化输出",
+          "按新缓存、未缓存和输出单价更新成本告警",
+          "切换当天再次检查实际 API 返回和官方文档"
+        ]
+      }
+    },
+    {
+      "id": "api-example",
+      "heading": {
+        "en": "Call DeepSeek V4.1 Flash with the OpenAI Python SDK",
+        "zh": "用 OpenAI Python SDK 调用 V4.1 Flash"
+      },
+      "paragraphs": {
+        "en": [
+          "DeepSeek keeps an OpenAI-compatible API surface. Set the base URL to DeepSeek, provide a DeepSeek platform key, and use deepseek-flash as the model. Keep the key in an environment variable rather than placing it in source code."
+        ],
+        "zh": [
+          "DeepSeek 继续提供 OpenAI 兼容接口。把 base URL 指向 DeepSeek，使用 DeepSeek 平台密钥，并将模型设为 deepseek-flash。密钥应放在环境变量中，不要写进源码。"
+        ]
+      },
+      "codeBlocks": [
+        {
+          "language": "python",
+          "code": "import os\nfrom openai import OpenAI\n\nclient = OpenAI(\n    api_key=os.environ[\"DEEPSEEK_API_KEY\"],\n    base_url=\"https://api.deepseek.com\",\n)\n\nresponse = client.chat.completions.create(\n    model=\"deepseek-flash\",\n    messages=[\n        {\"role\": \"user\", \"content\": \"Review this API migration plan and list the two highest risks.\"}\n    ],\n)\n\nprint(response.choices[0].message.content)",
+          "caption": {
+            "en": "Minimal text request using the canonical V4.1 Flash model ID.",
+            "zh": "使用 V4.1 Flash 官方模型 ID 的最小文本请求。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "who-should-use-it",
+      "heading": {
+        "en": "Who should test V4.1 Flash first",
+        "zh": "哪些团队值得先测"
+      },
+      "paragraphs": {
+        "en": [
+          "V4.1 Flash is a sensible first test for long-context coding agents, repository analysis, document extraction, image-assisted debugging, and high-volume workflows where cached prompts repeat across many steps. Its API price and cache footprint are the clearest advantages.",
+          "Do not migrate purely from the headline that Flash beats Pro. Keep a stronger-model fallback for difficult research, security work, and tasks where one failed attempt costs more than the token savings. The right comparison is cost per accepted task, including retries and human review."
+        ],
+        "zh": [
+          "长上下文代码 Agent、仓库分析、文档抽取、看图排错，以及会在多轮步骤中重复提示词的高调用量任务，最适合先测 V4.1 Flash。它最确定的优势是 API 单价和缓存占用。",
+          "不要因为“Flash 超过 Pro”这句标题就直接全量迁移。高难度研究、安全任务，以及一次失败代价远高于 token 费用的流程，仍应保留更强模型兜底。真正要比较的是每个验收通过任务的总成本，重试和人工复核都算在内。"
+        ]
+      }
+    },
+    {
+      "id": "open-weights",
+      "heading": {
+        "en": "Open weights do not mean easy self-hosting",
+        "zh": "开放权重不等于容易自托管"
+      },
+      "paragraphs": {
+        "en": [
+          "DeepSeek published V4.1 Flash weights under the MIT license and provides reference paths for vLLM and SGLang. That is useful for infrastructure teams that need deployment control, but the full model is still enormous. DeepSeek's own announcement asks large-scale deployers to discuss configurations around 2,000 GPUs plus a storage cluster.",
+          "Most teams should start with the hosted API, collect real token and latency data, and consider quantized or self-hosted deployment only after the workload is stable. Open weights improve choice; they do not remove hardware, storage, and operations costs."
+        ],
+        "zh": [
+          "DeepSeek 以 MIT 许可证开放了 V4.1 Flash 权重，也给出了 vLLM 和 SGLang 的参考路径。需要掌控部署环境的基础设施团队会受益，但完整模型依然很大。官方公告甚至直接提到约 2000 张 GPU 加存储集群的大规模部署方案。",
+          "多数团队更适合先用托管 API，记录真实 token、延迟和成功率，等负载稳定后再评估量化或自托管。开放权重增加了选择，不会自动消除硬件、存储和运维成本。"
+        ]
+      }
+    }
+  ],
+  "faq": [
+    {
+      "question": {
+        "en": "What is the DeepSeek V4.1 Flash API model ID?",
+        "zh": "DeepSeek V4.1 Flash 的 API 模型 ID 是什么？"
+      },
+      "answer": {
+        "en": "Use deepseek-flash for new integrations. The retired deepseek-v4-flash and deepseek-v4-flash-vision-exp names temporarily route to V4.1 Flash for compatibility.",
+        "zh": "新接入使用 deepseek-flash。已退役的 deepseek-v4-flash 和 deepseek-v4-flash-vision-exp 暂时会兼容路由到 V4.1 Flash。"
+      }
+    },
+    {
+      "question": {
+        "en": "How much does the DeepSeek V4.1 Flash API cost?",
+        "zh": "DeepSeek V4.1 Flash API 多少钱？"
+      },
+      "answer": {
+        "en": "Off-peak direct API rates per 1M tokens are $0.003 cached input, $0.15 uncached input, and $0.60 output. Weekday peak rates are twice those amounts. The Chinese pricing page lists the corresponding off-peak rates as ¥0.02, ¥1, and ¥4.",
+        "zh": "官方直连 API 的空闲价为每百万 token：缓存命中输入 ¥0.02、缓存未命中输入 ¥1、输出 ¥4。工作日高峰价分别为 ¥0.04、¥2、¥8。"
+      }
+    },
+    {
+      "question": {
+        "en": "Does DeepSeek V4.1 Flash support images?",
+        "zh": "DeepSeek V4.1 Flash 支持图片吗？"
+      },
+      "answer": {
+        "en": "Yes. V4.1 Flash natively accepts text and image input and generates text. It replaces the separate V4 Flash Vision experimental route.",
+        "zh": "支持。V4.1 Flash 原生接收文本和图片并输出文本，也取代了单独的 V4 Flash Vision 实验接口。"
+      }
+    },
+    {
+      "question": {
+        "en": "What happens to deepseek-v4-pro on September 14?",
+        "zh": "9 月 14 日后 deepseek-v4-pro 会怎样？"
+      },
+      "answer": {
+        "en": "At 04:00 UTC on September 14, 2026, DeepSeek says requests using deepseek-v4-pro will route to V4.1 Flash and use Flash pricing until V4.1 Pro launches. The model string may keep working while the model behavior changes.",
+        "zh": "2026 年 9 月 14 日 04:00 UTC 起，deepseek-v4-pro 请求将路由到 V4.1 Flash，并按 Flash 价格计费，直到 V4.1 Pro 发布。模型字符串可能继续可用，但实际模型行为会改变。"
+      }
+    },
+    {
+      "question": {
+        "en": "Is DeepSeek V4.1 Flash better than V4 Pro?",
+        "zh": "DeepSeek V4.1 Flash 比 V4 Pro 更好吗？"
+      },
+      "answer": {
+        "en": "It scores higher on several DeepSeek-run coding and agent benchmarks, but V4 Pro remains ahead on some reasoning tests. Run a regression set from your own application before treating it as a universal upgrade.",
+        "zh": "它在多项 DeepSeek 自测的编程与 Agent 评测中更高，但 V4 Pro 在部分推理测试上仍然领先。应先用自己的业务任务做回归，不要把它当成所有场景的无条件升级。"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "Introducing DeepSeek-V4.1-Flash",
+      "url": "https://www.deepseek.com/en/news/deepseek-v4-1-flash/",
+      "site": "DeepSeek",
+      "checkedAt": "2026-09-13"
+    },
+    {
+      "label": "DeepSeek-V4.1-Flash model card and evaluation results",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
+      "site": "DeepSeek on Hugging Face",
+      "checkedAt": "2026-09-13"
+    },
+    {
+      "label": "DeepSeek-V4.1-Flash technical report",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/main/DeepSeek_V41_Tech_Report.pdf",
+      "site": "DeepSeek on Hugging Face",
+      "checkedAt": "2026-09-13"
+    },
+    {
+      "label": "DeepSeek API models and pricing",
+      "url": "https://api-docs.deepseek.com/quick_start/pricing",
+      "site": "DeepSeek API Docs",
+      "checkedAt": "2026-09-13"
+    },
+    {
+      "label": "DeepSeek formally launches V4.1 Flash",
+      "url": "https://technode.com/2026/09/10/deepseek-formally-launches-v4-1-flash-routes-v4-pro-requests-to-flash/",
+      "site": "TechNode",
+      "checkedAt": "2026-09-13"
+    },
+    {
+      "label": "DeepSeek V4.1 Flash open-weights analysis",
+      "url": "https://traictory.com/news/2026-09-11-deepseek-v4-1-flash-open-weights",
+      "site": "Traictory",
+      "checkedAt": "2026-09-13"
+    }
+  ],
+  "seo": {
+    "title": {
+      "en": "DeepSeek V4.1 Flash API: Pricing & Migration (2026)",
+      "zh": "DeepSeek V4.1 Flash：API 价格与迁移指南（2026）"
+    },
+    "description": {
+      "en": "DeepSeek V4.1 Flash guide with deepseek-flash model ID, API pricing, 1M context, native vision, benchmarks, Python example, and V4 Pro migration date.",
+      "zh": "DeepSeek V4.1 Flash 完整指南：deepseek-flash 模型 ID、API 价格、100 万上下文、原生视觉、跑分、Python 示例与 V4 Pro 切换时间。"
+    }
+  }
+}
