@@ -12,25 +12,25 @@
   "officialSiteUrl": "https://x.ai/",
   "officialDocsUrl": "https://docs.x.ai/",
   "name": {
-    "en": "xAI",
-    "zh": "xAI"
+    "en": "SpaceXAI",
+    "zh": "SpaceXAI"
   },
   "summary": {
-    "en": "AI research company founded by Elon Musk, developing Grok series of large language models. Latest Grok 4.5 offers 2x token efficiency over rivals at $2/M input tokens.",
-    "zh": "由埃隆·马斯克创立的AI研究公司，开发Grok系列大型语言模型。最新发布的 Grok 4.5 编程效率是同类模型两倍，输入仅 $2/M Tokens。"
+    "en": "Developer of the Grok model family. Grok 4.7 targets long-running coding and knowledge work with a 500K-token context window and tiered API pricing.",
+    "zh": "Grok 系列模型研发方。Grok 4.7 面向长时间编程与知识工作，支持 50 万 token 上下文，并按上下文长度分档计费。"
   },
   "models": {
     "en": [
+      "Grok-4.7",
+      "Grok-4.6",
       "Grok-4.5",
-      "Grok-4",
-      "Grok-3",
-      "Grok-3-mini"
+      "Grok-4"
     ],
     "zh": [
+      "Grok-4.7",
+      "Grok-4.6",
       "Grok-4.5",
-      "Grok-4",
-      "Grok-3",
-      "Grok-3-mini"
+      "Grok-4"
     ]
   },
   "tags": [
@@ -41,29 +41,30 @@
   ],
   "searchAliases": [
     "xai",
+    "spacexai",
     "grok",
     "埃隆马斯克"
   ],
-  "lastVerified": "2026-07-22",
+  "lastVerified": "2026-09-22",
   "seo": {
     "title": {
-      "en": "xAI Grok API Key - Get Grok 4.5 Access (July 2026) | Get Model Key",
-      "zh": "xAI Grok API Key - 获取 Grok 4.5 访问权限（2026年7月）| Get Model Key"
+      "en": "SpaceXAI Grok API Key - Get Grok 4.7 Access | Get Model Key",
+      "zh": "SpaceXAI Grok API Key - 获取 Grok 4.7 访问权限 | Get Model Key"
     },
     "description": {
-      "en": "Get xAI API key for Grok 4.5 — the latest model with 2x token efficiency, ideal for coding and agent tasks. $2/M input tokens.",
-      "zh": "获取 xAI API Key，使用最新发布的 Grok 4.5，编程效率是竞品两倍，输入仅 $2/M Tokens，适合编程与 Agent 任务。"
+      "en": "Get a SpaceXAI API key for Grok 4.7. See the 500K context window, tiered token pricing, supported APIs, and verified setup steps.",
+      "zh": "获取 SpaceXAI API Key 并调用 Grok 4.7，了解 50 万上下文、分档 token 价格、支持的接口与核验过的申请步骤。"
     }
   },
   "img": "http://www.w3.org/2000/svg",
   "overview": {
     "en": [
-      "xAI is the lab behind the Grok model family, including newer Grok generations such as Grok 4.5 for chat, coding, and agent-style tasks.",
-      "API access is managed through xAI’s developer console, where you create keys and review model availability for your account."
+      "SpaceXAI develops the Grok model family. Grok 4.7 focuses on long-running coding, knowledge work, documents, presentations, and tool-using agents.",
+      "API access is managed through the developer console. Grok 4.7 uses model ID grok-4.7, supports text and image input, and has a 500K-token context window."
     ],
     "zh": [
-      "xAI 是 Grok 系列模型的研发方，包括较新的 Grok 代际（如 Grok 4.5），可用于对话、编程与 Agent 类任务。",
-      "API 访问通过 xAI 开发者控制台管理，可在其中创建密钥并查看账号可用的模型。"
+      "SpaceXAI 是 Grok 系列模型的研发方。Grok 4.7 重点改善长时间编程、知识工作、文档、演示文稿和工具型 Agent。",
+      "API 访问通过开发者控制台管理。Grok 4.7 的模型 ID 为 grok-4.7，支持文本和图片输入，上下文窗口为 50 万 token。"
     ]
   },
   "howToGetKey": {

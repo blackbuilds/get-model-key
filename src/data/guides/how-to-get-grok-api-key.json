@@ -6,15 +6,15 @@
   "cluster": "grok",
   "pillarSlug": "grok-api-key-complete-guide",
   "publishedAt": "2026-07-08",
-  "updatedAt": "2026-08-07",
+  "updatedAt": "2026-09-22",
   "readingMinutes": 6,
   "title": {
     "en": "How to Get a Grok API Key (2026 Step-by-Step Guide)",
     "zh": "如何获取 Grok API Key（2026 逐步指南）"
   },
   "excerpt": {
-    "en": "Grok is xAI's language model, known for real-time information access and a witty style. Here's how to get your Grok API key and start calling Grok-2 and Grok-3.",
-    "zh": "Grok 是 xAI 的语言模型，以实时信息访问和幽默风格著称。以下是获取 Grok API Key 并开始调用 Grok-2 和 Grok-3 的方法。"
+    "en": "Create a SpaceXAI API key and make your first Grok 4.7 request. This guide covers account setup, secure key storage, current model selection, and common errors.",
+    "zh": "创建 SpaceXAI API Key 并发起第一次 Grok 4.7 请求。本指南涵盖账号设置、密钥安全、当前模型选择与常见报错。"
   },
   "tags": [
     "grok",
@@ -35,11 +35,11 @@
       "paragraphs": {
         "en": [
           "Grok is the AI model family developed by xAI, the company founded by Elon Musk. The latest models, Grok-2 and Grok-3, are known for two distinguishing features: access to real-time information through X (formerly Twitter) and a more humorous, less filtered response style. For a broader picture of the ecosystem, [[guide:grok-api-key-complete-guide|the complete Grok API guide]] covers all available models and integration patterns.",
-          "Grok models are positioned as alternatives to GPT-4o and Claude, with competitive performance on reasoning and coding benchmarks. The API gives developers access to these models for integration into applications. If you're interested in xAI's newest release, the [[guide:grok-45-api-key-setup-2026|Grok 4.5 API key]] setup is covered in a separate, up-to-date tutorial."
+          "Grok models are available through an OpenAI-compatible API for application integration. The current Grok 4.7 model targets long-running coding and knowledge work. See our [[guide:grok-4-7-api-guide|Grok 4.7 API, pricing, and benchmark guide]] for verified release details."
         ],
         "zh": [
           "Grok 是 xAI 开发的 AI 模型系列，xAI 由马斯克创立。最新的 Grok-2 和 Grok-3 两个模型以两大特色著称：通过 X（原 Twitter）访问实时信息，以及更幽默、过滤更少的回复风格。如需了解整个生态的全貌，[[guide:grok-api-key-complete-guide|Grok API 完整指南]]涵盖了所有可用模型和集成方式。",
-          "Grok 模型定位为 GPT-4o 和 Claude 的替代选择，在推理和编程基准测试上表现有竞争力。API 让开发者可以将这些模型集成到应用中。如果你对 xAI 的最新发布感兴趣，[[guide:grok-45-api-key-setup-2026|Grok 4.5 API Key]]的设置在另一篇最新教程中有详细介绍。"
+          "Grok 可通过 OpenAI 兼容 API 集成到应用中。当前的 Grok 4.7 重点面向长时间编程与知识工作。已核验的发布信息、价格和跑分前提请查看[[guide:grok-4-7-api-guide|Grok 4.7 API 指南]]。"
         ]
       }
     },
@@ -128,10 +128,10 @@
       "codeBlocks": [
         {
           "language": "python",
-          "code": "from openai import OpenAI\n\nclient = OpenAI(\n    api_key=\"your-grok-api-key\",\n    base_url=\"https://api.x.ai/v1\"\n)\n\nresponse = client.chat.completions.create(\n    model=\"grok-3\",\n    messages=[\n        {\"role\": \"user\", \"content\": \"What's the latest AI news today?\"}\n    ]\n)\n\nprint(response.choices[0].message.content)",
+          "code": "from openai import OpenAI\nimport os\n\nclient = OpenAI(\n    api_key=os.environ[\"XAI_API_KEY\"],\n    base_url=\"https://api.x.ai/v1\"\n)\n\nresponse = client.chat.completions.create(\n    model=\"grok-4.7\",\n    messages=[\n        {\"role\": \"user\", \"content\": \"Review this API migration plan.\"}\n    ]\n)\n\nprint(response.choices[0].message.content)",
           "caption": {
-            "en": "Calling the Grok-3 model through the xAI API using the OpenAI Python SDK",
-            "zh": "使用 OpenAI Python SDK 通过 xAI API 调用 Grok-3 模型"
+            "en": "Calling Grok 4.7 through the SpaceXAI API using the OpenAI Python SDK",
+            "zh": "使用 OpenAI Python SDK 通过 SpaceXAI API 调用 Grok 4.7"
           }
         }
       ]

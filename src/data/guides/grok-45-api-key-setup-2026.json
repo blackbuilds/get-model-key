@@ -6,7 +6,7 @@
   "cluster": "grok",
   "pillarSlug": "grok-api-key-complete-guide",
   "publishedAt": "2026-07-21",
-  "updatedAt": "2026-08-07",
+  "updatedAt": "2026-09-22",
   "readingMinutes": 8,
   "title": {
     "en": "How to Get a Grok 4.5 API Key (July 2026)",
@@ -28,6 +28,21 @@
     "xai"
   ],
   "sections": [
+    {
+      "id": "newer-model-available",
+      "heading": {
+        "en": "Update: Grok 4.7 is now the current release",
+        "zh": "更新：当前版本已是 Grok 4.7"
+      },
+      "paragraphs": {
+        "en": [
+          "This page is retained for teams that still use Grok 4.5. For a new integration, review [[guide:grok-4-7-api-guide|the verified Grok 4.7 API guide]] first. Grok 4.7 uses model ID grok-4.7, supports a 500K-token context window, and has separate short and long-context pricing tiers."
+        ],
+        "zh": [
+          "本页保留给仍在使用 Grok 4.5 的团队。新接入请先阅读[[guide:grok-4-7-api-guide|核验过的 Grok 4.7 API 指南]]。Grok 4.7 的模型 ID 为 grok-4.7，上下文窗口为 50 万 token，并区分短上下文和长上下文计费。"
+        ]
+      }
+    },
     {
       "id": "what-is-grok-45",
       "heading": {

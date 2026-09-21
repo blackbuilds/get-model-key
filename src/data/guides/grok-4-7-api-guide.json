@@ -1,0 +1,353 @@
+{
+  "slug": "grok-4-7-api-guide",
+  "status": "published",
+  "topic": "comparison",
+  "publishedAt": "2026-09-22",
+  "updatedAt": "2026-09-22",
+  "verification": {
+    "method": "official-sources",
+    "checkedAt": "2026-09-22",
+    "note": {
+      "en": "Release details, model specifications, availability, pricing, benchmark settings, and safety claims were checked against SpaceXAI's announcement and documentation. Benchmark and safety figures in the launch table are vendor-reported unless an independent source is named.",
+      "zh": "发布日期、模型规格、可用渠道、价格、评测设置和安全数据均已对照 SpaceXAI 官方公告与文档核验。除非特别注明独立来源，发布表中的跑分与安全数据均为厂商自测。"
+    }
+  },
+  "readingMinutes": 12,
+  "primaryCta": {
+    "label": {
+      "en": "Create a SpaceXAI API key",
+      "zh": "创建 SpaceXAI API Key"
+    },
+    "href": "https://console.x.ai/",
+    "note": {
+      "en": "Use model ID grok-4.7 and verify the live price before sending production traffic.",
+      "zh": "模型 ID 为 grok-4.7；接入生产流量前，请再次核对官方实时价格。"
+    }
+  },
+  "title": {
+    "en": "Grok 4.7 API Guide: Pricing, Benchmarks, Context & Migration",
+    "zh": "Grok 4.7 发布核验：API 价格、跑分与接入指南"
+  },
+  "excerpt": {
+    "en": "Grok 4.7 is real, but the launch headlines need context. Check the model ID, 500K context, tiered API pricing, full benchmark table, safety claims, and independent evidence before migrating.",
+    "zh": "Grok 4.7 确已发布，但宣传标题省略了不少前提。本文核对模型 ID、50 万上下文、分档 API 价格、完整跑分、安全数据与独立评测，帮助你判断是否值得迁移。"
+  },
+  "tags": [
+    "grok 4.7",
+    "grok 4.7 api",
+    "grok 4.7 pricing",
+    "grok benchmark",
+    "spacexai",
+    "xai api"
+  ],
+  "providerSlugs": ["xai"],
+  "pillar": false,
+  "cluster": "grok",
+  "pillarSlug": "grok-api-key-complete-guide",
+  "sections": [
+    {
+      "id": "verification-verdict",
+      "heading": {
+        "en": "Verification verdict: the release is real, the headline is incomplete",
+        "zh": "核验结论：发布是真的，标题没有讲全"
+      },
+      "paragraphs": {
+        "en": [
+          "SpaceXAI released Grok 4.7 on September 21, 2026. The official announcement confirms a larger base model, longer reinforcement learning on harder multi-hour tasks, stronger answer verification and long-context behavior, better document and presentation work, native understanding of the Grok Bot harness, and a new safety stack.",
+          "The circulated article is broadly based on the official release, but two statements need correction. Grok 4.7 beats Grok 4.6 on every row in SpaceXAI's table; it does not beat every competing model on every row. The quoted $2 input and $6 output rates also apply only below the long-context threshold. Prompts at or above 200K input tokens are charged at higher rates."
+        ],
+        "zh": [
+          "SpaceXAI 于 2026 年 9 月 21 日发布 Grok 4.7。官方公告确认，这一代换用了更大的基础模型，并在更难的多小时任务上进行了更长时间的强化学习；回答自检、长上下文、文档与演示文稿处理、对 Grok Bot 工具链的理解和安全防护也有更新。",
+          "网传文章的大部分数据来自官方发布，但有两处容易误读。第一，Grok 4.7 是在官方表格的每一项都超过 Grok 4.6，并非每一项都超过所有竞品。第二，输入 $2、输出 $6 只是短上下文基础价；当输入达到 20 万 token 后，整次请求会按更高的长上下文费率计价。"
+        ]
+      },
+      "bullets": {
+        "en": [
+          "Confirmed: September 21 release, model ID grok-4.7, 500K context window",
+          "Confirmed: $2/M input and $6/M output below 200K input tokens",
+          "Needs context: benchmark results are primarily vendor-run and use different reasoning-effort settings",
+          "Incorrect if read universally: Grok 4.7 does not lead every competitor on every listed benchmark",
+          "Marketing claim: 'twice as fast at half the price' is relative to unspecified comparable models"
+        ],
+        "zh": [
+          "已确认：9 月 21 日发布，模型 ID 为 grok-4.7，上下文窗口 50 万 token",
+          "已确认：输入少于 20 万 token 时，输入 $2/百万、输出 $6/百万",
+          "需要补充前提：发布表主要是厂商自测，而且各模型的推理档位不同",
+          "不能泛化：Grok 4.7 并未在所有列出的评测中击败每个竞品",
+          "属于营销表述：速度两倍、价格一半是相对未明确列出的“同类模型”而言"
+        ]
+      }
+    },
+    {
+      "id": "specifications",
+      "heading": {
+        "en": "Grok 4.7 specifications and API availability",
+        "zh": "Grok 4.7 规格与 API 可用性"
+      },
+      "paragraphs": {
+        "en": [
+          "The public API model ID is grok-4.7. It accepts text and images, returns text, supports a 500,000-token context window, and has a May 2026 knowledge cutoff. Reasoning effort can be set to low, medium, high, or xhigh; high is the documented default.",
+          "SpaceXAI supports both the Responses API and Chat Completions API. Grok 4.7 can use function calling, web search, X search, and code execution. The model is also available in Cursor and Grok Build, but those products may use their own context limits and agent scaffolds."
+        ],
+        "zh": [
+          "公开 API 的模型 ID 是 grok-4.7。它支持文本和图片输入、文本输出，上下文窗口为 50 万 token，知识截止时间为 2026 年 5 月。推理强度可选 low、medium、high 和 xhigh，文档中的默认值是 high。",
+          "SpaceXAI 同时支持 Responses API 和 Chat Completions API。Grok 4.7 可调用函数、网页搜索、X 搜索与代码执行工具。Cursor 和 Grok Build 也已接入，但这些产品可能使用不同的上下文限制和 Agent 工具链。"
+        ]
+      },
+      "table": {
+        "caption": {
+          "en": "Official Grok 4.7 model specifications",
+          "zh": "Grok 4.7 官方规格"
+        },
+        "headers": {
+          "en": ["Item", "Grok 4.7"],
+          "zh": ["项目", "Grok 4.7"]
+        },
+        "rows": [
+          {"en": ["API model ID", "grok-4.7"], "zh": ["API 模型 ID", "grok-4.7"]},
+          {"en": ["Context window", "500,000 tokens"], "zh": ["上下文窗口", "500,000 token"]},
+          {"en": ["Knowledge cutoff", "May 2026"], "zh": ["知识截止时间", "2026 年 5 月"]},
+          {"en": ["Modalities", "Text + image input; text output"], "zh": ["模态", "文本与图片输入；文本输出"]},
+          {"en": ["Reasoning effort", "low / medium / high / xhigh"], "zh": ["推理强度", "low / medium / high / xhigh"]},
+          {"en": ["APIs", "Responses and Chat Completions"], "zh": ["接口", "Responses 与 Chat Completions"]}
+        ]
+      }
+    },
+    {
+      "id": "what-changed",
+      "heading": {
+        "en": "What changed from Grok 4.6",
+        "zh": "相比 Grok 4.6，具体改了什么"
+      },
+      "paragraphs": {
+        "en": [
+          "SpaceXAI describes Grok 4.7 as a new, larger base model rather than a small tuning pass. Training focused on multi-hour coding and knowledge-work tasks, with more reinforcement learning and explicit work on answer verification. The company also highlights document and presentation workflows and better native behavior inside Grok Bot.",
+          "These changes matter most in long agent runs, where planning, tool use, and recovery from a bad intermediate step often matter more than a single-answer test. They do not guarantee a better result in every application, so a migration should be tested on complete workflows rather than isolated prompts."
+        ],
+        "zh": [
+          "按照 SpaceXAI 的说明，Grok 4.7 不是一次小修小补，而是换用了更大的基础模型。训练重点放在耗时数小时的编程和知识工作上，同时增加强化学习训练，并专门改善答案验证。文档、演示文稿和 Grok Bot 内的原生协作也是这次更新的重点。",
+          "这些改动更可能体现在长链路 Agent 任务中：规划、调用工具、发现中间步骤出错后继续修正，往往比一次问答的分数更重要。不过，官方描述不能代替业务回归。迁移时应测试完整工作流，而不是只比较几条提示词。"
+        ]
+      }
+    },
+    {
+      "id": "benchmarks",
+      "heading": {
+        "en": "Official benchmarks: ahead of 4.6, not ahead everywhere",
+        "zh": "官方跑分：全面超过 4.6，但没有全面超过竞品"
+      },
+      "paragraphs": {
+        "en": [
+          "Grok 4.7 scores above Grok 4.6 in all seven rows published by SpaceXAI. Against the two external comparison columns, the result is mixed: Fable 5.1 leads CursorBench, AA Briefcase, Terminal-Bench, and HealthBench; GPT-5.6 Sol leads DeepSWE; Grok 4.7 leads both on Harvey Legal and EEBench.",
+          "The table is not a perfectly controlled model-only comparison. Grok 4.7 is shown at xHigh on most rows, Grok 4.6 at High, and the competitors at Max. DeepSWE uses Grok 4.7 High. Agent harnesses, tool access, output budgets, and reasoning effort can all move the final score."
+        ],
+        "zh": [
+          "在 SpaceXAI 公布的七项成绩中，Grok 4.7 全部高于 Grok 4.6。若看另外两列竞品，结果就不是“全胜”：Fable 5.1 在 CursorBench、AA Briefcase、Terminal-Bench 和 HealthBench 更高；GPT-5.6 Sol 在 DeepSWE 更高；Grok 4.7 则在法律和电气工程两项同时领先二者。",
+          "这张表也不是完全同条件的纯模型对比。Grok 4.7 多数项目使用 xHigh，Grok 4.6 使用 High，两款竞品使用 Max；DeepSWE 中的 Grok 4.7 则是 High。Agent 框架、工具权限、输出预算和推理强度都会改变成绩。"
+        ]
+      },
+      "table": {
+        "caption": {
+          "en": "SpaceXAI-reported launch results; best score in each row varies by model",
+          "zh": "SpaceXAI 发布时公布的成绩；每行最高分并非都属于 Grok 4.7"
+        },
+        "headers": {
+          "en": ["Benchmark", "Grok 4.7", "Grok 4.6", "GPT-5.6 Sol", "Fable 5.1"],
+          "zh": ["评测", "Grok 4.7", "Grok 4.6", "GPT-5.6 Sol", "Fable 5.1"]
+        },
+        "rows": [
+          {"en": ["CursorBench 4.0", "46.3%", "40.4%", "41.7%", "51.8%"], "zh": ["CursorBench 4.0", "46.3%", "40.4%", "41.7%", "51.8%"]},
+          {"en": ["DeepSWE v1.1", "71.0% (High)", "65.2%", "72.7%", "70.0%"], "zh": ["DeepSWE v1.1", "71.0%（High）", "65.2%", "72.7%", "70.0%"]},
+          {"en": ["AA Briefcase v1.1", "1,657", "1,546", "1,487", "1,678"], "zh": ["AA Briefcase v1.1", "1,657", "1,546", "1,487", "1,678"]},
+          {"en": ["Terminal-Bench 4.0", "38.0%", "20.3%", "37.3%", "57.9%"], "zh": ["Terminal-Bench 4.0", "38.0%", "20.3%", "37.3%", "57.9%"]},
+          {"en": ["Harvey Legal Agent", "19.6%", "15.8%", "2.5%", "6.7%"], "zh": ["Harvey Legal Agent", "19.6%", "15.8%", "2.5%", "6.7%"]},
+          {"en": ["HealthBench Professional", "56.7%", "48.5%", "60.5%", "62.1%"], "zh": ["HealthBench Professional", "56.7%", "48.5%", "60.5%", "62.1%"]},
+          {"en": ["EEBench", "64.0%", "53.0%", "39.4%", "56.4%"], "zh": ["EEBench", "64.0%", "53.0%", "39.4%", "56.4%"]}
+        ]
+      }
+    },
+    {
+      "id": "independent-evidence",
+      "heading": {
+        "en": "What independent testing adds",
+        "zh": "独立评测补充了哪些信息"
+      },
+      "paragraphs": {
+        "en": [
+          "Artificial Analysis measured an Intelligence Index score of 46 for Grok 4.7 xhigh, two points above Grok 4.6 high. Its Grok Build result reached 56 on the Coding Agent Index, placing fourth in that snapshot behind Fable 5.1, GPT-6 Astra, and Opus 5. This supports a real improvement, while stopping short of calling Grok 4.7 the universal leader.",
+          "The same evaluation found high output-token use: about 81,000 tokens per Intelligence Index task, versus roughly 36,000 for Grok 4.6 high. It also recorded both gains and regressions outside agentic knowledge work. XBOW's offensive-security tests were mixed and improved most when the model ran inside Grok Build, suggesting the model and its harness should be evaluated as a pair."
+        ],
+        "zh": [
+          "Artificial Analysis 的独立测试中，Grok 4.7 xhigh 的 Intelligence Index 为 46，比 Grok 4.6 high 高 2 分。配合 Grok Build 时，Coding Agent Index 为 56，在当时的榜单中排第四，位于 Fable 5.1、GPT-6 Astra 和 Opus 5 之后。这说明提升确实存在，但还不足以把它说成所有任务的第一名。",
+          "同一测试也发现，它在 Intelligence Index 每个任务上平均输出约 8.1 万 token，Grok 4.6 high 约为 3.6 万；Agent 知识工作以外的项目既有上涨，也有回退。XBOW 的攻防安全测试结果较为混合，而 Grok Build 内的提升更明显。这意味着评估时不能只换模型，还要连同工具链一起测试。"
+        ]
+      }
+    },
+    {
+      "id": "pricing",
+      "heading": {
+        "en": "Grok 4.7 pricing: the missing long-context tier",
+        "zh": "Grok 4.7 价格：网传表格漏掉了长上下文档"
+      },
+      "paragraphs": {
+        "en": [
+          "For API requests below 200K input tokens, Grok 4.7 costs $2 per million input tokens, $0.50 per million cached input tokens, and $6 per million output tokens. Once the input reaches 200K tokens, all tokens in that request use the long-context rates: $4 input, $1 cached input, and $12 output per million tokens.",
+          "The Fast variant doubles throughput and uses higher prices, but it is available only in Cursor and Grok Build, not through the public SpaceXAI API. The US regional API endpoint carries a 10% premium. Tool usage and reseller pricing may add separate charges."
+        ],
+        "zh": [
+          "当 API 请求的输入少于 20 万 token 时，Grok 4.7 每百万 token 的价格为：输入 $2、缓存输入 $0.50、输出 $6。输入达到 20 万 token 后，整次请求都按长上下文档计费：输入 $4、缓存输入 $1、输出 $12。",
+          "Fast 版本提供约两倍吞吐量，价格也更高，但目前只在 Cursor 和 Grok Build 提供，不开放给 SpaceXAI 公共 API。美国区域 API 端点另加 10%。工具调用和第三方平台还可能单独收费。"
+        ]
+      },
+      "table": {
+        "caption": {
+          "en": "Price per 1M tokens; Fast is limited to Cursor and Grok Build",
+          "zh": "每百万 token 单价；Fast 仅限 Cursor 与 Grok Build"
+        },
+        "headers": {
+          "en": ["Tier", "Input", "Cached input", "Output"],
+          "zh": ["计费档位", "输入", "缓存输入", "输出"]
+        },
+        "rows": [
+          {"en": ["Standard, under 200K input", "$2", "$0.50", "$6"], "zh": ["标准版，输入少于 20 万", "$2", "$0.50", "$6"]},
+          {"en": ["Standard, 200K+ input", "$4", "$1", "$12"], "zh": ["标准版，输入达到 20 万", "$4", "$1", "$12"]},
+          {"en": ["Fast, under 200K input", "$4", "$1", "$12"], "zh": ["Fast，输入少于 20 万", "$4", "$1", "$12"]},
+          {"en": ["Fast, 200K+ input", "$6", "$1.50", "$18"], "zh": ["Fast，输入达到 20 万", "$6", "$1.50", "$18"]}
+        ]
+      }
+    },
+    {
+      "id": "api-example",
+      "heading": {
+        "en": "Call Grok 4.7 with the OpenAI JavaScript SDK",
+        "zh": "用 OpenAI JavaScript SDK 调用 Grok 4.7"
+      },
+      "paragraphs": {
+        "en": [
+          "SpaceXAI exposes an OpenAI-compatible API. Set the base URL to https://api.x.ai/v1, keep the key in an environment variable, and send grok-4.7 as the model. The Responses API is the recommended starting point for new agent integrations."
+        ],
+        "zh": [
+          "SpaceXAI 提供 OpenAI 兼容接口。将 base URL 设为 https://api.x.ai/v1，把密钥放在环境变量中，并把模型名设为 grok-4.7。新做 Agent 接入时，可优先使用 Responses API。"
+        ]
+      },
+      "codeBlocks": [
+        {
+          "language": "javascript",
+          "code": "import OpenAI from \"openai\";\n\nconst client = new OpenAI({\n  apiKey: process.env.XAI_API_KEY,\n  baseURL: \"https://api.x.ai/v1\",\n});\n\nconst response = await client.responses.create({\n  model: \"grok-4.7\",\n  input: \"Review this migration plan and identify the two highest risks.\",\n});\n\nconsole.log(response.output_text);",
+          "caption": {
+            "en": "Minimal Grok 4.7 request using the Responses API.",
+            "zh": "使用 Responses API 发起最小 Grok 4.7 请求。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "safety",
+      "heading": {
+        "en": "Safety results are promising, but vendor-reported",
+        "zh": "安全数据值得关注，但仍是厂商自测"
+      },
+      "paragraphs": {
+        "en": [
+          "SpaceXAI reports 62.4% on LatchBio's biosafety benchmark and says only 3.3% of risky dual-use prompts passed on HackerBench v0.3. The company calls Grok 4.7 its strongest model yet at refusing dangerous requests while preserving legitimate cybersecurity work, and is offering invite-only red-team access to selected security partners.",
+          "Those figures describe the vendor's evaluation, not a guarantee for every deployment. Applications handling security, healthcare, legal work, or biological information still need access controls, logging, human review, and application-specific red-team tests."
+        ],
+        "zh": [
+          "SpaceXAI 公布的数据是：LatchBio 生物安全评测 62.4%；HackerBench v0.3 中，只有 3.3% 的高风险双重用途提示被放行。公司称这是目前最能拒绝危险请求、同时较少拦截合法网络安全工作的 Grok，并向部分安全合作伙伴开放邀请制红队测试。",
+          "这些数字描述的是厂商评测，不代表每一种部署都能得到相同结果。涉及网络安全、医疗、法律或生物信息的应用，仍需要权限控制、日志、人工复核和针对自身流程的红队测试。"
+        ]
+      }
+    },
+    {
+      "id": "migration-decision",
+      "heading": {
+        "en": "Who should test Grok 4.7 first",
+        "zh": "哪些团队值得先测 Grok 4.7"
+      },
+      "paragraphs": {
+        "en": [
+          "Teams running long coding agents, repository-wide analysis, document production, presentations, or tool-heavy research have the clearest reason to test Grok 4.7. Start with high effort, then compare xhigh only on tasks where the extra tokens and latency produce more accepted results.",
+          "Measure cost per accepted task rather than list price alone. Include input, output, cache hits, retries, tool fees, latency, and human review. Keep the previous model available until Grok 4.7 passes a representative regression set, especially if the current workflow depends on a specific agent harness."
+        ],
+        "zh": [
+          "长时间运行的代码 Agent、全仓库分析、文档与演示文稿生成，以及工具调用密集的研究流程，最值得先测 Grok 4.7。可以先用 high 档位，再只对确实需要的难题测试 xhigh，观察额外 token 和等待时间是否换来了更多验收通过的结果。",
+          "不要只比较标价，应统计每个验收通过任务的总成本：输入、输出、缓存命中、重试、工具费、延迟和人工复核都算在内。在代表性回归集通过前保留旧模型，尤其是当前流程深度依赖某个 Agent 工具链时。"
+        ]
+      }
+    }
+  ],
+  "faq": [
+    {
+      "question": {"en": "What is the Grok 4.7 API model ID?", "zh": "Grok 4.7 的 API 模型 ID 是什么？"},
+      "answer": {"en": "Use grok-4.7 with the SpaceXAI Responses API or Chat Completions API.", "zh": "在 SpaceXAI 的 Responses API 或 Chat Completions API 中使用 grok-4.7。"}
+    },
+    {
+      "question": {"en": "How much does the Grok 4.7 API cost?", "zh": "Grok 4.7 API 多少钱？"},
+      "answer": {"en": "Below 200K input tokens, the public API costs $2/M input, $0.50/M cached input, and $6/M output. At 200K input tokens or more, the rates are $4, $1, and $12 respectively. Check the live pricing page before production use.", "zh": "输入少于 20 万 token 时，每百万 token 为输入 $2、缓存输入 $0.50、输出 $6；达到 20 万后分别为 $4、$1 和 $12。生产使用前请核对官方实时价格。"}
+    },
+    {
+      "question": {"en": "Does Grok 4.7 have a 500K context window?", "zh": "Grok 4.7 支持 50 万 token 上下文吗？"},
+      "answer": {"en": "Yes, the public SpaceXAI API documentation lists a 500,000-token context window. Cursor lists 256K standard context and 500K long context for its own integration.", "zh": "支持。SpaceXAI 公共 API 文档标注为 50 万 token；Cursor 自己的接入则标注标准上下文 25.6 万、长上下文 50 万。"}
+    },
+    {
+      "question": {"en": "Can I use Grok 4.7 Fast through the public API?", "zh": "公共 API 能调用 Grok 4.7 Fast 吗？"},
+      "answer": {"en": "No. SpaceXAI says the Fast variant is currently limited to Cursor and Grok Build.", "zh": "不能。SpaceXAI 文档说明，Fast 版本目前只在 Cursor 和 Grok Build 提供。"}
+    },
+    {
+      "question": {"en": "Is Grok 4.7 better than GPT-5.6 Sol or Fable 5.1?", "zh": "Grok 4.7 比 GPT-5.6 Sol 或 Fable 5.1 更强吗？"},
+      "answer": {"en": "Not across every task. In SpaceXAI's table Grok 4.7 leads both models on the legal and electrical-engineering tests, while the competitors lead several coding, terminal, office-work, and clinical-reasoning rows. Compare them on your own workflow and total cost.", "zh": "不能一概而论。SpaceXAI 的表格中，Grok 4.7 在法律和电气工程测试领先二者，但竞品在多项编程、终端、办公和临床推理项目更高。应按自己的工作流和总成本测试。"}
+    },
+    {
+      "question": {"en": "Does Grok 4.7 support image input?", "zh": "Grok 4.7 支持图片输入吗？"},
+      "answer": {"en": "Yes. It accepts text and image input and returns text output.", "zh": "支持。它可以接收文本和图片，并输出文本。"}
+    }
+  ],
+  "sources": [
+    {
+      "label": "Introducing Grok 4.7",
+      "url": "https://x.ai/news/grok-4-7",
+      "site": "SpaceXAI",
+      "checkedAt": "2026-09-22"
+    },
+    {
+      "label": "Grok 4.7 model documentation",
+      "url": "https://docs.x.ai/developers/grok-4-7",
+      "site": "SpaceXAI Docs",
+      "checkedAt": "2026-09-22"
+    },
+    {
+      "label": "SpaceXAI API pricing",
+      "url": "https://docs.x.ai/developers/pricing",
+      "site": "SpaceXAI Docs",
+      "checkedAt": "2026-09-22"
+    },
+    {
+      "label": "Grok 4.7 in Cursor",
+      "url": "https://prod.cursor.com/help/models-and-usage/grok-4-7",
+      "site": "Cursor",
+      "checkedAt": "2026-09-22"
+    },
+    {
+      "label": "Benchmarking Grok 4.7",
+      "url": "https://artificialanalysis.ai/articles/benchmarking-grok-4-7",
+      "site": "Artificial Analysis",
+      "checkedAt": "2026-09-22"
+    },
+    {
+      "label": "Grok 4.7 offensive security evaluation",
+      "url": "https://xbow.com/blog/grok-4-7-offensive-security-evaluation",
+      "site": "XBOW",
+      "checkedAt": "2026-09-22"
+    }
+  ],
+  "seo": {
+    "title": {
+      "en": "Grok 4.7 API: Pricing, Benchmarks & Context (2026)",
+      "zh": "Grok 4.7：API 价格、跑分与接入指南（2026）"
+    },
+    "description": {
+      "en": "Verified Grok 4.7 guide covering model ID, 500K context, short and long-context API pricing, complete benchmarks, safety claims, independent tests, and migration advice.",
+      "zh": "核验 Grok 4.7 模型 ID、50 万上下文、短与长上下文 API 价格、完整跑分、安全数据、独立评测和迁移建议。"
+    }
+  }
+}
