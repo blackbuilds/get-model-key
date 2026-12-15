@@ -3,7 +3,7 @@
   "status": "published",
   "topic": "api-key-setup",
   "publishedAt": "2026-09-03",
-  "updatedAt": "2026-09-03",
+  "updatedAt": "2026-12-15",
   "readingMinutes": 14,
   "coverImage": {
     "en": "/images/guides/claude-fable-5-1-api-guide-en.webp",
@@ -53,12 +53,14 @@
       },
       "paragraphs": {
         "en": [
-          "Claude Fable 5.1 is Anthropic's highest-capability public model for long-horizon agents, difficult coding work, research, and document-heavy workflows. It was released on September 1, 2026. Anthropic describes Fable 5.1 and the restricted-access Mythos 5.1 as the same underlying model with different safeguards.",
+          "Update (December 2026): Claude Fable 5.1 is an earlier model from September 2026. Anthropic's current flagship is now Claude Fable 5.2, listed at $8 input / $40 output per 1M tokens. For the current setup, see the [[guide:claude-fable-5-api-key-setup-2026|Claude Fable 5.2 API key guide]].",
+          "At its release on September 1, 2026, Claude Fable 5.1 was Anthropic's highest-capability public model, built for long-horizon agents, difficult coding work, research, and document-heavy workflows. Anthropic describes Fable 5.1 and the restricted-access Mythos 5.1 as the same underlying model with different safeguards.",
           "The API model ID is \"claude-fable-5-1\". It accepts text and images, returns text, supports a 1-million-token context window, and can generate up to 128,000 output tokens. Its training data cutoff is June 2026.",
           "Fable 5.1 is not the default choice for every application. [[https://platform.claude.com/docs/en/models/fable-5-1/overview|Anthropic recommends starting most workloads with Opus 5]] and moving to Fable 5.1 when difficult reasoning or long-running agent work justifies the higher price and latency."
         ],
         "zh": [
-          "Claude Fable 5.1 是 Anthropic 面向长时间运行的 Agent、高难度编程、研究和大型文档工作流推出的公开旗舰模型，发布日期为 2026 年 9 月 1 日。Anthropic 表示，Fable 5.1 与限量开放的 Mythos 5.1 使用同一个底层模型，但安全措施不同。",
+          "更新说明（2026 年 12 月）：Claude Fable 5.1 是 2026 年 9 月发布的早期型号，Anthropic 当前的旗舰模型已是 Claude Fable 5.2，标准价格为每百万 tokens 输入 $8、输出 $40。当前的配置方法请见[[guide:claude-fable-5-api-key-setup-2026|Claude Fable 5.2 API Key 指南]]。",
+          "Claude Fable 5.1 于 2026 年 9 月 1 日发布，是当时 Anthropic 面向长时间运行的 Agent、高难度编程、研究和大型文档工作流推出的公开旗舰模型。Anthropic 表示，Fable 5.1 与限量开放的 Mythos 5.1 使用同一个底层模型，但安全措施不同。",
           "它的 API 模型 ID 是 \"claude-fable-5-1\"。模型可接收文本和图片并输出文本，上下文窗口为 100 万 tokens，单次最多输出 12.8 万 tokens，训练数据截止到 2026 年 6 月。",
           "Fable 5.1 并不适合所有应用。[[https://platform.claude.com/docs/en/models/fable-5-1/overview|Anthropic 建议大多数工作负载先从 Opus 5 开始]]；只有当高难度推理或长任务 Agent 确实需要更强能力时，再承担 Fable 5.1 更高的价格和延迟。"
         ]
@@ -137,20 +139,20 @@
       },
       "paragraphs": {
         "en": [
-          "Standard Fable 5.1 pricing is $10 per million input tokens and $50 per million output tokens. A 5-minute cache write costs $12.50 per million tokens, a 1-hour write costs $20, and a cache read costs $0.25. Batch processing reduces standard input and output rates by 50%.",
+          "Standard Fable 5.1 pricing, checked in September 2026, was $10 per million input tokens and $50 per million output tokens. A 5-minute cache write costs $12.50 per million tokens, a 1-hour write costs $20, and a cache read costs $0.25. Batch processing reduces standard input and output rates by 50%.",
           "For example, a request with 1 million uncached input tokens and 100,000 output tokens costs $15 before tool charges: $10 for input plus $5 for output. The same token volume through Batch costs $7.50. Reading a 1-million-token cached prefix costs $0.25, although the original cache write is charged separately.",
           "These examples are arithmetic based on list prices, not a promise about the cost of a finished task. Adaptive thinking, retries, tools, cache creation, partner-platform fees, and regional routing can change the final bill. US-only inference applies a 1.1× multiplier."
         ],
         "zh": [
-          "Fable 5.1 的标准价格为输入 $10/百万 tokens、输出 $50/百万 tokens。5 分钟缓存写入为 $12.50/百万 tokens，1 小时写入为 $20，缓存读取仅为 $0.25。Batch 批处理的标准输入和输出价格均减半。",
+          "2026 年 9 月核验的 Fable 5.1 标准价格为输入 $10/百万 tokens、输出 $50/百万 tokens。5 分钟缓存写入为 $12.50/百万 tokens，1 小时写入为 $20，缓存读取仅为 $0.25。Batch 批处理的标准输入和输出价格均减半。",
           "举例来说，一次请求如果包含 100 万个未缓存输入 tokens，并生成 10 万个输出 tokens，在不计算工具费用时共需 $15：输入 $10，输出 $5。相同 token 数量使用 Batch 时为 $7.50。读取 100 万个已经缓存的前缀只需 $0.25，但首次写入缓存仍会单独计费。",
           "这些数字只是按照公开单价计算，并不代表完成一项任务一定花这么多。自适应思考、重试、工具调用、缓存创建、合作平台费用和区域路由都会影响最终账单；仅限美国的推理还会乘以 1.1。"
         ]
       },
       "table": {
         "caption": {
-          "en": "USD per 1 million tokens on the direct Claude API.",
-          "zh": "Claude 直连 API 每 100 万 tokens 的美元价格。"
+          "en": "USD per 1 million tokens on the direct Claude API, checked in September 2026.",
+          "zh": "Claude 直连 API 每 100 万 tokens 的美元价格，核验于 2026 年 9 月。"
         },
         "headers": {
           "en": ["Billing item", "Standard", "Batch"],
@@ -223,12 +225,12 @@
       },
       "paragraphs": {
         "en": [
-          "Opus 5 costs $5 per million input tokens and $25 per million output tokens, half the standard Fable 5.1 rates. It also has moderate rather than slow relative latency. This makes Opus 5 the practical starting point for most production systems.",
+          "In September 2026, Opus 5 cost $5 per million input tokens and $25 per million output tokens, half the standard Fable 5.1 rates at the time. It also has moderate rather than slow relative latency. This makes Opus 5 the practical starting point for most production systems.",
           "Move to Fable 5.1 when the task is difficult to recover from, requires many coordinated steps, or repeatedly fails with Opus 5 at high effort. Useful candidates include autonomous codebase work, long research runs, large document transformations, and computer-use workflows. Run an evaluation on completed-task quality and total cost instead of comparing one response in isolation.",
           "For a broader lineup comparison, see [[guide:claude-models-api-pricing|Claude models and API pricing]]."
         ],
         "zh": [
-          "Opus 5 的输入价格为 $5/百万 tokens，输出为 $25/百万 tokens，都是 Fable 5.1 标准价的一半；相对延迟也从 slow 降到 moderate。因此，大多数生产系统更适合先用 Opus 5。",
+          "2026 年 9 月时，Opus 5 的输入价格为 $5/百万 tokens，输出为 $25/百万 tokens，都是当时 Fable 5.1 标准价的一半；相对延迟也从 slow 降到 moderate。因此，大多数生产系统更适合先用 Opus 5。",
           "如果任务失败后很难恢复，需要连续协调许多步骤，或 Opus 5 在 high effort 下仍反复失败，再考虑 Fable 5.1。较合适的场景包括自主修改大型代码库、长时间研究、大型文档转换和电脑操作工作流。评测时应比较任务完成率和总成本，不要只看一次回答。",
           "如需查看完整产品线，请参考[[guide:claude-models-api-pricing|Claude 模型与 API 价格对比]]。"
         ]
@@ -240,8 +242,8 @@
         },
         "rows": [
           {
-            "en": ["Input / output per MTok", "$10 / $50", "$5 / $25"],
-            "zh": ["每百万 tokens 输入 / 输出", "$10 / $50", "$5 / $25"]
+            "en": ["Input / output per MTok (September 2026 prices)", "$10 / $50", "$5 / $25"],
+            "zh": ["每百万 tokens 输入 / 输出（2026 年 9 月价格）", "$10 / $50", "$5 / $25"]
           },
           {
             "en": ["Context / max output", "1M / 128K", "1M / 128K"],
@@ -389,8 +391,8 @@
         "zh": "Claude Fable 5.1 多少钱？"
       },
       "answer": {
-        "en": "The direct Claude API list price is $10 per million input tokens and $50 per million output tokens. Batch processing is $5 input and $25 output. Cache reads cost $0.25 per million tokens; cache writes cost more and are billed separately.",
-        "zh": "Claude 直连 API 的标准价为输入 $10/百万 tokens、输出 $50/百万 tokens；Batch 为输入 $5、输出 $25。缓存读取是 $0.25/百万 tokens，缓存写入价格更高并单独计费。"
+        "en": "The direct Claude API list price checked in September 2026 was $10 per million input tokens and $50 per million output tokens. Batch processing is $5 input and $25 output. Cache reads cost $0.25 per million tokens; cache writes cost more and are billed separately.",
+        "zh": "2026 年 9 月核验的 Claude 直连 API 标准价为输入 $10/百万 tokens、输出 $50/百万 tokens；Batch 为输入 $5、输出 $25。缓存读取是 $0.25/百万 tokens，缓存写入价格更高并单独计费。"
       }
     },
     {
@@ -478,8 +480,8 @@
       "zh": "Claude Fable 5.1 API 指南：价格、模型 ID 与迁移（2026）| Get Model Key"
     },
     "description": {
-      "en": "Claude Fable 5.1 API guide with model ID, $10/$50 pricing, 1M context, Python and TypeScript examples, official benchmarks, availability, and Fable 5 migration steps.",
-      "zh": "Claude Fable 5.1 API 完整指南：模型 ID、$10/$50 价格、100 万上下文、Python 与 TypeScript 示例、官方测试、可用平台及 Fable 5 迁移步骤。"
+      "en": "Claude Fable 5.1 API guide with model ID, $10/$50 pricing (checked September 2026), 1M context, Python and TypeScript examples, official benchmarks, availability, and Fable 5 migration steps.",
+      "zh": "Claude Fable 5.1 API 完整指南：模型 ID、$10/$50 价格（2026 年 9 月核验）、100 万上下文、Python 与 TypeScript 示例、官方测试、可用平台及 Fable 5 迁移步骤。"
     }
   }
 }

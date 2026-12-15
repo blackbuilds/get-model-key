@@ -3,7 +3,7 @@
   "status": "published",
   "topic": "api-key-setup",
   "publishedAt": "2026-09-09",
-  "updatedAt": "2026-09-09",
+  "updatedAt": "2026-12-15",
   "verification": {
     "method": "official-sources",
     "checkedAt": "2026-09-09",
@@ -61,11 +61,13 @@
       },
       "paragraphs": {
         "en": [
-          "OpenAI announced GPT-6 Astra on September 3, 2026. It is the company's flagship model for difficult end-to-end work across reasoning, coding, research, computer use, and document creation. The API model ID is gpt-6-astra.",
+          "Update (December 2026): GPT-6 Astra is an earlier model from September 2026. OpenAI's current flagship is now GPT-6.3 Astra, listed at $8 input / $40 output per 1M tokens. For the current setup, see the [[guide:gpt-6-3-astra-api-key-setup-2026|GPT-6.3 Astra API key guide]].",
+          "OpenAI announced GPT-6 Astra on September 3, 2026. It was the company's flagship model at the time, built for difficult end-to-end work across reasoning, coding, research, computer use, and document creation. The API model ID is gpt-6-astra.",
           "Availability is rolling out in phases across ChatGPT plans and the API. An API key does not guarantee immediate model access: your organization, usage tier, region, and rollout status still apply. Check the model list returned to your project before treating access as production-ready."
         ],
         "zh": [
-          "OpenAI 于 2026 年 9 月 3 日发布 GPT-6 Astra。它是面向高难度端到端任务的旗舰模型，重点覆盖推理、编程、研究、计算机操作和文档制作。API 模型 ID 为 gpt-6-astra。",
+          "更新说明（2026 年 12 月）：GPT-6 Astra 是 2026 年 9 月发布的早期型号，OpenAI 当前的旗舰模型已是 GPT-6.3 Astra，Standard 价格为每百万 token 输入 $8、输出 $40。当前的配置方法请见[[guide:gpt-6-3-astra-api-key-setup-2026|GPT-6.3 Astra API Key 指南]]。",
+          "OpenAI 于 2026 年 9 月 3 日发布 GPT-6 Astra。它是当时面向高难度端到端任务的旗舰模型，重点覆盖推理、编程、研究、计算机操作和文档制作。API 模型 ID 为 gpt-6-astra。",
           "ChatGPT 与 API 都采用分阶段开放。拥有 API Key 不等于账号已经获得模型权限，实际可用性仍取决于组织、用量层级、地区和开放进度。正式上线前，应先确认项目的模型列表中已经出现该模型。"
         ]
       },
@@ -141,18 +143,18 @@
       },
       "paragraphs": {
         "en": [
-          "Standard API pricing is $10.00 per million input tokens, $1.00 per million cached input tokens, $12.50 per million cache-write tokens, and $50.00 per million output tokens. These rates exclude separate tool-call charges.",
+          "Standard API pricing, checked in September 2026, was $10.00 per million input tokens, $1.00 per million cached input tokens, $12.50 per million cache-write tokens, and $50.00 per million output tokens. These rates exclude separate tool-call charges.",
           "Prompts longer than 272K input tokens use long-context pricing for the full request: input and cache rates are multiplied by 2, while output is multiplied by 1.5. Batch and Flex are priced at 50% of Standard; Fast mode is 2 times the applicable Standard rate. Always verify the live invoice rules on OpenAI's pricing page."
         ],
         "zh": [
-          "Standard API 价格为：输入每百万 token 10 美元、缓存输入 1 美元、缓存写入 12.50 美元、输出 50 美元。网页搜索、计算机操作等工具调用可能另行收费。",
+          "2026 年 9 月核验的 Standard API 价格为：输入每百万 token 10 美元、缓存输入 1 美元、缓存写入 12.50 美元、输出 50 美元。网页搜索、计算机操作等工具调用可能另行收费。",
           "当输入超过 272K token 时，整个请求按长上下文规则计费：输入与缓存价格乘以 2，输出价格乘以 1.5。Batch 与 Flex 为 Standard 的 50%，Fast 模式为对应 Standard 价格的 2 倍。最终账单规则请以 OpenAI 官方价格页为准。"
         ]
       },
       "table": {
         "headers": {
-          "en": ["Token type", "Standard price per 1M tokens"],
-          "zh": ["Token 类型", "Standard 每百万 token 价格"]
+          "en": ["Token type", "Standard price per 1M tokens (checked September 2026)"],
+          "zh": ["Token 类型", "Standard 每百万 token 价格（2026 年 9 月核验）"]
         },
         "rows": [
           {
@@ -238,8 +240,8 @@
       },
       "table": {
         "headers": {
-          "en": ["Model", "Input / output per 1M", "Best starting point"],
-          "zh": ["模型", "每百万输入 / 输出", "优先场景"]
+          "en": ["Model", "Input / output per 1M (September 2026 prices)", "Best starting point"],
+          "zh": ["模型", "每百万输入 / 输出（2026 年 9 月价格）", "优先场景"]
         },
         "rows": [
           {
@@ -364,8 +366,8 @@
         "zh": "GPT-6 Astra 多少钱？"
       },
       "answer": {
-        "en": "Standard API rates are $10 per million input tokens, $1 cached input, $12.50 cache writes, and $50 output. Long-context, tools, Batch, Flex, and Fast pricing can change the final cost.",
-        "zh": "Standard API 每百万 token 输入 $10、缓存输入 $1、缓存写入 $12.50、输出 $50；长上下文、工具、Batch、Flex 和 Fast 会改变最终费用。"
+        "en": "Standard API rates checked in September 2026 were $10 per million input tokens, $1 cached input, $12.50 cache writes, and $50 output. Long-context, tools, Batch, Flex, and Fast pricing can change the final cost.",
+        "zh": "2026 年 9 月核验的 Standard API 价格为每百万 token 输入 $10、缓存输入 $1、缓存写入 $12.50、输出 $50；长上下文、工具、Batch、Flex 和 Fast 会改变最终费用。"
       }
     },
     {
@@ -431,8 +433,8 @@
       "zh": "GPT-6 Astra API 指南：价格、模型 ID 与迁移（2026）| Get Model Key"
     },
     "description": {
-      "en": "GPT-6 Astra API guide with model ID, $10/$50 pricing, 1.05M context, reasoning settings, Python and TypeScript examples, availability, and migration steps.",
-      "zh": "GPT-6 Astra API 完整指南：模型 ID、$10/$50 价格、105 万上下文、推理设置、Python 与 TypeScript 示例、开放范围和迁移步骤。"
+      "en": "GPT-6 Astra API guide with model ID, $10/$50 pricing (checked September 2026), 1.05M context, reasoning settings, Python and TypeScript examples, availability, and migration steps.",
+      "zh": "GPT-6 Astra API 完整指南：模型 ID、$10/$50 价格（2026 年 9 月核验）、105 万上下文、推理设置、Python 与 TypeScript 示例、开放范围和迁移步骤。"
     }
   }
 }

@@ -5,7 +5,7 @@
   "pillar": true,
   "cluster": "china-ai",
   "publishedAt": "2026-06-08",
-  "updatedAt": "2026-09-13",
+  "updatedAt": "2026-12-15",
   "readingMinutes": 12,
   "title": {
     "en": "China AI API Keys Complete Guide (2026): DeepSeek, Kimi, Qwen, ERNIE & Doubao",
@@ -111,12 +111,12 @@
       "paragraphs": {
         "en": [
           "Chinese AI API platforms are generally more affordable than their international counterparts. Pricing is per million tokens, with input and output rates billed separately. DeepSeek and Doubao are the most cost-effective, while ERNIE 4.0 and Qwen-Max command higher prices for their premium capabilities.",
-          "DeepSeek V4 Flash still offers some of the lowest per-token rates among domestic APIs after the August 2026 update: peak cache-miss input/output is ¥3.0/¥9.0 per 1M tokens, idle is half. Moonshot's Kimi K3 is competitively priced for its long-context capabilities. Qwen offers tiered pricing from budget (Qwen-Turbo) to premium (Qwen-Max). ERNIE 4.0 is priced at a premium for its deep Chinese optimization. Doubao's pricing is aggressively low, targeting high-volume enterprise customers.",
+          "DeepSeek V4.1 Flash still offers some of the lowest per-token rates among domestic APIs: peak cache-miss input/output is ¥2.0/¥8.0 per 1M tokens, idle is half. Moonshot's Kimi K3 is competitively priced for its long-context capabilities. Qwen offers tiered pricing from budget (Qwen-Turbo) to premium (Qwen-Max). ERNIE 4.0 is priced at a premium for its deep Chinese optimization. Doubao's pricing is aggressively low, targeting high-volume enterprise customers.",
           "Most platforms also offer prompt caching discounts and free trial credits for new users. Always check the official pricing pages for the latest rates, as prices in the Chinese AI market change frequently."
         ],
         "zh": [
           "中国 AI API 平台通常比国际同类平台更经济实惠。按百万 token 计价，输入和输出分别计费。DeepSeek 和豆包性价比最高，而文心 4.0 和通义千问 Max 因其高端能力定价较高。",
-          "DeepSeek V4 Flash 在 2026 年 8 月调价后仍是国内 API 中较低的每 token 费率之一：高峰缓存未命中输入/输出为 ¥3.0/¥9.0 / 百万 tokens，空闲价减半。Moonshot 的 Kimi K3 考虑到其长上下文能力，定价有竞争力。通义千问提供从经济型（Qwen-Turbo）到高端型（Qwen-Max）的分层定价。文心 4.0 因其中文深度优化定价较高。豆包定价激进，面向高并发企业客户。",
+          "DeepSeek V4.1 Flash 仍是国内 API 中较低的每 token 费率之一：高峰缓存未命中输入/输出为 ¥2.0/¥8.0 / 百万 tokens，空闲价减半。Moonshot 的 Kimi K3 考虑到其长上下文能力，定价有竞争力。通义千问提供从经济型（Qwen-Turbo）到高端型（Qwen-Max）的分层定价。文心 4.0 因其中文深度优化定价较高。豆包定价激进，面向高并发企业客户。",
           "大多数平台还提供提示缓存折扣和新用户免费试用额度。建议查看官方定价页面获取最新价格，因为中国 AI 市场价格变动频繁。"
         ]
       }
