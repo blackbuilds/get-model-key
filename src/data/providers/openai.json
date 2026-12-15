@@ -20,30 +20,24 @@
   },
   "models": {
     "en": [
-      "GPT-6 Astra",
-      "GPT-5.6 Sol",
-      "GPT-5.6 Terra",
-      "GPT-5.6 Luna",
-      "GPT-5.4",
-      "GPT-4o",
-      "o4-mini",
-      "o3",
-      "o1",
-      "GPT-Image-2.5 Flare",
-      "GPT-Image-2.5 Sunburst"
+      "GPT-6.3 Astra",
+      "GPT-6.2 Sol",
+      "GPT-6.1 Terra",
+      "GPT-6 Luna",
+      "GPT-Image-2.6 Sunburst",
+      "GPT-Image-2.6 Flare",
+      "GPT-Live-1.1",
+      "GPT-Realtime-2.1"
     ],
     "zh": [
-      "GPT-6 Astra",
-      "GPT-5.6 Sol",
-      "GPT-5.6 Terra",
-      "GPT-5.6 Luna",
-      "GPT-5.4",
-      "GPT-4o",
-      "o4-mini",
-      "o3",
-      "o1",
-      "GPT-Image-2.5 Flare",
-      "GPT-Image-2.5 Sunburst"
+      "GPT-6.3 Astra",
+      "GPT-6.2 Sol",
+      "GPT-6.1 Terra",
+      "GPT-6 Luna",
+      "GPT-Image-2.6 Sunburst",
+      "GPT-Image-2.6 Flare",
+      "GPT-Live-1.1",
+      "GPT-Realtime-2.1"
     ]
   },
   "tags": [
@@ -56,26 +50,26 @@
     "open ai",
     "chatgpt api"
   ],
-  "lastVerified": "2026-09-09",
+  "lastVerified": "2026-12-14",
   "seo": {
     "title": {
-      "en": "OpenAI API Key - Official Access, Models & Quick Overview | Get Model Key",
-      "zh": "OpenAI API Key - 官方入口、模型与快速概览 | Get Model Key"
+      "en": "OpenAI API Key - GPT-6.3 Astra, Sol, Terra & Luna | Get Model Key",
+      "zh": "OpenAI API Key：GPT-6.3 Astra、Sol、Terra 与 Luna | Get Model Key"
     },
     "description": {
-      "en": "Find the official OpenAI API key page, browse common OpenAI models, and see what OpenAI is best for.",
-      "zh": "查看 OpenAI 官方 API Key 入口、常用模型和适用场景。"
+      "en": "Find the official OpenAI API key page and current GPT-6 flagship models: Astra, Sol, Terra, and Luna.",
+      "zh": "查看 OpenAI 官方 API Key 入口与当前 GPT-6 旗舰模型：Astra、Sol、Terra、Luna。"
     }
   },
   "img": "https://img.amz123.com/upload/image_cloud/202603/1773381100778523_ChatGPT-Logo.webp",
   "overview": {
     "en": [
-      "OpenAI provides widely used GPT and reasoning models via the Platform API, with a mature SDK ecosystem and extensive documentation.",
-      "Typical use cases include chat, coding assistants, tool calling, and multimodal apps through platform.openai.com."
+      "OpenAI provides GPT-6 flagship models via the Platform API, with a mature SDK ecosystem and extensive documentation.",
+      "Current flagship choices are GPT-6.3 Astra for the hardest reasoning and coding work, GPT-6.2 Sol for everyday production, GPT-6.1 Terra for efficient visual reasoning and computer use, and GPT-6 Luna for cost-sensitive high-volume tasks."
     ],
     "zh": [
-      "OpenAI 通过 Platform API 提供广泛使用的 GPT 与推理模型，SDK 生态成熟、文档完善。",
-      "常见场景包括对话、编程助手、工具调用与多模态应用，入口在 platform.openai.com。"
+      "OpenAI 通过 Platform API 提供 GPT-6 旗舰模型，SDK 生态成熟、文档完善。",
+      "当前旗舰选择包括：面向最难推理与编程任务的 GPT-6.3 Astra、面向日常生产的 GPT-6.2 Sol、面向高效视觉推理与计算机操作的 GPT-6.1 Terra，以及面向成本敏感高吞吐场景的 GPT-6 Luna。"
     ]
   },
   "howToGetKey": {
@@ -109,8 +103,8 @@
         "zh": "模型和价格看哪里？"
       },
       "answer": {
-        "en": "The pricing snapshot on this page is checked periodically, not updated in real time. Always confirm final charges on OpenAI’s official pricing page.",
-        "zh": "本页价格为定期核验的快照，并非实时数据。最终费用请始终以 OpenAI 官方定价页为准。"
+        "en": "As checked on December 14, 2026, Standard prices per 1M tokens are Astra $8/$40, Sol $2/$10, Terra $1/$5, and Luna $0.10/$0.50. This page is a periodic snapshot—confirm final charges on OpenAI’s official pricing page.",
+        "zh": "截至 2026 年 12 月 14 日核验，Standard 每百万 tokens 价格为：Astra $8/$40、Sol $2/$10、Terra $1/$5、Luna $0.10/$0.50。本页为定期快照，最终费用请以 OpenAI 官方定价页为准。"
       }
     }
   ]

@@ -6,7 +6,7 @@
   "cluster": "gemini",
   "pillarSlug": "gemini-api-key-complete-guide",
   "publishedAt": "2026-07-05",
-  "updatedAt": "2026-08-07",
+  "updatedAt": "2026-12-14",
   "readingMinutes": 8,
   "title": {
     "en": "Create a Gemini API Key in Google AI Studio: Step-by-Step Screens",
@@ -119,10 +119,10 @@
       },
       "paragraphs": {
         "en": [
-          "The Gemini API has its own SDK, but you can also use the OpenAI-compatible endpoint. Here's a simple example using the Google Gen AI Python SDK:"
+          "The Gemini API has its own SDK, but you can also use the OpenAI-compatible endpoint. Here's a simple example using the Google Gen AI Python SDK. To call Google's most capable Gemini 4 reasoning model, see [[guide:gemini-4-carbon-api-key-setup-2026|how to get a Gemini 4 Carbon API key]] for code that uses the gemini-4-carbon model ID."
         ],
         "zh": [
-          "Gemini API 有自己的 SDK，但也可以使用 OpenAI 兼容端点。以下是使用 Google Gen AI Python SDK 的简单示例："
+          "Gemini API 有自己的 SDK，但也可以使用 OpenAI 兼容端点。以下是使用 Google Gen AI Python SDK 的简单示例。如需调用 Google 能力最强的 Gemini 4 推理模型，请参阅 [[guide:gemini-4-carbon-api-key-setup-2026|如何获取 Gemini 4 Carbon API Key]]，其中提供了使用 gemini-4-carbon 模型 ID 的代码。"
         ]
       },
       "codeBlocks": [
@@ -174,19 +174,19 @@
       "label": "Google AI Studio",
       "url": "https://aistudio.google.com/",
       "site": "Google",
-      "checkedAt": "2026-07-29"
+      "checkedAt": "2026-12-14"
     },
     {
       "label": "Gemini API Documentation",
       "url": "https://ai.google.dev/gemini-api/docs",
       "site": "Google AI for Developers",
-      "checkedAt": "2026-07-29"
+      "checkedAt": "2026-12-14"
     },
     {
       "label": "Gemini API Pricing",
       "url": "https://ai.google.dev/gemini-api/docs/pricing",
       "site": "Google AI for Developers",
-      "checkedAt": "2026-07-29"
+      "checkedAt": "2026-12-14"
     }
   ],
   "seo": {

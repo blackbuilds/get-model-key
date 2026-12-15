@@ -3,90 +3,235 @@
   "status": "published",
   "topic": "comparison",
   "publishedAt": "2026-08-10",
-  "updatedAt": "2026-09-03",
+  "updatedAt": "2026-12-14",
   "readingMinutes": 12,
   "pillar": false,
   "cluster": "claude",
   "pillarSlug": "claude-api-key-complete-guide",
-  "title": {"en": "Claude Models & API Pricing: Fable 5.1, Opus, Sonnet and Haiku", "zh": "Claude 模型与 API 价格：Fable 5.1、Opus、Sonnet 和 Haiku"},
-  "excerpt": {"en": "Compare current Claude model pricing, Fable 5.1 cache rates, 1M context, Batch and Fast mode, tool charges, and data residency.", "zh": "对比当前 Claude 模型价格、Fable 5.1 缓存费率、100 万上下文、Batch、Fast mode、工具费用和数据驻留。"},
-  "tags": ["claude", "anthropic", "pricing", "models"],
-  "providerSlugs": ["anthropic"],
+  "title": {
+    "en": "Claude Models & API Pricing: Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5",
+    "zh": "Claude 模型与 API 价格：Fable 5.2、Opus 5.5、Sonnet 5.5、Haiku 5.5"
+  },
+  "excerpt": {
+    "en": "Compare current Claude Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5 prices, prompt caching, context windows, and Batch notes.",
+    "zh": "对比当前 Claude Fable 5.2、Opus 5.5、Sonnet 5.5 与 Haiku 5.5 的价格、提示缓存、上下文窗口和 Batch 说明。"
+  },
+  "tags": [
+    "claude",
+    "anthropic",
+    "pricing",
+    "models"
+  ],
+  "providerSlugs": [
+    "anthropic"
+  ],
   "sections": [
     {
       "id": "current-models",
-      "heading": {"en": "Current Claude Model Family", "zh": "当前 Claude 模型家族"},
+      "heading": {
+        "en": "Current Claude Model Family",
+        "zh": "当前 Claude 模型家族"
+      },
       "paragraphs": {
-        "en": ["Anthropic’s current core lineup spans four workload tiers. Claude Fable 5.1 is the highest-capability public model for difficult long-horizon agents, Opus 5 targets complex production coding and reasoning, Sonnet 5 balances speed and intelligence, and Haiku 4.5 prioritizes latency and cost.", "This comparison uses Anthropic’s official model overview and pricing pages checked on September 3, 2026. Anthropic recommends that most workloads start with Opus 5 and move to Fable 5.1 only when Opus at high effort falls short."],
-        "zh": ["Anthropic 当前核心产品线覆盖四个工作负载档位：Claude Fable 5.1 面向高难度长任务 Agent，Opus 5 面向复杂生产编程和推理，Sonnet 5 平衡速度与智能，Haiku 4.5 则优先考虑延迟与成本。", "本页使用 2026 年 9 月 3 日核验的 Anthropic 官方模型概览和价格页。Anthropic 建议大多数任务先使用 Opus 5；只有当 Opus high effort 仍无法胜任时，再切换到 Fable 5.1。"]
+        "en": [
+          "Anthropic’s current core lineup spans four workload tiers. Claude Fable 5.2 is for demanding long-horizon agentic work, Opus 5.5 targets long-running agentic coding and knowledge work, Sonnet 5.5 balances speed and intelligence, and Haiku 5.5 is built for high-volume latency-sensitive tasks.",
+          "API aliases are claude-fable-5-2, claude-opus-5-5, claude-sonnet-5-5, and claude-haiku-5-5. All four currently list a 1M context window and 128K max output, with a June 2026 reliable knowledge cutoff."
+        ],
+        "zh": [
+          "Anthropic 当前核心阵容覆盖四个负载档位：Claude Fable 5.2 面向高难度长程 Agent，Opus 5.5 面向长程编程与知识工作，Sonnet 5.5 兼顾速度与智能，Haiku 5.5 面向高吞吐、延迟敏感任务。",
+          "API 别名为 claude-fable-5-2、claude-opus-5-5、claude-sonnet-5-5、claude-haiku-5-5。四者当前均列出 1M 上下文与 128K 最大输出，可靠知识截止为 2026 年 6 月。"
+        ]
       }
     },
     {
       "id": "standard-pricing",
-      "heading": {"en": "Standard Token Pricing", "zh": "标准 Token 价格"},
+      "heading": {
+        "en": "Standard Token Pricing",
+        "zh": "标准 Token 价格"
+      },
       "paragraphs": {
-        "en": ["Claude API prices are quoted in USD per million tokens (MTok). Input and output are billed separately, and output tokens are materially more expensive across all four models.", "Choose by workload rather than price alone: Fable for maximum broadly available capability, Opus for complex production agents, Sonnet for the general-purpose balance, and Haiku for high-volume execution."],
-        "zh": ["Claude API 以美元/百万 tokens（MTok）报价，输入和输出分别计费，四个模型的输出 token 都明显贵于输入。", "模型选择不应只看价格：最高广泛可用能力选择 Fable，复杂生产智能体选择 Opus，通用平衡选择 Sonnet，高调用量执行选择 Haiku。"]
+        "en": [
+          "Claude API prices are quoted in USD per million tokens (MTok). Input and output are billed separately, and output tokens remain materially more expensive across the lineup.",
+          "As checked on December 14, 2026: Fable 5.2 is $8/$40, Opus 5.5 is $4/$20, Sonnet 5.5 is $2/$10, and Haiku 5.5 starts at $0.10/$0.50 for prompts up to 100,000 tokens."
+        ],
+        "zh": [
+          "Claude API 价格以美元 / 百万 tokens（MTok）计价。输入与输出分开计费，且输出单价明显高于输入。",
+          "截至 2026 年 12 月 14 日核验：Fable 5.2 为 $8/$40，Opus 5.5 为 $4/$20，Sonnet 5.5 为 $2/$10，Haiku 5.5 在提示词不超过 100,000 tokens 时起价 $0.10/$0.50。"
+        ]
       },
       "bullets": {
-        "en": ["Fable 5.1: $10 input · $50 output", "Opus 5: $5 input · $25 output", "Sonnet 5: $3 input · $15 output", "Haiku 4.5: $1 input · $5 output"],
-        "zh": ["Fable 5.1：输入 $10 · 输出 $50", "Opus 5：输入 $5 · 输出 $25", "Sonnet 5：输入 $3 · 输出 $15", "Haiku 4.5：输入 $1 · 输出 $5"]
+        "en": [
+          "Fable 5.2: $8 input / $40 output · 5m write $10 · 1h write $16 · cache hit $0.20",
+          "Opus 5.5: $4 / $20 · 5m $5 · 1h $8 · hit $0.20",
+          "Sonnet 5.5: $2 / $10 · 5m $2.50 · 1h $4 · hit $0.10",
+          "Haiku 5.5 (≤100k prompt): $0.10 / $0.50 · 5m $0.125 · 1h $0.20 · hit $0.01",
+          "Haiku 5.5 (>100k prompt): $0.50 / $2.50 · 5m $0.625 · 1h $1 · hit $0.05"
+        ],
+        "zh": [
+          "Fable 5.2：$8 输入 / $40 输出 · 5 分钟写入 $10 · 1 小时写入 $16 · 命中 $0.20",
+          "Opus 5.5：$4 / $20 · 5 分钟 $5 · 1 小时 $8 · 命中 $0.20",
+          "Sonnet 5.5：$2 / $10 · 5 分钟 $2.50 · 1 小时 $4 · 命中 $0.10",
+          "Haiku 5.5（提示词 ≤100k）：$0.10 / $0.50 · 5 分钟 $0.125 · 1 小时 $0.20 · 命中 $0.01",
+          "Haiku 5.5（提示词 >100k）：$0.50 / $2.50 · 5 分钟 $0.625 · 1 小时 $1 · 命中 $0.05"
+        ]
       }
     },
     {
-      "id": "sonnet-price-change",
-      "heading": {"en": "Sonnet 5 now uses standard pricing", "zh": "Sonnet 5 已执行标准价格"},
+      "id": "haiku-long-context-pricing",
+      "heading": {
+        "en": "Haiku 5.5 length-based pricing",
+        "zh": "Haiku 5.5 按提示词长度计价"
+      },
       "paragraphs": {
-        "en": ["Sonnet 5 has used its standard $3 per MTok input and $15 per MTok output rates since September 1, 2026. The $2/$10 introductory offer ended August 31.", "Current Sonnet 5 cache prices are $3.75 for a 5-minute write, $6 for a 1-hour write, and $0.30 for a cache read per MTok. New budgets should use these standard rates."],
-        "zh": ["Sonnet 5 已于 2026 年 9 月 1 日开始执行输入 $3/MTok、输出 $15/MTok 的标准价格，之前的 $2/$10 推广价于 8 月 31 日结束。", "Sonnet 5 当前每百万 tokens 的缓存价格为：5 分钟写入 $3.75，1 小时写入 $6，缓存读取 $0.30。新预算应使用这些标准费率。"]
+        "en": [
+          "Unlike the other current Claude models, Haiku 5.5 bills higher rates when a request’s prompt exceeds 100,000 tokens. Prompt length counts all input tokens, including cache reads and cache writes.",
+          "There is no longer a Sonnet introductory promo ending August 31, 2026 on the current pricing page. Sonnet 5.5 is listed at a steady $2/$10 Standard rate."
+        ],
+        "zh": [
+          "与其他当前 Claude 模型不同，当请求提示词超过 100,000 tokens 时，Haiku 5.5 会适用更高单价。提示词长度计入全部输入 tokens，包括缓存读与缓存写。",
+          "当前定价页已不再展示截至 2026 年 8 月 31 日的 Sonnet 推广价。Sonnet 5.5 以稳定的 $2/$10 Standard 价格列出。"
+        ]
       }
     },
     {
       "id": "prompt-caching",
-      "heading": {"en": "Prompt Caching Prices", "zh": "提示缓存价格"},
+      "heading": {
+        "en": "Prompt Caching Prices",
+        "zh": "提示缓存价格"
+      },
       "paragraphs": {
-        "en": ["Anthropic separates cache creation from cache reads. For Fable 5.1, a 5-minute write costs $12.50 per MTok, a 1-hour write costs $20, and a cache read costs $0.25. Other Claude models use their own published cache rates.", "Caching is valuable when long system instructions, documents, or examples repeat across requests. Calculate whether reuse is frequent enough to offset the initial write premium."],
-        "zh": ["Anthropic 将缓存创建与缓存读取分开计费。Fable 5.1 的 5 分钟写入为 $12.50/MTok，1 小时写入为 $20，缓存读取为 $0.25；其他 Claude 模型采用各自公布的缓存费率。", "当长系统指令、文档或示例在多个请求中重复时，缓存很有价值。应计算复用频率是否足以覆盖首次写入的溢价。"]
+        "en": [
+          "Anthropic separates cache creation from cache reads. A 5-minute cache write costs 1.25× the base input price and a 1-hour write costs 2×. Cache-hit multipliers now vary by model: Fable 5.2 uses 0.025×, while Opus 5.5 and Sonnet 5.5 use 0.05×.",
+          "Use automatic top-level cache_control for most apps, or explicit breakpoints when you need finer control over exactly what is cached."
+        ],
+        "zh": [
+          "Anthropic 将缓存创建与缓存读取分开计价。5 分钟缓存写入为基价 1.25×，1 小时写入为 2×。缓存命中倍率现按模型区分：Fable 5.2 为 0.025×，Opus 5.5 与 Sonnet 5.5 为 0.05×。",
+          "大多数应用可用顶层自动 cache_control；需要精细控制缓存范围时，再使用显式断点。"
+        ]
       }
     },
     {
       "id": "context-batch-fast",
-      "heading": {"en": "Context Windows, Batch and Fast Mode", "zh": "上下文窗口、Batch 与 Fast Mode"},
+      "heading": {
+        "en": "Context Windows, Batch and Fast Mode",
+        "zh": "上下文窗口、Batch 与 Fast Mode"
+      },
       "paragraphs": {
-        "en": ["Fable 5.1, Opus 5 and Sonnet 5 include a full 1M-token context window at standard per-token rates and support 128K synchronous output. Haiku 4.5 supports 200K input and 64K output.", "Batch API reduces both input and output prices by 50%. Fast mode is a research preview for Opus 5 and Opus 4.8 on the first-party Claude API; Opus 5 Fast mode costs $10 input and $50 output per MTok. Fast mode cannot be combined with Batch."],
-        "zh": ["Fable 5.1、Opus 5 和 Sonnet 5 以标准 token 单价包含完整 100 万上下文窗口，同步输出上限为 12.8 万；Haiku 4.5 支持 20 万输入和 6.4 万输出。", "Batch API 的输入和输出价格均享受 50% 折扣。Fast mode 是 Opus 5 和 Opus 4.8 在第一方 Claude API 上的研究预览；Opus 5 Fast mode 输入 $10、输出 $50/MTok，且不能与 Batch 组合使用。"]
+        "en": [
+          "Fable 5.2, Opus 5.5, Sonnet 5.5, and Haiku 5.5 all list a 1M-token context window and 128K max output on the current overview. Batch processing remains available at discounted rates on the official pricing page.",
+          "Fast mode is documented for Fable 5.2 and Opus 5.5 at premium token rates. Confirm partner-cloud availability separately if you deploy outside the first-party Claude API."
+        ],
+        "zh": [
+          "当前概览中，Fable 5.2、Opus 5.5、Sonnet 5.5 与 Haiku 5.5 均列出 1M 上下文与 128K 最大输出。Batch 仍可在官方定价页按折扣价使用。",
+          "Fast mode 文档覆盖 Fable 5.2 与 Opus 5.5，并以更高 token 单价计费。若部署在非官方 Claude API，请另行确认合作云可用性。"
+        ]
       }
     },
     {
       "id": "routing-and-tools",
-      "heading": {"en": "Data Residency and Tool Charges", "zh": "数据驻留与工具费用"},
+      "heading": {
+        "en": "Data Residency and Tool Charges",
+        "zh": "数据驻留与工具费用"
+      },
       "paragraphs": {
-        "en": ["For Claude 4.6 and later, US-only inference selected through inference_geo applies a 1.1× multiplier to input, output, cache writes, and cache reads. Default global routing uses standard prices.", "Web search costs $10 per 1,000 searches plus normal tokens. Web fetch has no separate tool fee, but fetched content becomes billable input. Code execution includes 1,550 free organization-hours per month and then costs $0.05 per container-hour when it is not free through eligible web search or fetch usage."],
-        "zh": ["Claude 4.6 及更高版本通过 inference_geo 选择仅限美国推理时，输入、输出、缓存写入和缓存读取统一应用 1.1 倍乘数；默认全球路由使用标准价格。", "网络搜索每 1,000 次 $10，另计正常 token；Web fetch 没有单独工具费，但抓取内容会成为计费输入。代码执行每个组织每月包含 1,550 免费小时，在未通过符合条件的网络搜索或抓取免费使用时，超出部分按每容器小时 $0.05 收费。"]
+        "en": [
+          "For Claude 4.6 and later, US-only inference selected through inference_geo applies a 1.1× multiplier to input, output, cache writes, and cache reads. Default global routing uses standard prices.",
+          "Web search costs $10 per 1,000 searches plus normal tokens. Web fetch has no separate tool fee, but fetched content becomes billable input. Code execution includes 1,550 free organization-hours per month and then costs $0.05 per container-hour when it is not free through eligible web search or fetch usage."
+        ],
+        "zh": [
+          "Claude 4.6 及更高版本通过 inference_geo 选择仅限美国推理时，输入、输出、缓存写入和缓存读取统一应用 1.1 倍乘数；默认全球路由使用标准价格。",
+          "网络搜索每 1,000 次 $10，另计正常 token；Web fetch 没有单独工具费，但抓取内容会成为计费输入。代码执行每个组织每月包含 1,550 免费小时，在未通过符合条件的网络搜索或抓取免费使用时，超出部分按每容器小时 $0.05 收费。"
+        ]
       }
     },
     {
       "id": "managed-agents",
-      "heading": {"en": "Claude Managed Agents and Cost Control", "zh": "Claude Managed Agents 与成本控制"},
+      "heading": {
+        "en": "Claude Managed Agents and Cost Control",
+        "zh": "Claude Managed Agents 与成本控制"
+      },
       "paragraphs": {
-        "en": ["Claude Managed Agents bill model tokens at standard rates plus $0.08 per running session-hour. Idle, rescheduling, and terminated time is not billed as runtime. Batch, Fast mode, data-residency, and partner-cloud pricing modifiers do not apply to Managed Agents sessions.", "For cost control, route simple work to Haiku, general production work to Sonnet, complex agents to Opus, and highest-capability workloads to Fable. Add prompt caching for repeated context and Batch for non-interactive jobs."],
-        "zh": ["Claude Managed Agents 按标准模型 token 价格计费，并额外按每个运行中的会话小时 $0.08 收取运行时间费用；idle、rescheduling 和 terminated 状态不计运行时费用。Batch、Fast mode、数据驻留和合作云平台价格修饰符不适用于 Managed Agents 会话。", "控制成本时，可将简单任务路由给 Haiku，通用生产任务给 Sonnet，复杂智能体给 Opus，最高能力需求给 Fable；重复上下文使用提示缓存，非交互任务使用 Batch。"]
+        "en": [
+          "Claude Managed Agents bill model tokens at standard rates plus $0.08 per running session-hour. Idle, rescheduling, and terminated time is not billed as runtime. Batch, Fast mode, data-residency, and partner-cloud pricing modifiers do not apply to Managed Agents sessions.",
+          "For cost control, route simple work to Haiku, general production work to Sonnet, complex agents to Opus, and highest-capability workloads to Fable. Add prompt caching for repeated context and Batch for non-interactive jobs."
+        ],
+        "zh": [
+          "Claude Managed Agents 按标准模型 token 价格计费，并额外按每个运行中的会话小时 $0.08 收取运行时间费用；idle、rescheduling 和 terminated 状态不计运行时费用。Batch、Fast mode、数据驻留和合作云平台价格修饰符不适用于 Managed Agents 会话。",
+          "控制成本时，可将简单任务路由给 Haiku，通用生产任务给 Sonnet，复杂智能体给 Opus，最高能力需求给 Fable；重复上下文使用提示缓存，非交互任务使用 Batch。"
+        ]
       }
     }
   ],
   "faq": [
-    {"question": {"en": "Which Claude model is cheapest?", "zh": "哪个 Claude 模型最便宜？"}, "answer": {"en": "Claude Haiku 4.5 is the lowest-cost current core model at $1 input and $5 output per MTok.", "zh": "Claude Haiku 4.5 是当前核心模型中价格最低的版本，输入 $1、输出 $5/MTok。"}},
-    {"question": {"en": "What is Sonnet 5's current price?", "zh": "Sonnet 5 当前价格是多少？"}, "answer": {"en": "Sonnet 5 costs $3 per MTok input and $15 per MTok output. Its introductory offer ended August 31, 2026.", "zh": "Sonnet 5 当前输入为 $3/MTok，输出为 $15/MTok；推广价已于 2026 年 8 月 31 日结束。"}},
-    {"question": {"en": "Do current Claude models support 1M context?", "zh": "当前 Claude 模型都支持 1M 上下文吗？"}, "answer": {"en": "Fable 5.1, Opus 5 and Sonnet 5 do. Haiku 4.5 has a 200K context window.", "zh": "Fable 5.1、Opus 5 和 Sonnet 5 支持 100 万；Haiku 4.5 的上下文窗口为 20 万。"}},
-    {"question": {"en": "Can prompt caching and Batch be combined?", "zh": "提示缓存和 Batch 可以组合吗？"}, "answer": {"en": "Yes. Batch and prompt-caching discounts can be combined. Fast mode cannot be combined with Batch.", "zh": "可以，Batch 和提示缓存折扣能够组合；Fast mode 不能与 Batch 组合。"}}
+    {
+      "question": {
+        "en": "Which Claude model is cheapest?",
+        "zh": "哪个 Claude 模型最便宜？"
+      },
+      "answer": {
+        "en": "Claude Haiku 5.5 is the lowest-cost current core model, starting at $0.10 input and $0.50 output per MTok for prompts up to 100,000 tokens.",
+        "zh": "Claude Haiku 5.5 是当前核心模型中价格最低的版本，提示词不超过 100,000 tokens 时起价为输入 $0.10、输出 $0.50/MTok。"
+      }
+    },
+    {
+      "question": {
+        "en": "What is the current Sonnet 5.5 price?",
+        "zh": "Sonnet 5.5 当前价格是多少？"
+      },
+      "answer": {
+        "en": "Sonnet 5.5 is listed at $2 input and $10 output per MTok. The earlier Sonnet 5 introductory promo that ended August 31, 2026 is no longer shown on the current pricing page.",
+        "zh": "Sonnet 5.5 当前标价为输入 $2、输出 $10/MTok。此前 Sonnet 5 截至 2026 年 8 月 31 日的推广价已不再出现在当前定价页上。"
+      }
+    },
+    {
+      "question": {
+        "en": "Do current Claude models support 1M context?",
+        "zh": "当前 Claude 模型都支持 1M 上下文吗？"
+      },
+      "answer": {
+        "en": "Yes. Fable 5.2, Opus 5.5, Sonnet 5.5, and Haiku 5.5 all list a 1M-token context window on the current overview.",
+        "zh": "是。当前概览中，Fable 5.2、Opus 5.5、Sonnet 5.5 与 Haiku 5.5 均列出 1M 上下文窗口。"
+      }
+    },
+    {
+      "question": {
+        "en": "Can prompt caching and Batch be combined?",
+        "zh": "提示缓存和 Batch 可以组合吗？"
+      },
+      "answer": {
+        "en": "Yes. Batch and prompt-caching discounts can be combined. Fast mode cannot be combined with Batch.",
+        "zh": "可以，Batch 和提示缓存折扣能够组合；Fast mode 不能与 Batch 组合。"
+      }
+    }
   ],
   "sources": [
-    {"label": "Anthropic Models & Pricing", "url": "https://platform.claude.com/docs/en/about-claude/pricing", "site": "Anthropic", "checkedAt": "2026-09-03"},
-    {"label": "Claude Fable 5.1 Overview", "url": "https://platform.claude.com/docs/en/models/fable-5-1/overview", "site": "Anthropic", "checkedAt": "2026-09-03"},
-    {"label": "What's New in Fable 5.1", "url": "https://platform.claude.com/docs/en/models/fable-5-1/whats-new-fable-5-1", "site": "Anthropic", "checkedAt": "2026-09-03"}
+    {
+      "label": "Anthropic Models & Pricing",
+      "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "site": "Anthropic",
+      "checkedAt": "2026-12-14"
+    },
+    {
+      "label": "Claude Models Overview",
+      "url": "https://platform.claude.com/docs/en/about-claude/models/overview",
+      "site": "Anthropic",
+      "checkedAt": "2026-12-14"
+    },
+    {
+      "label": "Anthropic 中文定价",
+      "url": "https://platform.claude.com/docs/zh-CN/about-claude/pricing",
+      "site": "Anthropic",
+      "checkedAt": "2026-12-14"
+    }
   ],
   "seo": {
-    "title": {"en": "Claude Models & API Pricing 2026 | Get Model Key", "zh": "Claude 模型与 API 价格 2026 | Get Model Key"},
-    "description": {"en": "Compare Claude Fable 5.1, Opus 5, Sonnet 5 and Haiku 4.5 pricing, context, output, prompt caching, Batch, Fast mode, tools and data residency.", "zh": "对比 Claude Fable 5.1、Opus 5、Sonnet 5 与 Haiku 4.5 的价格、上下文、输出、提示缓存、Batch、Fast mode、工具和数据驻留。"}
+    "title": {
+      "en": "Claude Models & API Pricing 2026 | Get Model Key",
+      "zh": "Claude 模型与 API 价格 2026 | Get Model Key"
+    },
+    "description": {
+      "en": "Compare Claude Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5 pricing, context, output, prompt caching, Batch and Fast mode.",
+      "zh": "对比 Claude Fable 5.2、Opus 5.5、Sonnet 5.5 与 Haiku 5.5 的价格、上下文、输出、提示缓存、Batch 和 Fast mode。"
+    }
   }
 }

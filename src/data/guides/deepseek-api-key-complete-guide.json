@@ -5,15 +5,15 @@
   "pillar": true,
   "cluster": "deepseek",
   "publishedAt": "2026-06-18",
-  "updatedAt": "2026-09-13",
+  "updatedAt": "2026-12-14",
   "readingMinutes": 12,
   "title": {
     "en": "DeepSeek API Key Complete Guide (2026): Setup, Pricing & Usage",
     "zh": "DeepSeek API Key 完全指南（2026）：开通、定价与使用"
   },
   "excerpt": {
-    "en": "Complete guide to DeepSeek API: get a key, use the new deepseek-flash model ID, understand V4.1 Flash pricing, and call the API with the OpenAI SDK.",
-    "zh": "DeepSeek API 完全指南：获取 Key、使用新的 deepseek-flash 模型 ID、理解 V4.1 Flash 定价，并通过 OpenAI SDK 调用。"
+    "en": "Complete guide to DeepSeek API: how to get your key, understand deepseek-flash (V4.1 Flash) and V4 Pro pricing, use OpenAI-compatible SDK, and leverage current DeepSeek models effectively.",
+    "zh": "DeepSeek API 完全指南：如何获取 Key、理解 deepseek-flash（V4.1 Flash）与 V4 Pro 定价、使用 OpenAI 兼容 SDK，以及有效利用当前 DeepSeek 模型。"
   },
   "tags": [
     "deepseek",
@@ -34,14 +34,14 @@
       },
       "paragraphs": {
         "en": [
-          "DeepSeek is a Chinese AI company known for cost-efficient coding and reasoning models. Its current API model is DeepSeek V4.1 Flash, available through the canonical deepseek-flash ID with OpenAI-compatible and Anthropic-compatible formats.",
+          "DeepSeek is a Chinese AI company that has gained significant international attention for its high-performance, low-cost language models. The DeepSeek API provides programmatic access to current V4 endpoints — deepseek-flash and deepseek-v4-pro — with OpenAI-compatible and Anthropic-compatible base URLs.",
           "DeepSeek's search interest grew over 60% in 2026, making it one of the fastest-rising AI API providers. Its combination of competitive pricing, strong reasoning capabilities, and OpenAI SDK compatibility has made it a popular choice for developers worldwide.",
-          "What surprised us most in testing was the cost-to-quality ratio. Even after the August 2026 rate update, DeepSeek V4 Flash remains far cheaper than GPT-4-class international APIs for comparable Chinese-language and coding workloads. For budget-conscious projects or high-volume applications, it is still hard to beat — especially if you shift non-interactive jobs into idle hours."
+          "What surprised us most in testing was the cost-to-quality ratio. Even after the August 2026 rate update, DeepSeek V4.1 Flash remains far cheaper than GPT-4-class international APIs for comparable Chinese-language and coding workloads. For budget-conscious projects or high-volume applications, it is still hard to beat — especially if you shift non-interactive jobs into idle hours."
         ],
         "zh": [
-          "DeepSeek 是一家以高性价比代码与推理模型受到关注的中国 AI 公司。当前 API 主力模型为 DeepSeek V4.1 Flash，官方模型 ID 是 deepseek-flash，同时兼容 OpenAI 与 Anthropic 格式。",
+          "DeepSeek 是一家中国 AI 公司，因其高性能、低成本的模型而获得国际关注。DeepSeek API 提供对当前 V4 接口 deepseek-flash 和 deepseek-v4-pro 的编程访问，同时兼容 OpenAI 与 Anthropic 格式。",
           "DeepSeek 的搜索热度在 2026 年增长超过 60%，是增长最快的 AI API 供应商之一。竞争性定价、强推理能力和 OpenAI SDK 兼容性的组合，使其成为全球开发者的热门选择。",
-          "测试中最让我们惊讶的是性价比。即便经历 2026 年 8 月调价，DeepSeek V4 Flash 在中文和编程负载上仍远低于 GPT-4 级别国际 API。对于预算敏感的项目或高用量应用，尤其是把非交互任务排到空闲时段时，仍然很难找到更好的选择。"
+          "测试中最让我们惊讶的是性价比。即便经历 2026 年 8 月调价，DeepSeek V4.1 Flash 在中文和编程负载上仍远低于 GPT-4 级别国际 API。对于预算敏感的项目或高用量应用，尤其是把非交互任务排到空闲时段时，仍然很难找到更好的选择。"
         ]
       }
     },
@@ -53,22 +53,22 @@
       },
       "paragraphs": {
         "en": [
-          "DeepSeek V4.1 Flash is now the main API model. For architecture, benchmarks, live prices, compatibility aliases, and the V4 Pro routing change, see [[guide:deepseek-v4-1-flash-api-guide|the DeepSeek V4.1 Flash API guide]]."
+          "DeepSeek currently offers two V4 API models. For a full price table, cache rates, peak/idle windows, and concurrency limits, see [[guide:deepseek-v4-models-pricing|DeepSeek V4.1 Flash vs V4 Pro pricing]]. For architecture, benchmarks, and compatibility aliases, see [[guide:deepseek-v4-1-flash-api-guide|the DeepSeek V4.1 Flash API guide]]."
         ],
         "zh": [
-          "DeepSeek V4.1 Flash 已成为当前主力 API 模型。架构、跑分、实时价格、兼容别名和 V4 Pro 路由变化见 [[guide:deepseek-v4-1-flash-api-guide|DeepSeek V4.1 Flash API 指南]]。"
+          "DeepSeek 目前通过 API 提供两款 V4 模型。完整价格表、缓存费率、高峰/空闲时段和并发限制见 [[guide:deepseek-v4-models-pricing|DeepSeek V4.1 Flash 与 V4 Pro 定价]]；架构、跑分和兼容别名见 [[guide:deepseek-v4-1-flash-api-guide|DeepSeek V4.1 Flash API 指南]]。"
         ]
       },
       "bullets": {
         "en": [
-          "deepseek-flash (DeepSeek V4.1 Flash) — Native text and image input, 1M context, 384K maximum output, thinking controls, and OpenAI/Anthropic-compatible API formats.",
-          "deepseek-v4-flash and deepseek-v4-flash-vision-exp — Retired names that temporarily route to V4.1 Flash for compatibility.",
-          "deepseek-v4-pro — Scheduled to route to V4.1 Flash from September 14, 2026 at 04:00 UTC until V4.1 Pro launches."
+          "deepseek-flash (DeepSeek-V4.1-Flash-1214) — High-throughput V4 model. 1M context, 384K max output, thinking and non-thinking modes, OpenAI and Anthropic API formats. Best default for cost and concurrency (limit 2500).",
+          "deepseek-v4-pro (DeepSeek-V4-Pro-0813) — Higher-capability V4 tier at 3× Flash token rates. Same 1M context and 384K output, concurrency limit 500.",
+          "Older aliases such as deepseek-chat / deepseek-reasoner may still appear in older code samples. Confirm current IDs in the official docs and console before production use."
         ],
         "zh": [
-          "deepseek-flash（DeepSeek V4.1 Flash）—— 原生支持文本与图片输入、1M 上下文、最大 384K 输出、推理强度控制，以及兼容 OpenAI/Anthropic 的 API 格式。",
-          "deepseek-v4-flash 与 deepseek-v4-flash-vision-exp —— 已退役的名称，暂时兼容路由到 V4.1 Flash。",
-          "deepseek-v4-pro —— 计划从 2026 年 9 月 14 日 04:00 UTC 起路由到 V4.1 Flash，直到 V4.1 Pro 发布。"
+          "deepseek-flash（DeepSeek-V4.1-Flash-1214）—— 高吞吐 V4 模型。1M 上下文、最大 384K 输出，支持思考与非思考，兼容 OpenAI 与 Anthropic API。成本和并发的默认首选（并发限制 2500）。",
+          "deepseek-v4-pro（DeepSeek-V4-Pro-0813）—— 更高能力的 V4 档，token 单价约为 Flash 的 3 倍。同样是 1M 上下文和 384K 输出，并发限制 500。",
+          "旧代码示例里仍可能出现 deepseek-chat / deepseek-reasoner 等别名。投产前请以官方文档和控制台中的当前 ID 为准。"
         ]
       }
     },
@@ -95,23 +95,25 @@
       },
       "paragraphs": {
         "en": [
-          "DeepSeek bills cache-hit input, cache-miss input, and output separately. V4.1 Flash idle rates are half the weekday peak rates. Peak hours are Beijing time 09:00–12:00 and 14:00–18:00.",
-          "The snapshot below is CNY per 1M tokens. See [[guide:deepseek-v4-1-flash-api-guide|the V4.1 Flash guide]] for the full price table, migration date, and evaluation notes."
+          "DeepSeek uses a pay-per-token model with separate rates for cache-hit input, cache-miss input, and output. After the August 2026 update, each rate also splits into peak and idle windows. Idle rates are half of peak. Peak hours are Beijing time 09:00–12:00 and 14:00–18:00.",
+          "The snapshot below is CNY per 1M tokens. For the full table, including concurrency and API features, see [[guide:deepseek-v4-models-pricing|the V4 Flash vs Pro pricing guide]]."
         ],
         "zh": [
-          "DeepSeek 将缓存命中输入、缓存未命中输入和输出分开计费。V4.1 Flash 空闲价为工作日高峰价的一半，高峰时段是北京时间 09:00–12:00、14:00–18:00。",
-          "以下为人民币 / 百万 token 快照。完整价格表、迁移时间和评测说明见 [[guide:deepseek-v4-1-flash-api-guide|V4.1 Flash 指南]]。"
+          "DeepSeek 采用按 token 付费模式，缓存命中输入、缓存未命中输入和输出分别计价。2026 年 8 月调价后，每档再按高峰/空闲时段计价，空闲价为高峰价一半。高峰时段为北京时间 9:00–12:00、14:00–18:00。",
+          "以下快照以人民币 / 百万 tokens 计。完整表格（含并发和 API 功能）见 [[guide:deepseek-v4-models-pricing|V4 Flash 与 V4 Pro 定价指南]]。"
         ]
       },
       "bullets": {
         "en": [
-          "deepseek-flash: cache-hit ¥0.02 idle / ¥0.04 peak · cache-miss ¥1 idle / ¥2 peak · output ¥4 idle / ¥8 peak",
+          "deepseek-flash: cache-hit ¥0.02 idle / ¥0.04 peak · cache-miss ¥1.0 idle / ¥2.0 peak · output ¥4.0 idle / ¥8.0 peak",
+          "deepseek-v4-pro: cache-hit ¥0.15 idle / ¥0.30 peak · cache-miss ¥4.5 idle / ¥9.0 peak · output ¥13.5 idle / ¥27.0 peak",
           "Fee formula: token usage × the applicable model rate; promotional balance is deducted before prepaid balance",
           "Prompt caching still matters: cache-hit input is a small fraction of cache-miss input, so keep reusable prefixes stable",
           "Idle-window discount: schedule batch jobs outside Beijing time 09:00–12:00 and 14:00–18:00 to pay half the peak rate"
         ],
         "zh": [
-          "deepseek-flash：缓存命中 空闲 ¥0.02 / 高峰 ¥0.04 · 缓存未命中 空闲 ¥1 / 高峰 ¥2 · 输出 空闲 ¥4 / 高峰 ¥8",
+          "deepseek-flash：缓存命中 空闲 ¥0.02 / 高峰 ¥0.04 · 缓存未命中 空闲 ¥1.0 / 高峰 ¥2.0 · 输出 空闲 ¥4.0 / 高峰 ¥8.0",
+          "deepseek-v4-pro：缓存命中 空闲 ¥0.15 / 高峰 ¥0.30 · 缓存未命中 空闲 ¥4.5 / 高峰 ¥9.0 · 输出 空闲 ¥13.5 / 高峰 ¥27.0",
           "扣费公式：token 消耗量 × 对应单价；赠送余额优先于充值余额扣减",
           "提示缓存仍然关键：缓存命中输入远低于缓存未命中，应保持可复用前缀稳定",
           "空闲折扣：把批处理排到北京时间 9:00–12:00、14:00–18:00 之外，可按高峰价一半计费"
@@ -135,10 +137,10 @@
       "codeBlocks": [
         {
           "language": "python",
-          "code": "from openai import OpenAI\n\nclient = OpenAI(\n    api_key=\"your-deepseek-key\",\n    base_url=\"https://api.deepseek.com\"\n)\n\nresponse = client.chat.completions.create(\n    model=\"deepseek-flash\",\n    messages=[{\"role\": \"user\", \"content\": \"Hello!\"}]\n)\n\nprint(response.choices[0].message.content)",
+          "code": "from openai import OpenAI\n\n# Before (OpenAI):\n# client = OpenAI(api_key=\"sk-...\", base_url=\"https://api.openai.com/v1\")\n\n# After (DeepSeek) — only 2 lines change:\nclient = OpenAI(\n    api_key=\"your-deepseek-key\",\n    base_url=\"https://api.deepseek.com\"  # Official OpenAI-compatible base URL\n)\n\nresponse = client.chat.completions.create(\n    model=\"deepseek-flash\",  # or \"deepseek-v4-pro\"\n    messages=[{\"role\": \"user\", \"content\": \"Hello!\"}]\n)\n\nprint(response.choices[0].message.content)",
           "caption": {
-            "en": "Updated September 2026 for the canonical V4.1 Flash model ID",
-            "zh": "2026 年 9 月更新为 V4.1 Flash 官方模型 ID"
+            "en": "Tested August 2026 — works with openai SDK >= 1.0",
+            "zh": "2026 年 8 月实测 —— 适用于 openai SDK >= 1.0"
           }
         }
       ]
@@ -165,14 +167,14 @@
         "en": [
           "Function calling: Supported but behavior differs slightly — test your tool-use prompts carefully",
           "JSON mode: Supported, but we found it less reliable than OpenAI for complex nested schemas",
-          "Vision: V4.1 Flash natively accepts text and image input",
+          "Vision: Not supported (text-only models as of July 2026)",
           "Streaming: Fully compatible — SSE format works identically",
           "Embeddings: Available via a separate endpoint, not part of the chat API"
         ],
         "zh": [
           "函数调用：支持但行为略有不同 —— 务必仔细测试你的工具使用提示",
           "JSON 模式：支持，但复杂嵌套 schema 下我们发现不如 OpenAI 可靠",
-          "视觉：V4.1 Flash 原生支持文本和图片输入",
+          "视觉：不支持（截至 2026 年 7 月仅为文本模型）",
           "流式：完全兼容 —— SSE 格式完全一致",
           "向量嵌入：通过单独端点提供，不属于聊天 API"
         ]
@@ -217,8 +219,8 @@
         "zh": "DeepSeek API 比 OpenAI 便宜吗？"
       },
       "answer": {
-        "en": "Generally yes, especially on V4 Flash idle hours. After the August 2026 update, Flash peak cache-miss input/output is ¥3.0/¥9.0 per 1M tokens and idle is half. Exact savings still depend on cache-hit rate, thinking-token output, and whether traffic lands in peak hours.",
-        "zh": "通常是的，尤其是 V4 Flash 的空闲时段。2026 年 8 月调价后，Flash 高峰缓存未命中输入/输出为 ¥3.0/¥9.0 / 百万 tokens，空闲价减半。具体节省多少仍取决于缓存命中率、思考 token 输出，以及流量是否落在高峰时段。"
+        "en": "Generally yes, especially on V4 Flash idle hours. As checked on December 14, 2026, Flash peak cache-miss input/output is ¥2.0/¥8.0 per 1M tokens and idle is half. Exact savings still depend on cache-hit rate, thinking-token output, and whether traffic lands in peak hours.",
+        "zh": "通常是的，尤其是 V4 Flash 的空闲时段。截至 2026 年 12 月 14 日核验，Flash 高峰缓存未命中输入/输出为 ¥2.0/¥8.0 / 百万 tokens，空闲价减半。具体节省多少仍取决于缓存命中率、思考 token 输出，以及流量是否落在高峰时段。"
       }
     },
     {
@@ -257,13 +259,13 @@
       "label": "DeepSeek API Documentation",
       "url": "https://api-docs.deepseek.com/",
       "site": "DeepSeek",
-      "checkedAt": "2026-08-21"
+      "checkedAt": "2026-12-14"
     },
     {
       "label": "DeepSeek API Pricing",
       "url": "https://api-docs.deepseek.com/quick_start/pricing",
       "site": "DeepSeek",
-      "checkedAt": "2026-08-21"
+      "checkedAt": "2026-12-14"
     }
   ],
   "seo": {

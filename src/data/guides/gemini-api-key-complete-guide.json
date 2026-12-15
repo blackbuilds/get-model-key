@@ -5,7 +5,7 @@
   "pillar": true,
   "cluster": "gemini",
   "publishedAt": "2026-07-29",
-  "updatedAt": "2026-09-03",
+  "updatedAt": "2026-12-14",
   "readingMinutes": 9,
   "title": {
     "en": "Gemini API Key: Get a Google AI Studio Key (2026)",
@@ -15,12 +15,23 @@
     "en": "Create and manage a Gemini API key in Google AI Studio, understand the current free and paid tiers, migrate to Auth keys, and test a secure first request.",
     "zh": "通过 Google AI Studio 创建并管理 Gemini API Key，了解当前免费与付费层级、Auth key 迁移要求，并安全完成第一次请求。"
   },
-  "tags": ["gemini api key", "google ai api key", "google ai studio", "auth key", "free tier"],
-  "providerSlugs": ["google"],
+  "tags": [
+    "gemini api key",
+    "google ai api key",
+    "google ai studio",
+    "auth key",
+    "free tier"
+  ],
+  "providerSlugs": [
+    "google"
+  ],
   "sections": [
     {
       "id": "official-entry",
-      "heading": { "en": "Official Gemini API key page", "zh": "Gemini API Key 官方入口" },
+      "heading": {
+        "en": "Official Gemini API key page",
+        "zh": "Gemini API Key 官方入口"
+      },
       "paragraphs": {
         "en": [
           "Create and manage your key on the official Google AI Studio API Keys page: https://aistudio.google.com/app/apikey. A new user who accepts the terms gets a default Google Cloud project and API key automatically; you can also create another key and associate it with a project.",
@@ -32,13 +43,26 @@
         ]
       },
       "bullets": {
-        "en": ["Sign in to Google AI Studio", "Accept the Gemini API terms", "Open the API Keys page", "Copy the Auth key and store it as GEMINI_API_KEY"],
-        "zh": ["登录 Google AI Studio", "接受 Gemini API 条款", "打开 API Keys 页面", "复制 Auth key，并保存为 GEMINI_API_KEY 环境变量"]
+        "en": [
+          "Sign in to Google AI Studio",
+          "Accept the Gemini API terms",
+          "Open the API Keys page",
+          "Copy the Auth key and store it as GEMINI_API_KEY"
+        ],
+        "zh": [
+          "登录 Google AI Studio",
+          "接受 Gemini API 条款",
+          "打开 API Keys 页面",
+          "复制 Auth key，并保存为 GEMINI_API_KEY 环境变量"
+        ]
       }
     },
     {
       "id": "auth-key-migration",
-      "heading": { "en": "Important: migrate Standard keys before September 2026", "zh": "重要：在 2026 年 9 月前迁移 Standard key" },
+      "heading": {
+        "en": "Important: migrate Standard keys before September 2026",
+        "zh": "重要：在 2026 年 9 月前迁移 Standard key"
+      },
       "paragraphs": {
         "en": [
           "Google states that the Gemini API will reject Standard keys in September 2026. New AI Studio keys are already Auth keys. If an older integration uses a Standard key, open AI Studio and migrate it before the deadline to prevent service interruption.",
@@ -52,43 +76,64 @@
     },
     {
       "id": "free-and-paid",
-      "heading": { "en": "What the Gemini free tier actually includes", "zh": "Gemini 免费层实际包含什么" },
+      "heading": {
+        "en": "What the Gemini free tier actually includes",
+        "zh": "Gemini 免费层实际包含什么"
+      },
       "paragraphs": {
         "en": [
           "New accounts begin on the Free Tier. It provides free input and output for selected Gemini models, subject to the active limits shown for your project in AI Studio. Google does not promise one universal RPM or daily quota: limits depend on the model, project tier, account status, and available capacity.",
           "The Paid Tier requires linking billing. Google's current billing guide says some accounts must prepay at least $10. Paid usage provides higher limits, access to additional models and features, and different data-use terms. Since March 2026, Gemini API usage is excluded from the $300 Google Cloud Free Trial credit.",
-          "Rate limits apply per project, not per API key. Check the live RPM, TPM, and RPD values in AI Studio before deployment."
+          "Rate limits apply per project, not per API key. Check the live RPM, TPM, and RPD values in AI Studio before deployment.",
+          "As of December 14, 2026, Gemini 4 Carbon and Neon are paid-only, while Hydrogen and several Flash-tier models still list Free-tier token usage. Confirm the model card in AI Studio before assuming free access."
         ],
         "zh": [
           "新账户从免费层开始。部分 Gemini 模型的输入和输出可在免费层内免费使用，但必须遵守 AI Studio 中该项目显示的实时限额。Google 并未承诺统一的 RPM 或每日请求数；限额会随模型、项目层级、账户状态和可用容量变化。",
           "升级付费层需要关联结算账户。Google 当前结算文档说明，部分账户需要至少预付 10 美元。付费层具有更高限额、更多模型和功能，并采用不同的数据使用条款。自 2026 年 3 月起，Gemini API 用量不再适用 Google Cloud 300 美元免费试用金。",
-          "限额按项目计算，而不是按单个 API Key 计算。上线前应在 AI Studio 查看实时 RPM、TPM 与 RPD。"
+          "限额按项目计算，而不是按单个 API Key 计算。上线前应在 AI Studio 查看实时 RPM、TPM 与 RPD。",
+          "截至 2026 年 12 月 14 日，Gemini 4 Carbon 与 Neon 仅付费可用，Hydrogen 与部分 Flash 档模型仍列出免费层 token 用量。是否免费请以 AI Studio 模型卡片为准。"
         ]
       }
     },
     {
       "id": "first-call",
-      "heading": { "en": "Test the key with the current Google Gen AI SDK", "zh": "使用当前 Google Gen AI SDK 测试 Key" },
+      "heading": {
+        "en": "Test the key with the current Google Gen AI SDK",
+        "zh": "使用当前 Google Gen AI SDK 测试 Key"
+      },
       "paragraphs": {
-        "en": ["Install Google's current SDK, keep the secret in an environment variable, and make a small request before adding application logic. Replace the model ID only with one shown as available in your AI Studio project."],
-        "zh": ["安装 Google 当前 SDK，把密钥放在环境变量中，并先发送最小请求，再接入业务逻辑。模型 ID 应以你的 AI Studio 项目实际可用列表为准。"]
+        "en": [
+          "Install Google's current SDK, keep the secret in an environment variable, and make a small request before adding application logic. Replace the model ID only with one shown as available in your AI Studio project."
+        ],
+        "zh": [
+          "安装 Google 当前 SDK，把密钥放在环境变量中，并先发送最小请求，再接入业务逻辑。模型 ID 应以你的 AI Studio 项目实际可用列表为准。"
+        ]
       },
       "codeBlocks": [
         {
           "language": "python",
           "code": "from google import genai\nimport os\n\nclient = genai.Client(api_key=os.environ[\"GEMINI_API_KEY\"])\nresponse = client.models.generate_content(\n    model=\"gemini-3.5-flash\",\n    contents=\"Reply with exactly: KEY_WORKS\",\n)\nprint(response.text)",
-          "caption": { "en": "Server-side Python key check", "zh": "服务端 Python Key 检查" }
+          "caption": {
+            "en": "Server-side Python key check",
+            "zh": "服务端 Python Key 检查"
+          }
         },
         {
           "language": "bash",
           "code": "curl \"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent\" \\\n  -H \"x-goog-api-key: $GEMINI_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -X POST \\\n  -d '{\"contents\":[{\"parts\":[{\"text\":\"Reply with exactly: KEY_WORKS\"}]}]}'",
-          "caption": { "en": "Minimal cURL request", "zh": "最小 cURL 请求" }
+          "caption": {
+            "en": "Minimal cURL request",
+            "zh": "最小 cURL 请求"
+          }
         }
       ]
     },
     {
       "id": "troubleshooting",
-      "heading": { "en": "Common key and quota errors", "zh": "常见 Key 与配额错误" },
+      "heading": {
+        "en": "Common key and quota errors",
+        "zh": "常见 Key 与配额错误"
+      },
       "paragraphs": {
         "en": [
           "A 400 response usually indicates an invalid request or unavailable model ID. A 403 can indicate a key, project, terms, API restriction, or supported-region problem. A 429 RESOURCE_EXHAUSTED response means a rate or spend limit was reached; wait and retry with backoff, reduce request size, or inspect the project's current limits in AI Studio.",
@@ -102,39 +147,96 @@
     },
     {
       "id": "related-guides",
-      "heading": { "en": "Choose the right follow-up guide", "zh": "按需要继续阅读" },
+      "heading": {
+        "en": "Choose the right follow-up guide",
+        "zh": "按需要继续阅读"
+      },
       "paragraphs": {
-        "en": ["For a screen-by-screen AI Studio walkthrough, use [[guide:how-to-get-gemini-api-key|the step-by-step key tutorial]]. For key and project management, use [[guide:google-ai-studio-api-key|the Google AI Studio guide]]. For a code-first path, use [[guide:gemini-api-key-quickstart-2026|the Gemini API quickstart]]. For model prices, see [[guide:google-gemini-api-pricing|the current Gemini model pricing guide]]."],
-        "zh": ["需要逐屏操作说明，请阅读[[guide:how-to-get-gemini-api-key|获取 Key 分步教程]]；需要管理 Key 与项目，请阅读[[guide:google-ai-studio-api-key|Google AI Studio 指南]]；希望直接运行代码，请阅读[[guide:gemini-api-key-quickstart-2026|Gemini API 快速入门]]；模型价格请查看[[guide:google-gemini-api-pricing|当前 Gemini 模型定价指南]]。"]
+        "en": [
+          "For a screen-by-screen AI Studio walkthrough, use [[guide:how-to-get-gemini-api-key|the step-by-step key tutorial]]. For key and project management, use [[guide:google-ai-studio-api-key|the Google AI Studio guide]]. For a code-first path, use [[guide:gemini-api-key-quickstart-2026|the Gemini API quickstart]]. For model prices, see [[guide:google-gemini-api-pricing|the current Gemini model pricing guide]]. To set up and call Google's most capable Gemini 4 reasoning model, see [[guide:gemini-4-carbon-api-key-setup-2026|how to get a Gemini 4 Carbon API key]]."
+        ],
+        "zh": [
+          "需要逐屏操作说明，请阅读[[guide:how-to-get-gemini-api-key|获取 Key 分步教程]]；需要管理 Key 与项目，请阅读[[guide:google-ai-studio-api-key|Google AI Studio 指南]]；希望直接运行代码，请阅读[[guide:gemini-api-key-quickstart-2026|Gemini API 快速入门]]；模型价格请查看[[guide:google-gemini-api-pricing|当前 Gemini 模型定价指南]]；如需接入并调用 Google 能力最强的 Gemini 4 推理模型，请阅读[[guide:gemini-4-carbon-api-key-setup-2026|如何获取 Gemini 4 Carbon API Key]]。"
+        ]
       }
     }
   ],
   "faq": [
     {
-      "question": { "en": "What is the official Gemini API key URL?", "zh": "Gemini API Key 的官方网址是什么？" },
-      "answer": { "en": "Use https://aistudio.google.com/app/apikey. This is Google AI Studio's official key-management page.", "zh": "请使用 https://aistudio.google.com/app/apikey，这是 Google AI Studio 官方密钥管理页面。" }
+      "question": {
+        "en": "What is the official Gemini API key URL?",
+        "zh": "Gemini API Key 的官方网址是什么？"
+      },
+      "answer": {
+        "en": "Use https://aistudio.google.com/app/apikey. This is Google AI Studio's official key-management page.",
+        "zh": "请使用 https://aistudio.google.com/app/apikey，这是 Google AI Studio 官方密钥管理页面。"
+      }
     },
     {
-      "question": { "en": "Is a Gemini API key free?", "zh": "Gemini API Key 免费吗？" },
-      "answer": { "en": "Creating a key is free. Selected models have a Free Tier with project-specific limits; paid usage requires billing.", "zh": "创建 Key 本身免费。部分模型提供带项目限额的免费层；付费用量需要开通结算。" }
+      "question": {
+        "en": "Is a Gemini API key free?",
+        "zh": "Gemini API Key 免费吗？"
+      },
+      "answer": {
+        "en": "Creating a key is free. Selected models have a Free Tier with project-specific limits; paid usage requires billing.",
+        "zh": "创建 Key 本身免费。部分模型提供带项目限额的免费层；付费用量需要开通结算。"
+      }
     },
     {
-      "question": { "en": "Do I need a credit card for the Free Tier?", "zh": "使用免费层需要信用卡吗？" },
-      "answer": { "en": "Google describes new accounts as starting on the Free Tier. Billing and a payment method are needed only when upgrading to a Paid Tier.", "zh": "Google 说明新账户默认从免费层开始；升级付费层时才需要设置结算与支付方式。" }
+      "question": {
+        "en": "Do I need a credit card for the Free Tier?",
+        "zh": "使用免费层需要信用卡吗？"
+      },
+      "answer": {
+        "en": "Google describes new accounts as starting on the Free Tier. Billing and a payment method are needed only when upgrading to a Paid Tier.",
+        "zh": "Google 说明新账户默认从免费层开始；升级付费层时才需要设置结算与支付方式。"
+      }
     },
     {
-      "question": { "en": "Are Gemini limits shared across API keys?", "zh": "多个 Gemini API Key 是否共享限额？" },
-      "answer": { "en": "Limits are applied per Google Cloud project, not per API key.", "zh": "限额按 Google Cloud 项目计算，而不是按单个 API Key 计算。" }
+      "question": {
+        "en": "Are Gemini limits shared across API keys?",
+        "zh": "多个 Gemini API Key 是否共享限额？"
+      },
+      "answer": {
+        "en": "Limits are applied per Google Cloud project, not per API key.",
+        "zh": "限额按 Google Cloud 项目计算，而不是按单个 API Key 计算。"
+      }
     }
   ],
   "sources": [
-    { "label": "Using Gemini API keys", "url": "https://ai.google.dev/gemini-api/docs/api-key", "site": "Google AI for Developers", "checkedAt": "2026-08-10" },
-    { "label": "Gemini API billing", "url": "https://ai.google.dev/gemini-api/docs/billing", "site": "Google AI for Developers", "checkedAt": "2026-08-10" },
-    { "label": "Gemini API rate limits", "url": "https://ai.google.dev/gemini-api/docs/rate-limits", "site": "Google AI for Developers", "checkedAt": "2026-08-10" },
-    { "label": "Gemini API pricing", "url": "https://ai.google.dev/gemini-api/docs/pricing", "site": "Google AI for Developers", "checkedAt": "2026-08-10" }
+    {
+      "label": "Using Gemini API keys",
+      "url": "https://ai.google.dev/gemini-api/docs/api-key",
+      "site": "Google AI for Developers",
+      "checkedAt": "2026-12-14"
+    },
+    {
+      "label": "Gemini API billing",
+      "url": "https://ai.google.dev/gemini-api/docs/billing",
+      "site": "Google AI for Developers",
+      "checkedAt": "2026-12-14"
+    },
+    {
+      "label": "Gemini API rate limits",
+      "url": "https://ai.google.dev/gemini-api/docs/rate-limits",
+      "site": "Google AI for Developers",
+      "checkedAt": "2026-12-14"
+    },
+    {
+      "label": "Gemini API pricing",
+      "url": "https://ai.google.dev/gemini-api/docs/pricing",
+      "site": "Google AI for Developers",
+      "checkedAt": "2026-12-14"
+    }
   ],
   "seo": {
-    "title": { "en": "Gemini API Key: Get a Free Google AI Studio Key (2026)", "zh": "Gemini API Key 获取：Google AI Studio 免费层与教程（2026）" },
-    "description": { "en": "Create a Gemini API key at aistudio.google.com/app/apikey. Check the Free Tier, migrate to Auth keys, secure the key, and test your first request.", "zh": "在 aistudio.google.com/app/apikey 创建 Gemini API Key，了解免费层、Auth key 迁移、安全配置并完成首次请求。" }
+    "title": {
+      "en": "Gemini API Key: Get a Free Google AI Studio Key (2026)",
+      "zh": "Gemini API Key 获取：Google AI Studio 免费层与教程（2026）"
+    },
+    "description": {
+      "en": "Create a Gemini API key at aistudio.google.com/app/apikey. Check the Free Tier, migrate to Auth keys, secure the key, and test your first request.",
+      "zh": "在 aistudio.google.com/app/apikey 创建 Gemini API Key，了解免费层、Auth key 迁移、安全配置并完成首次请求。"
+    }
   }
 }

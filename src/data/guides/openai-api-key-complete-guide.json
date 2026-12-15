@@ -5,7 +5,7 @@
   "pillar": true,
   "cluster": "openai",
   "publishedAt": "2026-07-10",
-  "updatedAt": "2026-08-07",
+  "updatedAt": "2026-12-14",
   "readingMinutes": 12,
   "title": {
     "en": "OpenAI API Key Complete Guide (2026): Setup, Pricing, Errors & Best Practices",
@@ -102,11 +102,11 @@
       },
       "paragraphs": {
         "en": [
-          "OpenAI charges per token, not per request. Input tokens (what you send) and output tokens (what the model generates) are priced separately. Different models have different rates — GPT-4o is more expensive than GPT-4o-mini, and o-series reasoning models carry a premium for their extended thinking. For a full breakdown of every model's per-token cost, see our [[guide:openai-api-pricing|OpenAI API pricing guide]].",
+          "OpenAI charges per token, not per request. Input tokens (what you send) and output tokens (what the model generates) are priced separately. Different models have different rates — GPT-4o is more expensive than GPT-4o-mini, and o-series reasoning models carry a premium for their extended thinking. For a full breakdown of every model's per-token cost, see our [[guide:openai-api-pricing|OpenAI API pricing guide]]. For setup steps, code examples, and error fixes for the current flagship, see [[guide:gpt-6-3-astra-api-key-setup-2026|how to get a GPT-6.3 Astra API key]].",
           "You can set monthly spending limits in the dashboard to avoid surprise bills. New accounts sometimes receive free trial credits, but these are time-limited and should not be relied upon for production."
         ],
         "zh": [
-          "OpenAI 按 token 计费，不是按请求次数。输入 token（你发送的内容）和输出 token（模型生成的内容）分别计价。不同模型价格不同——GPT-4o 比 GPT-4o-mini 贵，o 系列推理模型因为扩展思考能力定价更高。每个模型的完整 token 单价，请参阅我们的 [[guide:openai-api-pricing|OpenAI API 定价详解]]。",
+          "OpenAI 按 token 计费，不是按请求次数。输入 token（你发送的内容）和输出 token（模型生成的内容）分别计价。不同模型价格不同——GPT-4o 比 GPT-4o-mini 贵，o 系列推理模型因为扩展思考能力定价更高。每个模型的完整 token 单价，请参阅我们的 [[guide:openai-api-pricing|OpenAI API 定价详解]]。如需了解当前旗舰模型的接入步骤、代码示例和报错排查，请参阅 [[guide:gpt-6-3-astra-api-key-setup-2026|如何获取 GPT-6.3 Astra API Key]]。",
           "你可以在后台设置月度消费上限，避免意外账单。新账号有时会获得免费试用额度，但有有效期，不应依赖它跑生产。"
         ]
       }
@@ -226,19 +226,19 @@
       "label": "OpenAI API Keys Documentation",
       "url": "https://platform.openai.com/docs/guides/production-best-practices",
       "site": "OpenAI Platform",
-      "checkedAt": "2026-07-29"
+      "checkedAt": "2026-12-14"
     },
     {
       "label": "OpenAI API Pricing",
       "url": "https://openai.com/api/pricing/",
       "site": "OpenAI",
-      "checkedAt": "2026-07-29"
+      "checkedAt": "2026-12-14"
     },
     {
       "label": "OpenAI API Rate Limits",
       "url": "https://platform.openai.com/docs/guides/rate-limits",
       "site": "OpenAI Platform",
-      "checkedAt": "2026-07-29"
+      "checkedAt": "2026-12-14"
     }
   ],
   "seo": {

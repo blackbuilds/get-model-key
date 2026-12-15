@@ -105,7 +105,8 @@
     text-shadow: 0 2px 24px rgba(0,0,0,.78);
   }
 
-  .frontier-orbit-sol .frontier-planet {
+
+.frontier-orbit-sol .frontier-planet {
     width: 230px;
     height: 230px;
     left: -62px;
@@ -173,17 +174,17 @@
     text-shadow: 0 2px 24px rgba(0,0,0,.72);
   }
 
-  .gemini-spectrum-prism .gemini-glyph {
+  .gemini-spectrum-carbon .gemini-glyph {
     background: conic-gradient(from 35deg, #4285f4, #a142f4, #ea4335, #fbbc04, #34a853, #4285f4);
     box-shadow: 0 0 54px rgba(66,133,244,.42);
   }
 
-  .gemini-spectrum-pulse .gemini-glyph {
+  .gemini-spectrum-neon .gemini-glyph {
     background: linear-gradient(135deg, #8ab4f8, #4285f4 42%, #7c4dff 72%, #f28b82);
     box-shadow: 0 0 54px rgba(124,77,255,.4);
   }
 
-  .gemini-spectrum-lite .gemini-glyph {
+  .gemini-spectrum-hydrogen .gemini-glyph {
     background: linear-gradient(135deg, #81c995, #34a853 44%, #fbbc04 100%);
     box-shadow: 0 0 54px rgba(52,168,83,.36);
   }

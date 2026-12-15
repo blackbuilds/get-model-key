@@ -6,15 +6,15 @@
   "cluster": "openai",
   "pillarSlug": "openai-api-key-complete-guide",
   "publishedAt": "2026-06-14",
-  "updatedAt": "2026-09-09",
+  "updatedAt": "2026-12-14",
   "readingMinutes": 11,
   "title": {
-    "en": "OpenAI API Pricing Explained (2026 Guide)",
-    "zh": "OpenAI API 定价详解（2026 指南）"
+    "en": "OpenAI API Pricing Explained (GPT-6.3 Astra, Sol, Terra, Luna)",
+    "zh": "OpenAI API 定价详解（GPT-6.3 Astra、Sol、Terra、Luna）"
   },
   "excerpt": {
-    "en": "Understand current OpenAI API pricing across GPT-6 Astra, GPT-5.6 Sol, Terra and Luna, Standard, Batch, Flex and Fast processing, image models, tools, and practical cost estimation.",
-    "zh": "全面理解当前 OpenAI API 定价：GPT-6 Astra、GPT-5.6 Sol、Terra 与 Luna，Standard、Batch、Flex、Fast 处理模式、图片模型、工具费用及成本估算。"
+    "en": "Current OpenAI Standard prices for GPT-6.3 Astra, GPT-6.2 Sol, GPT-6.1 Terra, and GPT-6 Luna, plus caching, Batch, and processing-tier notes.",
+    "zh": "当前 OpenAI GPT-6.3 Astra、GPT-6.2 Sol、GPT-6.1 Terra 与 GPT-6 Luna 的 Standard 价格，以及缓存、Batch 与处理档位说明。"
   },
   "tags": [
     "openai",
@@ -27,39 +27,35 @@
   ],
   "sections": [
     {
-      "id": "openai-frontier-models",
+      "id": "gpt-6-flagship-models",
       "heading": {
-        "en": "OpenAI Frontier Models: GPT-6 Astra and GPT-5.6",
-        "zh": "OpenAI 前沿模型：GPT-6 Astra 与 GPT-5.6"
+        "en": "GPT-6 Flagship Models and Standard Prices",
+        "zh": "GPT-6 旗舰模型与 Standard 价格"
       },
       "paragraphs": {
         "en": [
-          "GPT-6 Astra now leads OpenAI's frontier lineup for the hardest end-to-end and agentic work. The GPT-5.6 family remains available in three cost and capability tiers: Sol for flagship professional work, Terra for balance, and Luna for cost-sensitive, high-volume workloads.",
-          "At Standard short-context rates, Astra costs $10.00 input and $50.00 output per 1M tokens; Sol costs $4.00 input and $20.00 output; Terra costs $2.00 input and $12.00 output; Luna costs $0.20 input and $1.20 output.",
-          "Astra supports reasoning effort from low through max, while the GPT-5.6 models also support none. The visual comparison above is a price snapshot checked on September 9, 2026, not a live billing feed. See our [[guide:gpt-6-astra-api-guide|GPT-6 Astra API guide]] for long-context pricing and migration details."
+          "The GPT-6 flagship family currently spans four clear cost and capability tiers. Astra targets the hardest reasoning and coding projects, Sol covers everyday production work, Terra emphasizes efficient visual reasoning and computer use, and Luna is optimized for cost-sensitive high-volume tasks.",
+          "As checked on December 14, 2026, Standard prices per 1M tokens are: GPT-6.3 Astra $8 input / $40 output; GPT-6.2 Sol $2 / $10; GPT-6.1 Terra $1 / $5; GPT-6 Luna $0.10 / $0.50. Cached input and 30-minute cache writes are listed separately on OpenAI’s pricing page.",
+          "Model IDs are gpt-6.3-astra, gpt-6.2-sol, gpt-6.1-terra, and gpt-6-luna. All four share a 1.05M context window and up to 128K max output in the current models overview. For the earlier GPT-6 Astra release, see our [[guide:gpt-6-astra-api-guide|GPT-6 Astra API guide]]."
         ],
         "zh": [
-          "GPT-6 Astra 现已成为 OpenAI 前沿阵容中面向最复杂端到端任务与智能体工作的旗舰模型。GPT-5.6 家族仍提供三个能力与成本档位：Sol 面向旗舰专业任务，Terra 平衡能力与成本，Luna 针对高调用量低成本负载。",
-          "按 Standard 短上下文价格，Astra 每百万 token 输入 $10.00、输出 $50.00；Sol 输入 $4.00、输出 $20.00；Terra 输入 $2.00、输出 $12.00；Luna 输入 $0.20、输出 $1.20。",
-          "Astra 的推理强度从 low 到 max，GPT-5.6 模型还支持 none。上方可视化为 2026 年 9 月 9 日核验的价格快照，并非实时账单数据。长上下文计价与迁移细节参见[[guide:gpt-6-astra-api-guide|GPT-6 Astra API 指南]]。"
+          "GPT-6 旗舰家族当前分为四个清晰的成本与能力档位。Astra 面向最难的推理与编程项目，Sol 覆盖日常生产，Terra 侧重高效视觉推理与计算机操作，Luna 适合成本敏感的高吞吐任务。",
+          "截至 2026 年 12 月 14 日核验，Standard 每百万 tokens 价格为：GPT-6.3 Astra 输入 $8 / 输出 $40；GPT-6.2 Sol $2 / $10；GPT-6.1 Terra $1 / $5；GPT-6 Luna $0.10 / $0.50。缓存输入与 30 分钟缓存写入价格见 OpenAI 官方定价页。",
+          "模型 ID 分别为 gpt-6.3-astra、gpt-6.2-sol、gpt-6.1-terra、gpt-6-luna。当前模型概览中，四者均提供 1.05M 上下文与最高 128K 输出。早期的 GPT-6 Astra 版本见[[guide:gpt-6-astra-api-guide|GPT-6 Astra API 指南]]。"
         ]
       },
       "bullets": {
         "en": [
-          "Astra: $10.00 input · $1.00 cached input · $12.50 cache write · $50.00 output",
-          "Sol: $4.00 input · $0.40 cached input · $5.00 cache write · $20.00 output",
-          "Terra: $2.00 input · $0.20 cached input · $2.50 cache write · $12.00 output",
-          "Luna: $0.20 input · $0.02 cached input · $0.25 cache write · $1.20 output",
-          "All four: 128K maximum output · 1.05M context window",
-          "Tools: Functions · Web search · File search · Computer use"
+          "GPT-6.3 Astra (gpt-6.3-astra): $8 / $40 · cached input $0.40 · 30m cache write $10",
+          "GPT-6.2 Sol (gpt-6.2-sol): $2 / $10 · cached input $0.10 · 30m cache write $2.50",
+          "GPT-6.1 Terra (gpt-6.1-terra): $1 / $5 · cached input $0.05 · 30m cache write $1.25",
+          "GPT-6 Luna (gpt-6-luna): $0.10 / $0.50 · cached input $0.01 · 30m cache write $0.125"
         ],
         "zh": [
-          "Astra：输入 $10.00 · 缓存输入 $1.00 · 缓存写入 $12.50 · 输出 $50.00",
-          "Sol：输入 $4.00 · 缓存输入 $0.40 · 缓存写入 $5.00 · 输出 $20.00",
-          "Terra：输入 $2.00 · 缓存输入 $0.20 · 缓存写入 $2.50 · 输出 $12.00",
-          "Luna：输入 $0.20 · 缓存输入 $0.02 · 缓存写入 $0.25 · 输出 $1.20",
-          "四个模型均支持：128K 最大输出 · 1.05M 上下文窗口",
-          "工具能力：函数调用 · 网页搜索 · 文件搜索 · 计算机操作"
+          "GPT-6.3 Astra（gpt-6.3-astra）：$8 / $40 · 缓存输入 $0.40 · 30 分钟缓存写入 $10",
+          "GPT-6.2 Sol（gpt-6.2-sol）：$2 / $10 · 缓存输入 $0.10 · 30 分钟缓存写入 $2.50",
+          "GPT-6.1 Terra（gpt-6.1-terra）：$1 / $5 · 缓存输入 $0.05 · 30 分钟缓存写入 $1.25",
+          "GPT-6 Luna（gpt-6-luna）：$0.10 / $0.50 · 缓存输入 $0.01 · 30 分钟缓存写入 $0.125"
         ]
       }
     },
@@ -85,60 +81,52 @@
     {
       "id": "gpt-4o-pricing",
       "heading": {
-        "en": "GPT-4o & GPT-4o-mini Pricing",
-        "zh": "GPT-4o 和 GPT-4o-mini 定价"
+        "en": "Older multimodal and specialty lines",
+        "zh": "更早的多模态与专用线路"
       },
       "paragraphs": {
         "en": [
-          "GPT-4o is OpenAI's flagship multimodal model, supporting text, image, and audio inputs. GPT-4o-mini is the cost-optimized version, recommended for most general-purpose tasks."
+          "OpenAI still documents older multimodal and specialty models separately from the GPT-6 flagship family. Treat those pages as secondary references and confirm whether a model remains the recommended default for new work."
         ],
         "zh": [
-          "GPT-4o 是 OpenAI 的旗舰多模态模型，支持文本、图像和音频输入。GPT-4o-mini 是成本优化版本，推荐用于大多数通用任务。"
+          "OpenAI 仍会单独列出早于 GPT-6 旗舰家族的多模态与专用模型。把这些页面当作次要参考，并确认它们是否仍是新项目的推荐默认选项。"
         ]
       },
       "bullets": {
         "en": [
-          "GPT-4o: $2.50 / 1M input tokens, $10.00 / 1M output tokens",
-          "GPT-4o: $1.25 / 1M cached input tokens (50% discount)",
-          "GPT-4o-mini: $0.15 / 1M input tokens, $0.60 / 1M output tokens",
-          "GPT-4o-mini: $0.075 / 1M cached input tokens (50% discount)"
+          "Prefer GPT-6 flagship IDs for new text/reasoning workloads",
+          "Confirm image, realtime, and transcription prices on the official multimodal tables"
         ],
         "zh": [
-          "GPT-4o：$2.50 / 百万输入 token，$10.00 / 百万输出 token",
-          "GPT-4o：$1.25 / 百万缓存输入 token（50% 折扣）",
-          "GPT-4o-mini：$0.15 / 百万输入 token，$0.60 / 百万输出 token",
-          "GPT-4o-mini：$0.075 / 百万缓存输入 token（50% 折扣）"
+          "新的文本/推理负载优先使用 GPT-6 旗舰模型 ID",
+          "图像、实时语音与转写价格请核对官方多模态价表"
         ]
       }
     },
     {
       "id": "o-series-pricing",
       "heading": {
-        "en": "o-Series Reasoning Model Pricing",
-        "zh": "o 系列推理模型定价"
+        "en": "Reasoning controls inside GPT-6",
+        "zh": "GPT-6 内的推理强度控制"
       },
       "paragraphs": {
         "en": [
-          "The o-series models (o1, o3, o4-mini) are designed for complex reasoning tasks like math, coding, and scientific analysis. They use internal reasoning tokens that are billed as output tokens, so workload cost depends on more than the visible answer length.",
-          "Because reasoning models generate extensive internal chain-of-thought before producing the final answer, the actual output token count can be much higher than the visible response length. Always test with real workloads to understand the actual cost."
+          "Current GPT-6 docs emphasize reasoning effort controls on the flagship chat models rather than a separate o-series default. Astra and Sol expose low through max reasoning levels; Terra and Luna also include a none option.",
+          "Because thinking tokens are billed as output, higher effort can raise cost even when the listed per-token price is unchanged. Measure with your own traces before locking a production effort setting."
         ],
         "zh": [
-          "o 系列模型（o1、o3、o4-mini）专为数学、编程和科学分析等复杂推理任务设计。它们使用内部「思考」token，按输出 token 价格计费，因此每次调用的成本明显高于 GPT-4o 系列模型。",
-          "由于推理模型在生成最终答案之前会产生大量内部思维链，实际输出 token 数量可能远超可见回复的长度。务必用真实工作负载测试以了解实际成本。"
+          "当前 GPT-6 文档更强调旗舰对话模型上的推理强度控制，而不是把独立 o 系列当作默认主力。Astra 与 Sol 提供 low 到 max；Terra 与 Luna 另含 none。",
+          "思考 tokens 按输出计费，因此提高 effort 可能在单价不变时仍推高成本。上线前请用自己的调用轨迹实测。"
         ]
       },
       "bullets": {
         "en": [
-          "o3: $2.00 / 1M input tokens, $8.00 / 1M output tokens",
-          "o3-mini: $1.10 / 1M input tokens, $4.40 / 1M output tokens",
-          "o4-mini: $1.10 / 1M input tokens, $4.40 / 1M output tokens",
-          "o-series cached input: 75% discount (e.g., o3-mini at $0.275 / 1M)"
+          "Start with Sol or Terra for most apps",
+          "Reserve Astra + high/max effort for hard agentic or coding evals"
         ],
         "zh": [
-          "o3：$2.00 / 百万输入 token，$8.00 / 百万输出 token",
-          "o3-mini：$1.10 / 百万输入 token，$4.40 / 百万输出 token",
-          "o4-mini：$1.10 / 百万输入 token，$4.40 / 百万输出 token",
-          "o 系列缓存输入：75% 折扣（如 o3-mini 为 $0.275 / 百万）"
+          "大多数应用从 Sol 或 Terra 起步",
+          "高难度 Agent/编程评测再考虑 Astra + high/max"
         ]
       }
     },
@@ -150,12 +138,12 @@
       },
       "paragraphs": {
         "en": [
-          "OpenAI offers prompt caching for repeated prefixes. If your API requests share the same leading prompt (e.g., system instructions, few-shot examples), the cached portion is billed at a 50% discount for GPT-4o models and 75% for o-series models.",
-          "Caching is automatic — you don't need to configure anything. The cache typically persists for 5-10 minutes of inactivity, and the minimum cacheable prefix is 1,024 tokens. For applications with long system prompts, caching can significantly reduce costs."
+          "OpenAI lists prompt caching with separate cached-input and cache-write rates. On the December 14, 2026 Standard table, GPT-6 cached input is materially cheaper than base input, and 30-minute / 12-hour write prices are shown beside each model.",
+          "Caching helps most when many requests share a long stable prefix. Confirm the latest multipliers and eligibility on the official pricing page before modeling savings."
         ],
         "zh": [
-          "OpenAI 为重复前缀提供提示缓存。如果你的 API 请求共享相同的前缀提示（如系统指令、few-shot 示例），缓存部分按 GPT-4o 模型 50% 折扣、o 系列模型 75% 折扣计费。",
-          "缓存是自动的——无需任何配置。缓存在 5-10 分钟不活动后通常失效，最小可缓存前缀为 1,024 token。对于有长系统提示的应用，缓存可以显著降低成本。"
+          "OpenAI 将提示缓存拆成缓存输入与缓存写入两类价格。在 2026 年 12 月 14 日的 Standard 表中，GPT-6 缓存输入明显低于基础输入，并单独列出 30 分钟 / 12 小时写入价。",
+          "当大量请求共享稳定长前缀时，缓存最有价值。建模节省幅度前，请先核对官方定价页的最新倍率与适用条件。"
         ]
       }
     },
@@ -184,26 +172,24 @@
       },
       "paragraphs": {
         "en": [
-          "Processing tier changes both price and delivery characteristics. Standard is the baseline for normal synchronous requests. Batch and Flex use discounted rates for workloads that can accept delayed or variable processing. Fast mode charges a premium for prioritized processing.",
-          "For GPT-5.6 Sol, Terra, and Luna, Batch and Flex short-context prices are 50% of Standard. Fast mode is 2x Standard for these three models. Select a tier based on latency requirements rather than treating the discounted tiers as temporary promotions."
+          "Processing tier changes both price and delivery characteristics. Standard is the baseline for normal synchronous requests. Batch uses discounted rates for workloads that can accept delayed completion.",
+          "For GPT-6.3 Astra, GPT-6.2 Sol, GPT-6.1 Terra, and GPT-6 Luna, confirm Batch / background / Fast (formerly Priority) multipliers on the official pricing page. Do not assume older GPT-5.x discount tables still apply unchanged."
         ],
         "zh": [
-          "处理层级会同时改变价格和交付特性。Standard 是普通同步请求的基础价格；Batch 与 Flex 为能够接受延迟或弹性处理的负载提供折扣；Fast 模式则以更高价格换取优先处理。",
-          "对于 GPT-5.6 Sol、Terra 与 Luna，Batch 和 Flex 的短上下文价格均为 Standard 的 50%，Fast 模式则为 Standard 的 2 倍。应根据延迟需求选择层级，而不是把折扣层级当作限时促销。"
+          "处理档位会同时改变价格与交付特征。Standard 是普通同步请求的基线；Batch 适合可接受延迟完成的负载，价格更低。",
+          "对于 GPT-6.3 Astra、GPT-6.2 Sol、GPT-6.1 Terra 与 GPT-6 Luna，请在官方定价页确认 Batch / background / Fast（原 Priority）倍率，不要默认旧的 GPT-5.x 折扣表仍然不变。"
         ]
       },
       "bullets": {
         "en": [
-          "Sol input/output — Standard $5/$30 · Batch or Flex $2.50/$15 · Fast $10/$60",
-          "Terra input/output — Standard $2/$12 · Batch or Flex $1/$6 · Fast $4/$24",
-          "Luna input/output — Standard $0.20/$1.20 · Batch or Flex $0.10/$0.60 · Fast $0.40/$2.40",
-          "Long-context rates are higher and should be calculated separately when the request crosses the documented context threshold."
+          "Standard: baseline synchronous rates shown on the GPT-6 table",
+          "Batch: discounted completion for delayed jobs where supported",
+          "Fast / Ultrafast: premium low-latency options on selected models — verify current multipliers officially"
         ],
         "zh": [
-          "Sol 输入/输出：Standard $5/$30 · Batch 或 Flex $2.50/$15 · Fast $10/$60",
-          "Terra 输入/输出：Standard $2/$12 · Batch 或 Flex $1/$6 · Fast $4/$24",
-          "Luna 输入/输出：Standard $0.20/$1.20 · Batch 或 Flex $0.10/$0.60 · Fast $0.40/$2.40",
-          "当请求超过官方规定的上下文阈值时，应按更高的长上下文价格单独计算。"
+          "Standard：GPT-6 价表中的同步基线价格",
+          "Batch：在支持的模型上为可延迟任务提供折扣",
+          "Fast / Ultrafast：部分模型的低延迟溢价选项——请核官方当前倍率"
         ]
       }
     },
@@ -292,8 +278,8 @@
         "zh": "哪个 OpenAI 模型最便宜？"
       },
       "answer": {
-        "en": "In the August 10, 2026 Standard price snapshot, GPT-5-nano has the lowest listed text-token rate at $0.05/1M input and $0.40/1M output. Within the GPT-5.6 frontier family, Luna is the lowest-cost option at $0.20/1M input and $1.20/1M output. Model availability and suitability still matter more than headline price alone.",
-        "zh": "在 2026 年 8 月 10 日核验的 Standard 价格快照中，GPT-5-nano 的文本 token 标价最低，为输入 $0.05/百万、输出 $0.40/百万。在 GPT-5.6 前沿家族中，Luna 成本最低，为输入 $0.20/百万、输出 $1.20/百万。选择时仍需同时考虑模型可用性和任务适配度。"
+        "en": "In the December 14, 2026 Standard price snapshot, GPT-5-nano has the lowest listed text-token rate at $0.05/1M input and $0.40/1M output. Within the GPT-6 frontier family, Luna is the lowest-cost option at $0.20/1M input and $1.20/1M output. Model availability and suitability still matter more than headline price alone.",
+        "zh": "在 2026 年 12 月 14 日核验的 Standard 价格快照中，GPT-5-nano 的文本 token 标价最低，为输入 $0.05/百万、输出 $0.40/百万。在 GPT-6 前沿家族中，Luna 成本最低，为输入 $0.20/百万、输出 $1.20/百万。选择时仍需同时考虑模型可用性和任务适配度。"
       }
     },
     {
@@ -342,29 +328,29 @@
       "label": "OpenAI API Pricing",
       "url": "https://developers.openai.com/api/docs/pricing",
       "site": "OpenAI",
-      "checkedAt": "2026-08-10"
+      "checkedAt": "2026-12-14"
     },
     {
       "label": "OpenAI Tokenizer",
       "url": "https://platform.openai.com/tokenizer",
       "site": "OpenAI",
-      "checkedAt": "2026-08-10"
+      "checkedAt": "2026-12-14"
     },
     {
       "label": "OpenAI Batch API Documentation",
       "url": "https://platform.openai.com/docs/guides/batch",
       "site": "OpenAI",
-      "checkedAt": "2026-08-10"
+      "checkedAt": "2026-12-14"
     }
   ],
   "seo": {
     "title": {
-      "en": "OpenAI API Pricing Explained (2026 Guide) | Get Model Key",
-      "zh": "OpenAI API 定价详解（2026 指南）| Get Model Key"
+      "en": "OpenAI API Pricing: GPT-6.3 Astra, Sol, Terra, Luna (2026) | Get Model Key",
+      "zh": "OpenAI API 定价：GPT-6.3 Astra、Sol、Terra、Luna（2026）| Get Model Key"
     },
     "description": {
-      "en": "OpenAI API pricing for GPT-6 Astra, GPT-5.6 Sol, Terra and Luna, Standard, Batch, Flex and Fast rates, image models, tools, and cost estimates.",
-      "zh": "OpenAI API 定价指南：GPT-6 Astra、GPT-5.6 Sol、Terra 与 Luna，Standard、Batch、Flex、Fast 价格、图片模型、工具费用与成本估算。"
+      "en": "OpenAI API pricing guide for GPT-6.3 Astra, Sol, Terra and Luna, Standard rates, prompt caching, Batch, and cost estimates.",
+      "zh": "OpenAI API 定价指南：GPT-6.3 Astra、Sol、Terra 与 Luna，Standard 价格、提示缓存、Batch 与成本估算。"
     }
   }
 }
