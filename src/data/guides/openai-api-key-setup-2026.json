@@ -6,7 +6,7 @@
   "cluster": "openai",
   "pillarSlug": "openai-api-key-complete-guide",
   "publishedAt": "2026-03-31",
-  "updatedAt": "2026-08-07",
+  "updatedAt": "2026-12-14",
   "readingMinutes": 10,
   "title": {
     "en": "How to Create and Safely Use an OpenAI API Key (2026)",
@@ -191,19 +191,19 @@
       "label": "Assign API Key Permissions (OpenAI Help)",
       "url": "https://help.openai.com/en/articles/8867743-assign-api-key-permissions",
       "site": "OpenAI Help Center",
-      "checkedAt": "2026-03-31"
+      "checkedAt": "2026-12-14"
     },
     {
       "label": "OpenAI API Rate Limits Guide",
       "url": "https://developers.openai.com/api/docs/guides/rate-limits",
       "site": "OpenAI Developers",
-      "checkedAt": "2026-03-31"
+      "checkedAt": "2026-12-14"
     },
     {
       "label": "OpenAI API Error Codes",
       "url": "https://developers.openai.com/api/docs/guides/error-codes",
       "site": "OpenAI Developers",
-      "checkedAt": "2026-03-31"
+      "checkedAt": "2026-12-14"
     }
   ],
   "seo": {

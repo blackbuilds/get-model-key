@@ -6,7 +6,7 @@
   "cluster": "openai",
   "pillarSlug": "openai-api-key-complete-guide",
   "publishedAt": "2026-07-07",
-  "updatedAt": "2026-08-07",
+  "updatedAt": "2026-12-14",
   "readingMinutes": 7,
   "title": {
     "en": "ChatGPT API Key vs OpenAI API Key: What's the Difference? (2026)",
@@ -226,13 +226,13 @@
       "label": "OpenAI Platform Documentation",
       "url": "https://platform.openai.com/docs/overview",
       "site": "OpenAI",
-      "checkedAt": "2026-07-29"
+      "checkedAt": "2026-12-14"
     },
     {
       "label": "OpenAI API Keys Page",
       "url": "https://platform.openai.com/api-keys",
       "site": "OpenAI",
-      "checkedAt": "2026-07-29"
+      "checkedAt": "2026-12-14"
     }
   ],
   "seo": {

@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { Lang } from '@/lib/shared';
 
 type FrontierModel = {
-  key: 'sol' | 'terra' | 'luna';
+  key: 'astra' | 'sol' | 'terra' | 'luna';
   name: string;
   modelId: string;
   alias?: string;
@@ -19,21 +19,40 @@ type FrontierModel = {
 
 const MODELS: FrontierModel[] = [
   {
-    key: 'sol',
-    name: 'GPT-5.6 Sol',
-    modelId: 'gpt-5.6-sol',
-    alias: 'gpt-5.6',
+    key: 'astra',
+    name: 'GPT-6.3 Astra',
+    modelId: 'gpt-6.3-astra',
     description: {
-      en: 'Frontier reasoning and coding for complex professional work.',
-      zh: '面向复杂专业任务的前沿推理与编程模型。',
+      en: 'Flagship reasoning and coding for the hardest professional projects.',
+      zh: '面向最难专业项目的旗舰推理与编程模型。',
     },
-    input: '$5.00',
-    cachedInput: '$0.50',
-    cacheWrite: '$6.25',
-    output: '$30.00',
+    input: '$8.00',
+    cachedInput: '$0.40',
+    cacheWrite: '$10.00',
+    output: '$40.00',
     maxOutput: '128K tokens',
     contextWindow: '1.05M',
-    knowledgeCutoff: 'Feb 16, 2026',
+    knowledgeCutoff: 'May 18, 2026',
+    tools: {
+      en: 'Functions, Web search, File search, Computer use',
+      zh: '函数调用、网页搜索、文件搜索、计算机操作',
+    },
+  },
+  {
+    key: 'sol',
+    name: 'GPT-6.2 Sol',
+    modelId: 'gpt-6.2-sol',
+    description: {
+      en: 'Everyday production intelligence for coding and agents at scale.',
+      zh: '面向日常生产负载，适合规模化编程与智能体任务。',
+    },
+    input: '$2.00',
+    cachedInput: '$0.10',
+    cacheWrite: '$2.50',
+    output: '$10.00',
+    maxOutput: '128K tokens',
+    contextWindow: '1.05M',
+    knowledgeCutoff: 'Jun 1, 2026',
     tools: {
       en: 'Functions, Web search, File search, Computer use',
       zh: '函数调用、网页搜索、文件搜索、计算机操作',
@@ -41,19 +60,19 @@ const MODELS: FrontierModel[] = [
   },
   {
     key: 'terra',
-    name: 'GPT-5.6 Terra',
-    modelId: 'gpt-5.6-terra',
+    name: 'GPT-6.1 Terra',
+    modelId: 'gpt-6.1-terra',
     description: {
-      en: 'Balanced intelligence and cost for everyday production workloads.',
-      zh: '在智能水平与成本之间取得平衡，适合日常生产负载。',
+      en: 'Fast, efficient visual reasoning, computer use, and clear writing.',
+      zh: '更快更省，适合视觉推理、计算机操作与清晰写作。',
     },
-    input: '$2.00',
-    cachedInput: '$0.20',
-    cacheWrite: '$2.50',
-    output: '$12.00',
+    input: '$1.00',
+    cachedInput: '$0.05',
+    cacheWrite: '$1.25',
+    output: '$5.00',
     maxOutput: '128K tokens',
     contextWindow: '1.05M',
-    knowledgeCutoff: 'Feb 16, 2026',
+    knowledgeCutoff: 'Jun 1, 2026',
     tools: {
       en: 'Functions, Web search, File search, Computer use',
       zh: '函数调用、网页搜索、文件搜索、计算机操作',
@@ -61,19 +80,19 @@ const MODELS: FrontierModel[] = [
   },
   {
     key: 'luna',
-    name: 'GPT-5.6 Luna',
-    modelId: 'gpt-5.6-luna',
+    name: 'GPT-6 Luna',
+    modelId: 'gpt-6-luna',
     description: {
-      en: 'Cost-sensitive, high-volume intelligence with frontier-family controls.',
-      zh: '适合成本敏感、高调用量场景，并保留前沿系列的控制能力。',
+      en: 'Most efficient GPT-6 option for focused, high-volume workloads.',
+      zh: 'GPT-6 系列中最高性价比选项，适合聚焦型高吞吐任务。',
     },
-    input: '$0.20',
-    cachedInput: '$0.02',
-    cacheWrite: '$0.25',
-    output: '$1.20',
+    input: '$0.10',
+    cachedInput: '$0.01',
+    cacheWrite: '$0.125',
+    output: '$0.50',
     maxOutput: '128K tokens',
     contextWindow: '1.05M',
-    knowledgeCutoff: 'Feb 16, 2026',
+    knowledgeCutoff: 'May 18, 2026',
     tools: {
       en: 'Functions, Web search, File search, Computer use',
       zh: '函数调用、网页搜索、文件搜索、计算机操作',
@@ -83,51 +102,52 @@ const MODELS: FrontierModel[] = [
 
 const COPY = {
   en: {
-    eyebrow: 'OpenAI frontier family',
-    title: 'Three orbits. One model family.',
-    intro: 'Choose Sol for maximum capability, Terra for balance, or Luna for cost-sensitive scale.',
+    eyebrow: 'OpenAI GPT-6 flagship family',
+    title: 'Four orbits. One model family.',
+    intro: 'Choose Astra for maximum capability, Sol for everyday production, Terra for efficient multimodal work, or Luna for cost-sensitive scale.',
     modelId: 'Model ID',
     alias: 'Alias',
     reasoning: 'Reasoning',
     input: 'Input',
     cached: 'Cached input',
-    cacheWrite: 'Cache write',
+    cacheWrite: '30m cache write',
     output: 'Output',
     maxOutput: 'Max output',
     contextWindow: 'Context window',
     knowledgeCutoff: 'Knowledge cutoff',
     tools: 'Tools',
-    unit: 'USD per 1M tokens · Standard · short context',
-    checked: 'Price snapshot checked August 10, 2026. Verify final charges with OpenAI.',
+    unit: 'USD per 1M tokens · Standard',
+    checked: 'Price snapshot checked December 14, 2026. Verify final charges with OpenAI.',
     full: 'Explore the complete pricing guide',
   },
   zh: {
-    eyebrow: 'OpenAI 前沿模型家族',
-    title: '三种轨道，同一模型家族',
-    intro: '复杂任务选择 Sol，能力与成本平衡选择 Terra，高并发低成本场景选择 Luna。',
+    eyebrow: 'OpenAI GPT-6 旗舰模型家族',
+    title: '四种轨道，同一模型家族',
+    intro: '最高能力选择 Astra，日常生产选择 Sol，高效多模态选择 Terra，高并发低成本选择 Luna。',
     modelId: '模型 ID',
     alias: '别名',
     reasoning: '推理强度',
     input: '输入',
     cached: '缓存输入',
-    cacheWrite: '缓存写入',
+    cacheWrite: '30 分钟缓存写入',
     output: '输出',
     maxOutput: '最大输出',
     contextWindow: '上下文窗口',
     knowledgeCutoff: '知识截止日期',
     tools: '工具能力',
-    unit: '美元 / 百万 tokens · Standard · 短上下文',
-    checked: '价格快照核验于 2026 年 8 月 10 日，最终费用请以 OpenAI 为准。',
+    unit: '美元 / 百万 tokens · Standard',
+    checked: '价格快照核验于 2026 年 12 月 14 日，最终费用请以 OpenAI 为准。',
     full: '查看完整定价指南',
   },
 } as const;
 
 function ModelOrb({ model }: { model: FrontierModel }) {
+  const label = model.key === 'astra' ? 'Astra' : model.key === 'sol' ? 'Sol' : model.key === 'terra' ? 'Terra' : 'Luna';
   return (
     <div className={`frontier-orbit frontier-orbit-${model.key}`} aria-hidden="true">
       <div className="frontier-stars" />
       <div className="frontier-planet" />
-      <span>{model.key === 'sol' ? 'Sol' : model.key === 'terra' ? 'Terra' : 'Luna'}</span>
+      <span>{label}</span>
     </div>
   );
 }
@@ -155,9 +175,9 @@ export default function OpenAIFrontierModels({
         </div>
       </div>
 
-      <div className="grid lg:grid-cols-3">
+      <div className="grid md:grid-cols-2">
         {MODELS.map((model) => (
-          <article key={model.modelId} className="border-b border-white-06 p-5 last:border-b-0 lg:border-r lg:border-b-0 lg:last:border-r-0 md:p-6">
+          <article key={model.modelId} className="border-b border-white-06 p-5 odd:md:border-r md:p-6">
             <ModelOrb model={model} />
             <div className="mt-5">
               <h3 className="text-h4 text-text-primary">{model.name}</h3>
@@ -178,7 +198,10 @@ export default function OpenAIFrontierModels({
               <div className="flex items-center justify-between gap-4 py-3">
                 <dt className="text-text-tertiary">{copy.reasoning}</dt>
                 <dd className="flex flex-wrap justify-end gap-1">
-                  {['none', 'low', 'medium', 'high', 'xhigh', 'max'].map((level) => (
+                  {(model.key === 'astra' || model.key === 'sol'
+                    ? ['low', 'medium', 'high', 'xhigh', 'max']
+                    : ['none', 'low', 'medium', 'high', 'xhigh', 'max']
+                  ).map((level) => (
                     <span key={level} className="rounded border border-white-08 bg-white-04 px-1.5 py-0.5 font-mono text-[10px] text-text-secondary">{level}</span>
                   ))}
                 </dd>

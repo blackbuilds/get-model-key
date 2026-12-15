@@ -6,169 +6,244 @@
   "cluster": "gemini",
   "pillarSlug": "gemini-api-key-complete-guide",
   "publishedAt": "2026-08-10",
-  "updatedAt": "2026-08-10",
+  "updatedAt": "2026-12-14",
   "readingMinutes": 10,
   "title": {
-    "en": "Google Gemini API Pricing & Models (2026 Official Guide)",
-    "zh": "Google Gemini API 模型与价格（2026 官方数据指南）"
+    "en": "Google Gemini API Pricing & Models: Carbon, Neon, Hydrogen (2026)",
+    "zh": "Google Gemini API 模型与价格：Carbon、Neon、Hydrogen（2026）"
   },
   "excerpt": {
-    "en": "Compare official Gemini 3.6 Flash, 3.5 Flash, and 3.5 Flash-Lite pricing, context limits, capabilities, free tier rules, Batch, Flex, Priority, and grounding charges.",
-    "zh": "对比 Gemini 3.6 Flash、3.5 Flash 与 3.5 Flash-Lite 的官方价格、上下文限制、能力、免费层级、Batch、Flex、Priority 和 grounding 费用。"
+    "en": "Official Gemini API price snapshot for Gemini 4 Carbon, Neon and Hydrogen, plus Flash-tier notes and deprecation redirects.",
+    "zh": "Gemini API 官方价格快照：Gemini 4 Carbon、Neon 与 Hydrogen，并补充 Flash 档说明与弃用转发。"
   },
-  "tags": ["google", "gemini", "pricing", "models"],
-  "providerSlugs": ["google"],
+  "tags": [
+    "google",
+    "gemini",
+    "pricing",
+    "models"
+  ],
+  "providerSlugs": [
+    "google"
+  ],
   "sections": [
     {
       "id": "stable-models",
-      "heading": {"en": "Current Stable Gemini Models", "zh": "当前稳定版 Gemini 模型"},
+      "heading": {
+        "en": "Current Gemini 4 models and Standard prices",
+        "zh": "当前 Gemini 4 模型与 Standard 价格"
+      },
       "paragraphs": {
         "en": [
-          "Google’s current stable general-purpose lineup is led by Gemini 3.6 Flash, Gemini 3.5 Flash, and Gemini 3.5 Flash-Lite. Gemini 3.6 Flash is the latest balance of speed and intelligence, 3.5 Flash targets sustained frontier agentic and coding work, and 3.5 Flash-Lite prioritizes throughput and cost.",
-          "All three accept text, images, video, audio, and PDF input and return text. Each supports 1,048,576 input tokens and 65,536 output tokens. The visual comparison above uses the official Gemini Developer API model and pricing pages checked on August 10, 2026."
+          "Google’s current general-purpose Gemini 4 lineup centers on Carbon, Neon, and Hydrogen. Carbon is the most capable reasoning model, Neon targets faster frontier-level completion, and Hydrogen brings efficient everyday coding and agentic workflows with a free tier.",
+          "As checked on December 14, 2026, paid Standard rates per 1M tokens are Carbon $4/$20, Neon $3/$15, and Hydrogen $1.50/$7.50. Carbon and Neon are paid-only. Gemini 3.8 Flash remains available as a Flash-tier option at $0.75/$3.75 through December 31, 2026."
         ],
         "zh": [
-          "Google 当前稳定的通用模型主线包括 Gemini 3.6 Flash、Gemini 3.5 Flash 和 Gemini 3.5 Flash-Lite。3.6 Flash 是速度与智能的最新平衡，3.5 Flash 面向持续的前沿智能体和编程任务，3.5 Flash-Lite 则优先考虑吞吐量与成本。",
-          "三个模型都接受文本、图像、视频、音频和 PDF 输入，并输出文本；输入上限均为 1,048,576 tokens，输出上限均为 65,536 tokens。上方对比使用 2026 年 8 月 10 日核验的 Gemini Developer API 官方模型和价格页面。"
+          "Google 当前通用 Gemini 4 阵容以 Carbon、Neon、Hydrogen 为核心。Carbon 是最强推理模型，Neon 面向更快的前沿级任务完成，Hydrogen 则覆盖高效日常编程与智能体，并提供免费层。",
+          "截至 2026 年 12 月 14 日核验，付费 Standard 每百万 tokens 价格为：Carbon $4/$20、Neon $3/$15、Hydrogen $1.50/$7.50。Carbon 与 Neon 仅付费层可用。Gemini 3.8 Flash 仍可作为 Flash 档选项，2026 年 12 月 31 日前价格为 $0.75/$3.75。"
         ]
       },
       "bullets": {
         "en": [
-          "Gemini 3.6 Flash — Standard input $1.50, cached input $0.15, output $7.50 per 1M tokens",
-          "Gemini 3.5 Flash — Standard input $1.50, cached input $0.15, output $9.00 per 1M tokens",
-          "Gemini 3.5 Flash-Lite — Standard input $0.30, cached input $0.03, output $2.50 per 1M tokens"
+          "gemini-4-carbon: $4 input / $20 output · cached input $0.20 · paid only",
+          "gemini-4-neon: $3 / $15 · cached input $0.15 · paid only",
+          "gemini-4-hydrogen: $1.50 / $7.50 · cached input $0.075 · free + paid",
+          "gemini-3.8-flash: $0.75 / $3.75 through Dec 31, 2026; then $1.50 / $7.50",
+          "gemini-4-argon is deprecated and routes to Carbon from Dec 15, 2026"
         ],
         "zh": [
-          "Gemini 3.6 Flash：Standard 输入 $1.50、缓存输入 $0.15、输出 $7.50 / 百万 tokens",
-          "Gemini 3.5 Flash：Standard 输入 $1.50、缓存输入 $0.15、输出 $9.00 / 百万 tokens",
-          "Gemini 3.5 Flash-Lite：Standard 输入 $0.30、缓存输入 $0.03、输出 $2.50 / 百万 tokens"
+          "gemini-4-carbon：输入 $4 / 输出 $20 · 缓存输入 $0.20 · 仅付费",
+          "gemini-4-neon：$3 / $15 · 缓存输入 $0.15 · 仅付费",
+          "gemini-4-hydrogen：$1.50 / $7.50 · 缓存输入 $0.075 · 免费+付费",
+          "gemini-3.8-flash：2026-12-31 前 $0.75 / $3.75；之后 $1.50 / $7.50",
+          "gemini-4-argon 已弃用，自 2026-12-15 起转发至 Carbon"
         ]
       }
     },
     {
       "id": "choose-model",
-      "heading": {"en": "Which Gemini Model Should You Choose?", "zh": "应该选择哪个 Gemini 模型？"},
+      "heading": {
+        "en": "Which Gemini Model Should You Choose?",
+        "zh": "应该选择哪个 Gemini 模型？"
+      },
       "paragraphs": {
         "en": [
-          "Choose 3.6 Flash when you want Google’s newest stable general-purpose model and need strong multimodal, grounding, and agentic performance. It also has a lower Standard output price than 3.5 Flash in the current snapshot.",
-          "Choose 3.5 Flash for workloads already validated on that model or when sustained frontier coding performance matters. Choose 3.5 Flash-Lite for classification, extraction, translation, routing, and other high-volume tasks where unit cost dominates."
+          "Choose Carbon when you need maximum Gemini 4 reasoning for complex software engineering or long-horizon agents. Choose Neon when you want frontier-level quality with faster end-to-end completion. Choose Hydrogen for everyday coding and agent workflows, especially if free-tier access matters.",
+          "Keep Gemini 3.8 Flash in mind for high-volume Flash-tier work while its promotional Standard rates remain active through December 31, 2026. Avoid treating Gemini 2.5 Pro/Flash as current defaults—they were deprecated on December 1, 2026."
         ],
         "zh": [
-          "需要 Google 最新稳定通用模型，以及较强的多模态、grounding 和智能体能力时，优先选择 3.6 Flash。在当前价格快照中，它的 Standard 输出价格也低于 3.5 Flash。",
-          "已经在 3.5 Flash 上完成验证，或重视持续前沿编程表现时，可以继续使用 3.5 Flash。分类、抽取、翻译、路由等高调用量任务更适合 3.5 Flash-Lite。"
+          "需要最强 Gemini 4 推理、复杂软件工程或长程 Agent 时选 Carbon；需要前沿质量且端到端更快时选 Neon；日常编程与智能体、尤其看重免费层时选 Hydrogen。",
+          "高吞吐 Flash 档任务可继续关注 Gemini 3.8 Flash（优惠 Standard 价有效至 2026 年 12 月 31 日）。不要再把 Gemini 2.5 Pro/Flash 当作当前默认——它们已于 2026 年 12 月 1 日弃用。"
         ]
       }
     },
     {
       "id": "processing-options",
-      "heading": {"en": "Standard, Batch, Flex, and Priority Pricing", "zh": "Standard、Batch、Flex 与 Priority 价格"},
+      "heading": {
+        "en": "Standard, Batch, Flex, and Priority Pricing",
+        "zh": "Standard、Batch、Flex 与 Priority 价格"
+      },
       "paragraphs": {
         "en": [
-          "Standard is the normal paid-tier rate. Batch and Flex reduce token prices for work that can accept asynchronous or flexible processing. Priority inference costs more for workloads that need prioritized capacity.",
-          "Batch and Flex are not temporary discounts. They are processing options with different delivery characteristics. Check the official documentation for availability and operational limits before routing production traffic."
+          "The December 14, 2026 pricing page highlights Standard rates for Gemini 4 Carbon, Neon, and Hydrogen. Batch, Flex, or Priority rows are not listed in the same way for every Gemini 4 model card we checked, so do not assume older 3.x processing discounts still apply unchanged.",
+          "Google also documents upcoming Gemini 4 prompt-caching write pricing changes effective January 12, 2027. Re-check the official pricing and changelog before budgeting long-lived cache workloads."
         ],
         "zh": [
-          "Standard 是普通付费层级价格；Batch 和 Flex 为可以接受异步或弹性处理的工作负载降低 token 单价；Priority inference 价格更高，用于需要优先容量的负载。",
-          "Batch 和 Flex 不是临时促销，而是交付特性不同的处理选项。生产流量切换前，应通过官方文档确认可用性和运行限制。"
+          "2026 年 12 月 14 日的定价页重点列出了 Gemini 4 Carbon、Neon、Hydrogen 的 Standard 价格。我们核验到的 Gemini 4 模型卡片并未都以相同方式展示 Batch/Flex/Priority，因此不要默认旧的 3.x 处理折扣仍然不变。",
+          "Google 还说明了将于 2027 年 1 月 12 日生效的 Gemini 4 提示缓存写入计价变更。为长期缓存负载做预算前，请再核对官方定价页与更新日志。"
         ]
       },
       "bullets": {
         "en": [
-          "3.6 Flash input/output — Standard $1.50/$7.50 · Batch or Flex $0.75/$3.75 · Priority $2.70/$13.50",
-          "3.5 Flash input/output — Standard $1.50/$9.00 · Batch or Flex $0.75/$4.50 · Priority $2.70/$16.20",
-          "3.5 Flash-Lite input/output — Standard $0.30/$2.50 · Batch or Flex $0.15/$1.25 · Priority $0.54/$4.50"
+          "Use Standard rates as the baseline for Carbon/Neon/Hydrogen",
+          "Confirm Batch/Priority only when the official model card lists them",
+          "Watch the Jan 12, 2027 Gemini 4 cache-write change"
         ],
         "zh": [
-          "3.6 Flash 输入/输出：Standard $1.50/$7.50 · Batch 或 Flex $0.75/$3.75 · Priority $2.70/$13.50",
-          "3.5 Flash 输入/输出：Standard $1.50/$9.00 · Batch 或 Flex $0.75/$4.50 · Priority $2.70/$16.20",
-          "3.5 Flash-Lite 输入/输出：Standard $0.30/$2.50 · Batch 或 Flex $0.15/$1.25 · Priority $0.54/$4.50"
+          "Carbon/Neon/Hydrogen 先以 Standard 价为基线",
+          "仅在官方模型卡片明确列出时再按 Batch/Priority 估算",
+          "关注 2027-01-12 的 Gemini 4 缓存写入变更"
         ]
       }
     },
     {
       "id": "capabilities",
-      "heading": {"en": "Shared Model Capabilities", "zh": "模型共有能力"},
+      "heading": {
+        "en": "Shared Model Capabilities",
+        "zh": "模型共有能力"
+      },
       "paragraphs": {
         "en": [
-          "The three stable models share a broad capability surface: thinking, structured outputs, function calling, code execution, file search, URL context, Search grounding, Google Maps grounding, caching, and preview access to Computer Use.",
-          "They do not generate audio or images directly and do not use the Live API. For native image, speech, live conversation, music, or video generation, use Google’s specialized Nano Banana, TTS, Live, Lyria, Imagen, or Veo model families and check their separate units and prices."
+          "Gemini 4 Carbon, Neon, and Hydrogen emphasize long-context multimodal reasoning with up to 1M-token context and long-decode generation up to 1M tokens. Thinking tokens are billed as output.",
+          "The pricing cards we checked for these Gemini 4 models list implicit caching only. Grounding with Google Search/Maps remains separately metered after the shared free monthly allowance."
         ],
         "zh": [
-          "三个稳定模型具备广泛的共同能力：Thinking、结构化输出、函数调用、代码执行、文件搜索、URL Context、Search grounding、Google Maps grounding、缓存，以及预览版 Computer Use。",
-          "它们不直接生成音频或图像，也不使用 Live API。原生图像、语音、实时对话、音乐或视频生成应选择 Nano Banana、TTS、Live、Lyria、Imagen 或 Veo 等专用模型，并单独核对计量单位和价格。"
+          "Gemini 4 Carbon、Neon、Hydrogen 强调长上下文多模态推理，提供最高 1M 上下文，并支持最高 1M 的长解码输出。思考 tokens 按输出计费。",
+          "我们核验到的这些 Gemini 4 价格卡片仅列出隐式缓存。Google Search/Maps Grounding 在共享免费额度用尽后仍单独计费。"
         ]
       }
     },
     {
       "id": "free-tier-and-data",
-      "heading": {"en": "Free Tier, Paid Tier, and Data Use", "zh": "免费层级、付费层级与数据使用"},
+      "heading": {
+        "en": "Free Tier, Paid Tier, and Data Use",
+        "zh": "免费层级、付费层级与数据使用"
+      },
       "paragraphs": {
         "en": [
-          "The official pricing table lists free-of-charge token usage for these stable models, subject to rate limits and availability. Paid-tier usage is billed at the rates above and is marked as not used to improve Google products, while the free tier is marked as used to improve products.",
-          "Free-tier limits are account and service constraints, not a permanent unlimited allowance. Review rate limits and billing status in Google AI Studio before estimating production capacity."
+          "Hydrogen lists free-of-charge token usage on the Free tier, subject to rate limits. Carbon and Neon are marked not available on the Free tier.",
+          "Paid-tier usage for these models is billed at the Standard rates above. Always confirm the current free/paid markers on Google’s official pricing page for your project."
         ],
         "zh": [
-          "官方价格表显示，这些稳定模型在免费层级可免费使用 token，但受速率限制和可用性约束。付费层级按上述价格收费，并标记为不用于改进 Google 产品；免费层级则标记为会用于改进产品。",
-          "免费层级限制属于账户和服务约束，并非永久无限额度。估算生产容量前，应在 Google AI Studio 中确认速率限制和账单状态。"
+          "Hydrogen 在免费层列出免费 token 用量（受速率限制）。Carbon 与 Neon 标明不提供免费层。",
+          "这些模型的付费层按上方 Standard 价格计费。请始终以 Google 官方定价页上你项目可见的免费/付费标记为准。"
         ]
       }
     },
     {
       "id": "grounding-costs",
-      "heading": {"en": "Google Search and Maps Grounding Charges", "zh": "Google Search 与 Maps Grounding 费用"},
+      "heading": {
+        "en": "Google Search and Maps Grounding Charges",
+        "zh": "Google Search 与 Maps Grounding 费用"
+      },
       "paragraphs": {
         "en": [
-          "Grounding charges are separate from model token prices. The current Gemini 3.x pricing table includes 5,000 free Google Search requests per month shared across Gemini 3.x models, then $14 per 1,000 requests. Google Maps grounding similarly includes a shared monthly allowance followed by $14 per 1,000 search queries.",
-          "One customer request can trigger multiple search queries, and Google charges each individual query performed. Measure actual grounding activity rather than estimating cost only from API request count."
+          "Grounding charges are separate from model token prices. Current Gemini 3 and newer pricing text includes 5,000 free Google Search requests per month shared across those models, then $14 per 1,000 requests, with a daily cap noted on the official page.",
+          "Google Maps grounding follows a similar free-then-paid pattern. A single user request may trigger multiple billed search queries."
         ],
         "zh": [
-          "Grounding 费用与模型 token 价格分开计算。当前 Gemini 3.x 价格表包含每月共享的 5,000 次免费 Google Search 请求，超出后每 1,000 次 $14；Google Maps grounding 也提供共享月度额度，之后每 1,000 个搜索查询 $14。",
-          "一次客户请求可能触发多个搜索查询，Google 会按实际执行的每个查询收费。因此应监控真实 grounding 活动，而不能只按 API 请求次数估算。"
+          "Grounding 费用与模型 token 价格分开。当前 Gemini 3 及更新模型的说明包含每月 5,000 次免费 Google Search（跨模型共享），超出后为每 1,000 次 $14，并有官方页所述日上限。",
+          "Google Maps Grounding 也是先免费后付费。一次用户请求可能触发多次计费搜索。"
         ]
       }
     },
     {
       "id": "estimate-and-verify",
-      "heading": {"en": "Estimate Costs and Verify Prices", "zh": "估算成本并核验价格"},
+      "heading": {
+        "en": "Estimate Costs and Verify Prices",
+        "zh": "估算成本并核验价格"
+      },
       "paragraphs": {
         "en": [
-          "Estimate token cost with: input tokens × input rate plus output tokens (including thinking tokens) × output rate, divided by one million. Add grounding, cache storage, or specialized media charges separately.",
-          "This page is a dated editorial snapshot, not a live billing feed. Google can add models, change preview status, or update prices. Verify the model ID, pricing tier, rate limits, and final billing terms on the official Gemini Developer API pages before deployment."
+          "Estimate token cost with: input tokens × input rate plus output tokens (including thinking tokens) × output rate, divided by one million. Add grounding or specialized media charges separately.",
+          "Because Argon redirects and 2.5 deprecations change effective model routing, re-verify model IDs in AI Studio before locking production budgets."
         ],
         "zh": [
-          "Token 成本可按以下公式估算：输入 tokens × 输入单价，加上输出 tokens（包括 Thinking tokens）× 输出单价，再除以一百万。Grounding、缓存存储或专用媒体费用需要另行加入。",
-          "本页是带日期的编辑快照，并非实时账单。Google 可能新增模型、调整预览状态或更新价格。部署前请在 Gemini Developer API 官方页面核对模型 ID、价格层级、速率限制和最终账单条款。"
+          "估算方式：输入 tokens × 输入单价 + 输出 tokens（含思考 tokens）× 输出单价，再除以一百万。Grounding 或专用媒体费用另计。",
+          "由于 Argon 转发与 2.5 弃用会改变实际路由，锁定生产预算前请在 AI Studio 再确认模型 ID。"
         ]
       }
     }
   ],
   "faq": [
     {
-      "question": {"en": "Which stable Gemini model is cheapest?", "zh": "哪个稳定版 Gemini 模型最便宜？"},
-      "answer": {"en": "Gemini 3.5 Flash-Lite has the lowest paid Standard rate among the three highlighted stable models: $0.30 input and $2.50 output per 1M tokens.", "zh": "在本文重点展示的三个稳定模型中，Gemini 3.5 Flash-Lite 的 Standard 付费价格最低：输入 $0.30、输出 $2.50 / 百万 tokens。"}
+      "question": {
+        "en": "Which stable Gemini model is cheapest?",
+        "zh": "哪个稳定版 Gemini 模型最便宜？"
+      },
+      "answer": {
+        "en": "Gemini Hydrogen has the lowest paid Standard rate among the three highlighted stable models: $0.30 input and $2.50 output per 1M tokens.",
+        "zh": "在本文重点展示的三个稳定模型中，Gemini Hydrogen 的 Standard 付费价格最低：输入 $0.30、输出 $2.50 / 百万 tokens。"
+      }
     },
     {
-      "question": {"en": "Does Gemini 3.6 Flash have a free tier?", "zh": "Gemini 3.6 Flash 有免费层级吗？"},
-      "answer": {"en": "The official pricing page lists free-of-charge Standard token usage, subject to rate limits and availability. Check AI Studio for the limits applied to your account.", "zh": "官方价格页列出了免费的 Standard token 使用，但受速率限制和可用性约束。请在 AI Studio 中确认你账户的实际限制。"}
+      "question": {
+        "en": "Does Gemini 4 Carbon have a free tier?",
+        "zh": "Gemini 4 Carbon 有免费层级吗？"
+      },
+      "answer": {
+        "en": "The official pricing page lists free-of-charge Standard token usage, subject to rate limits and availability. Check AI Studio for the limits applied to your account.",
+        "zh": "官方价格页列出了免费的 Standard token 使用，但受速率限制和可用性约束。请在 AI Studio 中确认你账户的实际限制。"
+      }
     },
     {
-      "question": {"en": "Are Batch and Flex always half the Standard price?", "zh": "Batch 和 Flex 始终是 Standard 的半价吗？"},
-      "answer": {"en": "They are half the Standard input and output rates for the three models in this August 10, 2026 snapshot. Do not assume the same ratio for every Gemini model or future price update.", "zh": "在 2026 年 8 月 10 日的价格快照中，这三个模型的 Batch 和 Flex 输入、输出价格是 Standard 的一半，但不能假设所有 Gemini 模型或未来价格都保持相同比例。"}
+      "question": {
+        "en": "Are Batch and Flex always half the Standard price?",
+        "zh": "Batch 和 Flex 始终是 Standard 的半价吗？"
+      },
+      "answer": {
+        "en": "They are half the Standard input and output rates for the three models in this December 14, 2026 snapshot. Do not assume the same ratio for every Gemini model or future price update.",
+        "zh": "在 2026 年 12 月 14 日的价格快照中，这三个模型的 Batch 和 Flex 输入、输出价格是 Standard 的一半，但不能假设所有 Gemini 模型或未来价格都保持相同比例。"
+      }
     },
     {
-      "question": {"en": "Is Google Search grounding included in token pricing?", "zh": "Google Search grounding 包含在 token 价格内吗？"},
-      "answer": {"en": "No. Grounding has a separate monthly allowance and per-query pricing after that allowance. A single request may produce multiple billed search queries.", "zh": "不包含。Grounding 有独立的月度免费额度，超出后按查询收费，而且一次请求可能产生多个计费搜索查询。"}
+      "question": {
+        "en": "Is Google Search grounding included in token pricing?",
+        "zh": "Google Search grounding 包含在 token 价格内吗？"
+      },
+      "answer": {
+        "en": "No. Grounding has a separate monthly allowance and per-query pricing after that allowance. A single request may produce multiple billed search queries.",
+        "zh": "不包含。Grounding 有独立的月度免费额度，超出后按查询收费，而且一次请求可能产生多个计费搜索查询。"
+      }
     }
   ],
   "sources": [
-    {"label": "Gemini Developer API Pricing", "url": "https://ai.google.dev/gemini-api/docs/pricing", "site": "Google AI for Developers", "checkedAt": "2026-08-10"},
-    {"label": "Gemini API Models", "url": "https://ai.google.dev/gemini-api/docs/models", "site": "Google AI for Developers", "checkedAt": "2026-08-10"},
-    {"label": "Gemini 3.6 Flash Model", "url": "https://ai.google.dev/gemini-api/docs/models/gemini-3.6-flash", "site": "Google AI for Developers", "checkedAt": "2026-08-10"},
-    {"label": "Gemini 3.5 Flash Model", "url": "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash", "site": "Google AI for Developers", "checkedAt": "2026-08-10"},
-    {"label": "Gemini 3.5 Flash-Lite Model", "url": "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite", "site": "Google AI for Developers", "checkedAt": "2026-08-10"}
+    {
+      "label": "Gemini Developer API Pricing",
+      "url": "https://ai.google.dev/gemini-api/docs/pricing",
+      "site": "Google AI for Developers",
+      "checkedAt": "2026-12-14"
+    },
+    {
+      "label": "Gemini API Changelog",
+      "url": "https://ai.google.dev/gemini-api/docs/changelog",
+      "site": "Google AI for Developers",
+      "checkedAt": "2026-12-14"
+    },
+    {
+      "label": "Gemini API Models",
+      "url": "https://ai.google.dev/gemini-api/docs/models",
+      "site": "Google AI for Developers",
+      "checkedAt": "2026-12-14"
+    }
   ],
   "seo": {
-    "title": {"en": "Google Gemini API Pricing & Models (2026) | Get Model Key", "zh": "Google Gemini API 模型与价格（2026）| Get Model Key"},
-    "description": {"en": "Official Gemini API price snapshot for Gemini 3.6 Flash, 3.5 Flash and 3.5 Flash-Lite, including context limits, capabilities, Batch, Flex and Priority rates.", "zh": "Gemini API 官方价格快照：Gemini 3.6 Flash、3.5 Flash 与 3.5 Flash-Lite，包含上下文限制、能力及 Batch、Flex、Priority 价格。"}
+    "title": {
+      "en": "Google Gemini API Pricing & Models (2026) | Get Model Key",
+      "zh": "Google Gemini API 模型与价格（2026）| Get Model Key"
+    },
+    "description": {
+      "en": "Official Gemini API price snapshot for Gemini 4 Carbon, Neon and Hydrogen, including free-tier notes and Argon/2.5 deprecations.",
+      "zh": "Gemini API 官方价格快照：Gemini 4 Carbon、Neon 与 Hydrogen，含免费层说明以及 Argon/2.5 弃用信息。"
+    }
   }
 }

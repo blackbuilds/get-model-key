@@ -19,19 +19,19 @@ type DeepSeekModel = {
 const MODELS: DeepSeekModel[] = [
   {
     key: 'flash',
-    name: 'DeepSeek V4 Flash',
-    modelId: 'deepseek-v4-flash',
-    version: 'DeepSeek-V4-Flash-0731',
+    name: 'DeepSeek V4.1 Flash',
+    modelId: 'deepseek-flash',
+    version: 'DeepSeek-V4.1-Flash-1214',
     description: {
-      en: 'High-throughput V4 model with the broadest API-format support.',
-      zh: '面向高吞吐场景，并提供更完整 API 格式支持的 V4 模型。',
+      en: 'Current Flash endpoint with vision, high throughput, and the broadest API-format support.',
+      zh: '当前 Flash 接口：支持视觉、高吞吐，并提供更完整的 API 格式支持。',
     },
-    cacheHitIdle: '¥0.05',
-    cacheHitPeak: '¥0.10',
-    cacheMissIdle: '¥1.5',
-    cacheMissPeak: '¥3.0',
-    outputIdle: '¥4.5',
-    outputPeak: '¥9.0',
+    cacheHitIdle: '¥0.02',
+    cacheHitPeak: '¥0.04',
+    cacheMissIdle: '¥1.0',
+    cacheMissPeak: '¥2.0',
+    outputIdle: '¥4.0',
+    outputPeak: '¥8.0',
     concurrency: '2500',
   },
   {
@@ -55,9 +55,9 @@ const MODELS: DeepSeekModel[] = [
 
 const COPY = {
   en: {
-    eyebrow: 'DeepSeek V4 models',
-    title: 'Two depths of V4 intelligence',
-    intro: 'Choose Flash for throughput and API flexibility, or Pro for the higher-capability V4 tier. Idle rates are half of peak.',
+    eyebrow: 'DeepSeek Flash & Pro models',
+    title: 'Two depths of current DeepSeek intelligence',
+    intro: 'Use deepseek-flash for throughput, vision, and API flexibility, or deepseek-v4-pro for the higher-capability V4 tier. Idle rates are half of peak.',
     modelId: 'Model ID',
     version: 'Version',
     thinking: 'Thinking',
@@ -75,16 +75,16 @@ const COPY = {
     formats: 'API formats',
     formatsValue: 'OpenAI + Anthropic compatible',
     features: 'Features',
-    featuresValue: 'JSON Output, Tool Calls, Anthropic API, prefix completion, FIM (non-thinking only)',
+    featuresValue: 'JSON Output, Tool Calls, Anthropic API, prefix completion, FIM (non-thinking only); Flash also supports vision',
     unit: 'CNY per 1M tokens',
-    peakHours: 'Peak hours: Beijing time 09:00–12:00 and 14:00–18:00. All other hours are idle, billed at half the peak rate.',
-    checked: 'Official DeepSeek price snapshot checked August 21, 2026. Prices can change.',
+    peakHours: 'Peak hours: Beijing time Mon–Fri 09:00–12:00 and 14:00–18:00 (excluding Chinese public holidays). All other hours are idle, billed at half the peak rate.',
+    checked: 'Official DeepSeek price snapshot checked December 14, 2026. Prices can change.',
     full: 'Explore the complete DeepSeek pricing guide',
   },
   zh: {
-    eyebrow: 'DeepSeek V4 模型',
-    title: 'V4 智能的两种深度',
-    intro: '高吞吐与 API 灵活性选择 Flash，更高阶的 V4 生产负载选择 Pro。空闲时段价格为高峰时段的一半。',
+    eyebrow: 'DeepSeek Flash 与 Pro 模型',
+    title: '当前 DeepSeek 智能的两种深度',
+    intro: '高吞吐、视觉与 API 灵活性选择 deepseek-flash，更高阶的 V4 生产负载选择 deepseek-v4-pro。空闲时段价格为高峰时段的一半。',
     modelId: '模型 ID',
     version: '模型版本',
     thinking: '思考模式',
@@ -102,10 +102,10 @@ const COPY = {
     formats: 'API 格式',
     formatsValue: '兼容 OpenAI + Anthropic',
     features: '功能',
-    featuresValue: 'JSON Output、Tool Calls、Anthropic API、前缀续写、FIM（仅非思考）',
+    featuresValue: 'JSON Output、Tool Calls、Anthropic API、前缀续写、FIM（仅非思考）；Flash 另支持图像理解',
     unit: '人民币 / 百万 tokens',
-    peakHours: '高峰时段为北京时间 9:00–12:00、14:00–18:00，其余为空闲时段，空闲价为高峰价的一半。',
-    checked: 'DeepSeek 官方价格快照核验于 2026 年 8 月 21 日，价格可能变化。',
+    peakHours: '高峰时段为北京时间周一至周五（不含中国法定节假日）9:00–12:00、14:00–18:00，其余为空闲时段，空闲价为高峰价的一半。',
+    checked: 'DeepSeek 官方价格快照核验于 2026 年 12 月 14 日，价格可能变化。',
     full: '查看完整 DeepSeek 定价指南',
   },
 } as const;
@@ -115,7 +115,7 @@ function DepthVisual({ model }: { model: DeepSeekModel }) {
     <div className={`deepseek-depth deepseek-depth-${model.key}`} aria-hidden="true">
       <div className="deepseek-sonar" />
       <div className="deepseek-current" />
-      <span>{model.key === 'flash' ? 'V4 / FLASH' : 'V4 / PRO'}</span>
+      <span>{model.key === 'flash' ? 'FLASH' : 'PRO'}</span>
     </div>
   );
 }

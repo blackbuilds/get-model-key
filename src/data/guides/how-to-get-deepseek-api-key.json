@@ -6,7 +6,7 @@
   "cluster": "deepseek",
   "pillarSlug": "deepseek-api-key-complete-guide",
   "publishedAt": "2026-07-01",
-  "updatedAt": "2026-08-21",
+  "updatedAt": "2026-12-14",
   "readingMinutes": 7,
   "title": {
     "en": "How to Get a DeepSeek API Key (2026 Step-by-Step Guide)",
@@ -34,11 +34,11 @@
       },
       "paragraphs": {
         "en": [
-          "DeepSeek has become one of the fastest-growing AI API providers in 2026, with search interest increasing over 60% month-over-month. For a comprehensive overview, [[guide:deepseek-api-key-complete-guide|the complete DeepSeek API guide]] covers pricing, models, and use cases. Current V4 endpoints — deepseek-v4-flash and deepseek-v4-pro — remain cheaper than many international alternatives, especially in idle hours.",
+          "DeepSeek has become one of the fastest-growing AI API providers in 2026, with search interest increasing over 60% month-over-month. For a comprehensive overview, [[guide:deepseek-api-key-complete-guide|the complete DeepSeek API guide]] covers pricing, models, and use cases. Current V4 endpoints — deepseek-flash and deepseek-v4-pro — remain cheaper than many international alternatives, especially in idle hours.",
           "DeepSeek is particularly strong in reasoning tasks, code generation, and multilingual support. As one of the leading [[guide:china-ai-api-keys-complete-guide|Chinese AI API providers]], DeepSeek offers capabilities that rival Western alternatives. If you're looking for a cost-effective API with strong reasoning capabilities, DeepSeek is worth serious consideration."
         ],
         "zh": [
-          "DeepSeek 已成为 2026 年增长最快的 AI API 供应商之一，搜索热度月增长超过 60%。[[guide:deepseek-api-key-complete-guide|DeepSeek API 完整指南]]涵盖了定价、模型和使用场景的全面介绍。当前 V4 接口 deepseek-v4-flash 和 deepseek-v4-pro 仍比许多国际替代方案便宜，空闲时段更明显。",
+          "DeepSeek 已成为 2026 年增长最快的 AI API 供应商之一，搜索热度月增长超过 60%。[[guide:deepseek-api-key-complete-guide|DeepSeek API 完整指南]]涵盖了定价、模型和使用场景的全面介绍。当前 V4 接口 deepseek-flash 和 deepseek-v4-pro 仍比许多国际替代方案便宜，空闲时段更明显。",
           "DeepSeek 在推理任务、代码生成和多语言支持方面表现突出。作为 [[guide:china-ai-api-keys-complete-guide|中国 AI API 供应商]]中的佼佼者，DeepSeek 的能力可与西方替代方案媲美。如果你在找一个性价比高且推理能力强的 API，DeepSeek 值得认真考虑。"
         ]
       }
@@ -111,7 +111,7 @@
       "codeBlocks": [
         {
           "language": "python",
-          "code": "from openai import OpenAI\n\nclient = OpenAI(\n    api_key=\"your-deepseek-api-key\",\n    base_url=\"https://api.deepseek.com\"\n)\n\nresponse = client.chat.completions.create(\n    model=\"deepseek-v4-flash\",\n    messages=[\n        {\"role\": \"user\", \"content\": \"Hello, what can you do?\"}\n    ]\n)\n\nprint(response.choices[0].message.content)",
+          "code": "from openai import OpenAI\n\nclient = OpenAI(\n    api_key=\"your-deepseek-api-key\",\n    base_url=\"https://api.deepseek.com\"\n)\n\nresponse = client.chat.completions.create(\n    model=\"deepseek-flash\",\n    messages=[\n        {\"role\": \"user\", \"content\": \"Hello, what can you do?\"}\n    ]\n)\n\nprint(response.choices[0].message.content)",
           "caption": {
             "en": "Minimal DeepSeek API call using the OpenAI Python SDK",
             "zh": "使用 OpenAI Python SDK 调用 DeepSeek API 的最小示例"
@@ -174,13 +174,13 @@
       "label": "DeepSeek API Documentation",
       "url": "https://api-docs.deepseek.com/",
       "site": "DeepSeek",
-      "checkedAt": "2026-08-21"
+      "checkedAt": "2026-12-14"
     },
     {
       "label": "DeepSeek API Pricing",
       "url": "https://api-docs.deepseek.com/quick_start/pricing",
       "site": "DeepSeek",
-      "checkedAt": "2026-08-21"
+      "checkedAt": "2026-12-14"
     }
   ],
   "seo": {

@@ -1,0 +1,294 @@
+{
+  "slug": "gpt-6-3-astra-api-key-setup-2026",
+  "status": "published",
+  "topic": "api-key-setup",
+  "pillar": false,
+  "cluster": "openai",
+  "pillarSlug": "openai-api-key-complete-guide",
+  "publishedAt": "2026-12-15",
+  "updatedAt": "2026-12-15",
+  "readingMinutes": 8,
+  "title": {
+    "en": "How to Get a GPT-6.3 Astra API Key (December 2026)",
+    "zh": "如何获取 GPT-6.3 Astra API Key（2026年12月）"
+  },
+  "excerpt": {
+    "en": "GPT-6.3 Astra is OpenAI's flagship reasoning model for the hardest projects, priced at $8 input / $40 output per 1M tokens on Standard. This guide covers account setup, creating an API key, your first Astra call with code, common errors, and how Astra compares with Sol, Terra, and Luna.",
+    "zh": "GPT-6.3 Astra 是 OpenAI 面向最难项目的旗舰推理模型，Standard 价格为每百万 tokens 输入 $8 / 输出 $40。本指南涵盖账号注册、创建 API Key、首次调用 Astra（含代码）、常见报错，以及 Astra 与 Sol、Terra、Luna 的对比。"
+  },
+  "tags": [
+    "openai",
+    "gpt-6.3 astra",
+    "gpt-6",
+    "api key",
+    "reasoning",
+    "coding"
+  ],
+  "providerSlugs": [
+    "openai"
+  ],
+  "sections": [
+    {
+      "id": "what-is-gpt-6-3-astra",
+      "heading": {
+        "en": "1) What is GPT-6.3 Astra?",
+        "zh": "1）GPT-6.3 Astra 是什么？"
+      },
+      "paragraphs": {
+        "en": [
+          "GPT-6.3 Astra (model ID gpt-6.3-astra) is listed by OpenAI as its flagship model for the hardest projects. OpenAI describes it as a reasoning model for complex coding, visual design, and research: it can follow a project's conventions, check its work, and try a different approach when a check fails. For the wider platform context, [[guide:openai-api-key-complete-guide|the complete OpenAI API key guide]] covers key creation, permissions, pricing, and troubleshooting.",
+          "According to OpenAI's model page, Astra accepts text, image, and audio input and returns text. It has a 1,050,000-token context window (922,000 max input tokens), up to 128,000 max output tokens, and a knowledge cutoff of May 18, 2026. For a fixed reasoning effort you can choose low, medium, high, xhigh, or max. Astra is available through the Chat Completions API (v1/chat/completions) and the Responses API (v1/responses)."
+        ],
+        "zh": [
+          "GPT-6.3 Astra（模型 ID 为 gpt-6.3-astra）在 OpenAI 的模型页中被列为面向最难项目的旗舰模型。OpenAI 将其描述为面向复杂编程、视觉设计和科研的推理模型：它能遵循项目既有约定、检查自己的工作，并在检查失败时尝试其他方法。如需了解平台整体情况，[[guide:openai-api-key-complete-guide|OpenAI API Key 完全指南]] 涵盖了创建密钥、权限、定价和排错。",
+          "根据 OpenAI 模型页，Astra 接受文本、图像和音频输入，输出文本。上下文窗口为 1,050,000 tokens（最大输入 922,000 tokens），最大输出 128,000 tokens，知识截止日期为 2026 年 5 月 18 日。固定推理强度可选 low、medium、high、xhigh 或 max。Astra 可通过 Chat Completions API（v1/chat/completions）和 Responses API（v1/responses）调用。"
+        ]
+      },
+      "bullets": {
+        "en": [
+          "Model ID: gpt-6.3-astra",
+          "Context window: 1,050,000 tokens · max input 922,000 · max output 128,000",
+          "Knowledge cutoff: May 18, 2026",
+          "Reasoning effort: low, medium, high, xhigh, max",
+          "Endpoints: Chat Completions (v1/chat/completions) and Responses (v1/responses)"
+        ],
+        "zh": [
+          "模型 ID：gpt-6.3-astra",
+          "上下文窗口：1,050,000 tokens · 最大输入 922,000 · 最大输出 128,000",
+          "知识截止日期：2026 年 5 月 18 日",
+          "推理强度：low、medium、high、xhigh、max",
+          "接口：Chat Completions（v1/chat/completions）与 Responses（v1/responses）"
+        ]
+      }
+    },
+    {
+      "id": "register-account",
+      "heading": {
+        "en": "2) Create an OpenAI Platform account",
+        "zh": "2）注册 OpenAI Platform 账号"
+      },
+      "paragraphs": {
+        "en": [
+          "Go to platform.openai.com and sign up with an email address, or use a Google or Microsoft account. Email verification is required, and OpenAI also asks you to verify a phone number. For a screen-by-screen walkthrough, see [[guide:how-to-get-openai-api-key|how to get an OpenAI API key]].",
+          "API billing is separate from ChatGPT subscriptions, so a ChatGPT plan does not include API usage. Add a payment method and fund the API account under Settings > Billing before you rely on paid models. You can also set monthly spending limits under Settings > Limits."
+        ],
+        "zh": [
+          "访问 platform.openai.com，使用邮箱注册，或使用 Google、Microsoft 账号登录。需要验证邮箱，OpenAI 还会要求验证手机号。如需逐步截图说明，请参阅 [[guide:how-to-get-openai-api-key|如何获取 OpenAI API Key]]。",
+          "API 计费与 ChatGPT 订阅相互独立，ChatGPT 套餐不包含 API 用量。在 Settings > Billing 中添加支付方式并为 API 账户充值后再使用付费模型；也可以在 Settings > Limits 中设置月度消费上限。"
+        ]
+      }
+    },
+    {
+      "id": "create-api-key",
+      "heading": {
+        "en": "3) Create your API Key",
+        "zh": "3）创建 API Key"
+      },
+      "paragraphs": {
+        "en": [
+          "Open the API Keys page at https://platform.openai.com/api-keys and click \"Create new secret key\". Give the key a name and optionally assign it to a project. The same OpenAI key can call any model your project can access, so there is no separate \"Astra key\".",
+          "The full key is shown only once, right after creation. Copy it immediately and store it in an environment variable or secret manager. For permission modes and key rotation, see [[guide:openai-api-key-setup-2026|creating and safely using an OpenAI API key]]."
+        ],
+        "zh": [
+          "打开 API Keys 页面 https://platform.openai.com/api-keys，点击「Create new secret key」。为 Key 命名，并可选择将其分配到某个项目。同一个 OpenAI Key 可以调用项目有权访问的所有模型，因此不存在单独的「Astra Key」。",
+          "完整 Key 只在创建后显示一次，请立即复制并保存到环境变量或密钥管理系统中。关于权限模式和密钥轮换，请参阅 [[guide:openai-api-key-setup-2026|创建并安全使用 OpenAI API Key]]。"
+        ]
+      },
+      "bullets": {
+        "en": [
+          "Open https://platform.openai.com/api-keys",
+          "Click \"Create new secret key\" → name it → optionally pick a project",
+          "Copy the key immediately — it is shown only once",
+          "Store it as OPENAI_API_KEY in your server environment"
+        ],
+        "zh": [
+          "打开 https://platform.openai.com/api-keys",
+          "点击「Create new secret key」→ 命名 → 可选分配项目",
+          "立即复制 Key，只显示一次",
+          "以 OPENAI_API_KEY 保存到服务端环境变量"
+        ]
+      }
+    },
+    {
+      "id": "first-call",
+      "heading": {
+        "en": "4) Your first GPT-6.3 Astra API call",
+        "zh": "4）发起第一次 GPT-6.3 Astra API 请求"
+      },
+      "paragraphs": {
+        "en": [
+          "Install the official OpenAI SDK and set the model to gpt-6.3-astra. The examples below use the Chat Completions endpoint. Reasoning tokens are billed as output, so a higher reasoning effort can raise the cost of a single call even though the per-token price stays the same.",
+          "Always read OPENAI_API_KEY from a server-side environment variable. Never put the key in frontend JavaScript, mobile apps, or a public repository."
+        ],
+        "zh": [
+          "安装 OpenAI 官方 SDK，将模型设为 gpt-6.3-astra。以下示例使用 Chat Completions 接口。推理 tokens 按输出计费，因此提高推理强度可能在单价不变的情况下推高单次调用成本。",
+          "始终从服务端环境变量读取 OPENAI_API_KEY，不要把 Key 放进前端 JavaScript、移动端应用或公开仓库。"
+        ]
+      },
+      "codeBlocks": [
+        {
+          "language": "python",
+          "code": "from openai import OpenAI\nimport os\n\nclient = OpenAI(api_key=os.environ[\"OPENAI_API_KEY\"])\n\nresponse = client.chat.completions.create(\n    model=\"gpt-6.3-astra\",\n    messages=[\n        {\"role\": \"user\", \"content\": \"Review this function for edge-case bugs and suggest a fix.\"}\n    ],\n)\n\nprint(response.choices[0].message.content)",
+          "caption": {
+            "en": "Python — first call to GPT-6.3 Astra with the official OpenAI SDK",
+            "zh": "Python — 使用 OpenAI 官方 SDK 首次调用 GPT-6.3 Astra"
+          }
+        },
+        {
+          "language": "javascript",
+          "code": "import OpenAI from \"openai\";\n\nconst client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });\n\nconst response = await client.chat.completions.create({\n  model: \"gpt-6.3-astra\",\n  messages: [\n    { role: \"user\", content: \"Explain the trade-offs of this database schema.\" },\n  ],\n});\n\nconsole.log(response.choices[0].message.content);",
+          "caption": {
+            "en": "JavaScript / Node.js — same pattern as Python",
+            "zh": "JavaScript / Node.js — 与 Python 相同模式"
+          }
+        },
+        {
+          "language": "bash",
+          "code": "curl https://api.openai.com/v1/chat/completions \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Authorization: Bearer $OPENAI_API_KEY\" \\\n  -d '{\n    \"model\": \"gpt-6.3-astra\",\n    \"messages\": [\n      {\"role\": \"user\", \"content\": \"Hello, GPT-6.3 Astra!\"}\n    ]\n  }'",
+          "caption": {
+            "en": "cURL — quick smoke test to verify your key works",
+            "zh": "cURL — 快速验证 Key 是否正常工作"
+          }
+        }
+      ]
+    },
+    {
+      "id": "common-errors",
+      "heading": {
+        "en": "5) Common errors and how to fix them",
+        "zh": "5）常见报错与解决方法"
+      },
+      "paragraphs": {
+        "en": [
+          "Most first-call failures are authentication errors (401), rate or quota errors (429), or a wrong model name. A 401 means the key is invalid, revoked, or not sent correctly; OpenAI also lists cases such as an IP allowlist mismatch. Check that the header is Authorization: Bearer <key> with a space, and that the key has no extra spaces or line breaks.",
+          "A 429 can mean you are sending requests too quickly or that quota or budget is used up. Slow down and retry with exponential backoff for rate limits; check billing, limits, and project budgets for quota problems. For a fuller checklist, see [[guide:openai-401-429-troubleshooting-2026|the OpenAI 401 and 429 troubleshooting guide]]."
+        ],
+        "zh": [
+          "首次调用失败大多是认证错误（401）、限流或额度错误（429），或模型名写错。401 表示 Key 无效、已撤销或未正确发送，OpenAI 还列出了 IP 白名单不匹配等情况。请确认请求头为 Authorization: Bearer <key>（中间有空格），且 Key 前后没有多余空格或换行。",
+          "429 可能表示请求过快，也可能表示额度或预算已用尽。限流时应降低频率并使用指数退避重试；额度问题则检查计费、limits 和项目预算。更完整的清单请参阅 [[guide:openai-401-429-troubleshooting-2026|OpenAI 401 与 429 报错排查指南]]。"
+        ]
+      },
+      "bullets": {
+        "en": [
+          "401 Unauthorized → check OPENAI_API_KEY is set and has no leading/trailing spaces",
+          "401 Unauthorized → confirm the header format is Authorization: Bearer <key>",
+          "Model not found / no access → check the model ID is exactly gpt-6.3-astra and your project can use it",
+          "429 rate limit reached → reduce request bursts and retry with exponential backoff",
+          "429 quota exceeded → check billing, usage limits, and project budgets"
+        ],
+        "zh": [
+          "401 Unauthorized → 检查 OPENAI_API_KEY 是否设置，且前后无多余空格",
+          "401 Unauthorized → 确认请求头格式为 Authorization: Bearer <key>",
+          "模型不存在 / 无权访问 → 确认模型 ID 为 gpt-6.3-astra，且项目有权使用",
+          "429 达到速率限制 → 降低突发请求，并用指数退避重试",
+          "429 额度用尽 → 检查计费、用量上限和项目预算"
+        ]
+      }
+    },
+    {
+      "id": "pricing-comparison",
+      "heading": {
+        "en": "6) Pricing comparison — GPT-6.3 Astra vs. Sol, Terra, and Luna",
+        "zh": "6）定价对比——GPT-6.3 Astra 与 Sol、Terra、Luna"
+      },
+      "paragraphs": {
+        "en": [
+          "As checked on December 15, 2026, OpenAI's Standard prices per 1M tokens for GPT-6.3 Astra are $8.00 input, $0.40 cached input, $10.00 for a 30-minute cache write, and $40.00 output. Above 272,000 input tokens, long-context rates apply to the whole request: $16 input, $0.80 cached input, and $60 output per 1M tokens.",
+          "Within the GPT-6 flagship family, Astra is the most expensive tier. Sol, Terra, and Luna cost less per token and suit everyday or high-volume work. Batch costs half the Standard rate, and Fast mode costs twice the Standard rate for the same context length. For the full tables, see [[guide:openai-api-pricing|the OpenAI API pricing guide]]."
+        ],
+        "zh": [
+          "截至 2026 年 12 月 15 日核验，OpenAI 对 GPT-6.3 Astra 的 Standard 每百万 tokens 价格为：输入 $8.00、缓存输入 $0.40、30 分钟缓存写入 $10.00、输出 $40.00。输入超过 272,000 tokens 时，整个请求按长上下文价格计费：每百万 tokens 输入 $16、缓存输入 $0.80、输出 $60。",
+          "在 GPT-6 旗舰家族中，Astra 是价格最高的一档。Sol、Terra 和 Luna 的 token 单价更低，适合日常或高吞吐任务。Batch 价格为 Standard 的一半，Fast 模式在相同上下文长度下为 Standard 的两倍。完整价表请参阅 [[guide:openai-api-pricing|OpenAI API 定价详解]]。"
+        ]
+      },
+      "bullets": {
+        "en": [
+          "GPT-6.3 Astra (gpt-6.3-astra): $8.00 input / $40.00 output · cached input $0.40",
+          "GPT-6.2 Sol (gpt-6.2-sol): $2.00 / $10.00 · cached input $0.10",
+          "GPT-6.1 Terra (gpt-6.1-terra): $1.00 / $5.00 · cached input $0.05",
+          "GPT-6 Luna (gpt-6-luna): $0.10 / $0.50 · cached input $0.01",
+          "All prices: USD per 1M tokens, Standard tier"
+        ],
+        "zh": [
+          "GPT-6.3 Astra（gpt-6.3-astra）：输入 $8.00 / 输出 $40.00 · 缓存输入 $0.40",
+          "GPT-6.2 Sol（gpt-6.2-sol）：$2.00 / $10.00 · 缓存输入 $0.10",
+          "GPT-6.1 Terra（gpt-6.1-terra）：$1.00 / $5.00 · 缓存输入 $0.05",
+          "GPT-6 Luna（gpt-6-luna）：$0.10 / $0.50 · 缓存输入 $0.01",
+          "以上均为美元 / 百万 tokens，Standard 档"
+        ]
+      }
+    }
+  ],
+  "faq": [
+    {
+      "question": {
+        "en": "Do I need a separate API key for GPT-6.3 Astra?",
+        "zh": "GPT-6.3 Astra 需要单独的 API Key 吗？"
+      },
+      "answer": {
+        "en": "No. You create a normal OpenAI API key at platform.openai.com/api-keys and set the model parameter to gpt-6.3-astra in your request.",
+        "zh": "不需要。在 platform.openai.com/api-keys 创建普通的 OpenAI API Key，并在请求中把 model 参数设为 gpt-6.3-astra 即可。"
+      }
+    },
+    {
+      "question": {
+        "en": "How much does GPT-6.3 Astra cost?",
+        "zh": "GPT-6.3 Astra 价格是多少？"
+      },
+      "answer": {
+        "en": "As checked on December 15, 2026, Standard pricing is $8.00 per 1M input tokens and $40.00 per 1M output tokens, with cached input at $0.40. Long-context requests above 272,000 input tokens are billed at $16 input and $60 output. Confirm current prices on OpenAI's official pricing page.",
+        "zh": "截至 2026 年 12 月 15 日核验，Standard 价格为每百万输入 tokens $8.00、每百万输出 tokens $40.00，缓存输入 $0.40。输入超过 272,000 tokens 的长上下文请求按输入 $16、输出 $60 计费。当前价格请以 OpenAI 官方定价页为准。"
+      }
+    },
+    {
+      "question": {
+        "en": "What is the context window of GPT-6.3 Astra?",
+        "zh": "GPT-6.3 Astra 的上下文窗口有多大？"
+      },
+      "answer": {
+        "en": "OpenAI's model page lists a 1,050,000-token context window, 922,000 max input tokens, and 128,000 max output tokens.",
+        "zh": "OpenAI 模型页列出的上下文窗口为 1,050,000 tokens，最大输入 922,000 tokens，最大输出 128,000 tokens。"
+      }
+    },
+    {
+      "question": {
+        "en": "Should I use Astra or Sol?",
+        "zh": "应该用 Astra 还是 Sol？"
+      },
+      "answer": {
+        "en": "Astra is OpenAI's flagship for the hardest projects and costs $8 / $40 per 1M tokens. Sol is positioned for everyday production coding and agents at $2 / $10. Start with the cheaper model and move to Astra for tasks that need the most reasoning.",
+        "zh": "Astra 是 OpenAI 面向最难项目的旗舰模型，价格为每百万 tokens $8 / $40；Sol 定位为日常生产编程与智能体任务，价格为 $2 / $10。可以先用更便宜的模型，遇到需要最强推理的任务再换 Astra。"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "GPT-6.3 Astra Model",
+      "url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+      "site": "OpenAI Developers",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "label": "OpenAI API Pricing",
+      "url": "https://developers.openai.com/api/docs/pricing",
+      "site": "OpenAI Developers",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "label": "OpenAI API Keys",
+      "url": "https://platform.openai.com/api-keys",
+      "site": "OpenAI Platform",
+      "checkedAt": "2026-12-15"
+    }
+  ],
+  "seo": {
+    "title": {
+      "en": "How to Get a GPT-6.3 Astra API Key — Setup, Code & Pricing (2026) | Get Model Key",
+      "zh": "GPT-6.3 Astra API Key 申请教程——接入、代码与定价（2026）| Get Model Key"
+    },
+    "description": {
+      "en": "Step-by-step guide to get an OpenAI API key and call GPT-6.3 Astra. Includes Python/JS/cURL examples, 401/429 error fixes, and pricing vs Sol, Terra, and Luna.",
+      "zh": "一步步获取 OpenAI API Key 并调用 GPT-6.3 Astra，含 Python/JS/cURL 示例、401/429 报错排查，以及与 Sol、Terra、Luna 的定价对比。"
+    }
+  }
+}

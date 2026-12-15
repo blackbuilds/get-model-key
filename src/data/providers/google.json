@@ -20,31 +20,25 @@
   },
   "models": {
     "en": [
+      "Gemini 4 Carbon",
+      "Gemini 4 Neon",
+      "Gemini 4 Hydrogen",
+      "Gemini 3.8 Flash",
       "Gemini 3.6 Flash",
-      "Gemini 3.5 Flash",
       "Gemini 3.5 Flash-Lite",
-      "Gemini 3.1 Pro",
-      "Gemini 3 Flash",
-      "Gemini 3.1 Flash-Lite",
-      "Nano Banana 2",
-      "Nano Banana Pro",
-      "Gemini 2.5 Flash",
+      "Nano Banana 3",
       "Imagen 4",
-      "Lyria Experimental",
       "Gemini Deep Research Preview"
     ],
     "zh": [
+      "Gemini 4 Carbon",
+      "Gemini 4 Neon",
+      "Gemini 4 Hydrogen",
+      "Gemini 3.8 Flash",
       "Gemini 3.6 Flash",
-      "Gemini 3.5 Flash",
       "Gemini 3.5 Flash-Lite",
-      "Gemini 3.1 Pro",
-      "Gemini 3 Flash",
-      "Gemini 3.1 Flash-Lite",
-      "Nano Banana 2",
-      "Nano Banana Pro",
-      "Gemini 2.5 Flash",
+      "Nano Banana 3",
       "Imagen 4",
-      "Lyria Experimental",
       "Gemini Deep Research Preview"
     ]
   },
@@ -60,26 +54,26 @@
     "bard",
     "google gemini"
   ],
-  "lastVerified": "2026-08-10",
+  "lastVerified": "2026-12-14",
   "seo": {
     "title": {
-      "en": "Google AI API Key - Official Gemini API Access | Get Model Key",
-      "zh": "Google AI API Key - Gemini API 官方入口 | Get Model Key"
+      "en": "Google AI API Key - Gemini 4 Carbon, Neon & Hydrogen | Get Model Key",
+      "zh": "Google AI API Key：Gemini 4 Carbon、Neon 与 Hydrogen | Get Model Key"
     },
     "description": {
-      "en": "Get the official Google AI API key and compare current stable Gemini 3.6 Flash, 3.5 Flash and 3.5 Flash-Lite models and pricing.",
-      "zh": "获取 Google AI 官方 API Key，并比较当前稳定版 Gemini 3.6 Flash、3.5 Flash 和 3.5 Flash-Lite 模型与价格。"
+      "en": "Get the official Google AI API key and compare current Gemini 4 Carbon, Neon, Hydrogen and Flash models and pricing.",
+      "zh": "获取 Google AI 官方 API Key，并比较当前 Gemini 4 Carbon、Neon、Hydrogen 与 Flash 模型与价格。"
     }
   },
   "img": "https://img.amz123.com/upload/image_cloud/202603/1773304463226234_gemini.webp",
   "overview": {
     "en": [
       "Google AI (Gemini) delivers multimodal models for text, images, audio, and code, with deep ties to Google Cloud and AI Studio tooling.",
-      "Developers typically start in Google AI Studio to prototype prompts, then move the same API key into production SDKs against ai.google.dev endpoints."
+      "As of December 14, 2026, the Gemini 4 lineup centers on Carbon ($4/$20), Neon ($3/$15), and Hydrogen ($1.50/$7.50). Gemini 4 Argon is deprecated and routes to Carbon from December 15, 2026. Gemini 2.5 Pro and 2.5 Flash were deprecated on December 1, 2026."
     ],
     "zh": [
       "Google AI（Gemini）提供覆盖文本、图像、音频与代码的多模态模型，并与 Google Cloud、AI Studio 工具链深度集成。",
-      "开发者通常先在 Google AI Studio 调试提示词，再用同一把 API Key 通过 ai.google.dev 文档中的 SDK/接口接入生产环境。"
+      "截至 2026 年 12 月 14 日，Gemini 4 主力为 Carbon（$4/$20）、Neon（$3/$15）与 Hydrogen（$1.50/$7.50）。Gemini 4 Argon 已弃用，自 2026 年 12 月 15 日起请求转发至 Carbon。Gemini 2.5 Pro 与 2.5 Flash 已于 2026 年 12 月 1 日弃用。"
     ]
   },
   "howToGetKey": {
@@ -123,8 +117,8 @@
         "zh": "在哪里比较当前 Gemini API 价格？"
       },
       "answer": {
-        "en": "Use our dated pricing snapshot for a quick comparison, then verify final rates on the official Gemini Developer API pricing page because models and prices can change.",
-        "zh": "可以先通过本站带日期的价格快照快速比较，再到 Gemini Developer API 官方价格页核验最终费率，因为模型和价格可能发生变化。"
+        "en": "As checked on December 14, 2026, paid Standard rates per 1M tokens include Gemini 4 Carbon $4/$20, Neon $3/$15, and Hydrogen $1.50/$7.50. Gemini 3.8 Flash is $0.75/$3.75 through December 31, 2026. Always confirm on Google’s official pricing page.",
+        "zh": "截至 2026 年 12 月 14 日核验，付费 Standard 每百万 tokens 价格包括：Gemini 4 Carbon $4/$20、Neon $3/$15、Hydrogen $1.50/$7.50。Gemini 3.8 Flash 在 2026 年 12 月 31 日前为 $0.75/$3.75。请始终以 Google 官方定价页为准。"
       }
     }
   ]

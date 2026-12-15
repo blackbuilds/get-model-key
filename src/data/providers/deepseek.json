@@ -20,20 +20,12 @@
   },
   "models": {
     "en": [
-      "DeepSeek V4 Flash",
-      "DeepSeek V4 Pro",
-      "DeepSeek-V3.2",
-      "DeepSeek-Coder-V3",
-      "DeepSeek-R1",
-      "DeepSeek-Reasoner"
+      "DeepSeek V4.1 Flash",
+      "DeepSeek V4 Pro"
     ],
     "zh": [
-      "DeepSeek V4 Flash",
-      "DeepSeek V4 Pro",
-      "DeepSeek-V3.2",
-      "DeepSeek-Coder-V3",
-      "DeepSeek-R1",
-      "DeepSeek-Reasoner"
+      "DeepSeek V4.1 Flash",
+      "DeepSeek V4 Pro"
     ]
   },
   "tags": [
@@ -46,26 +38,26 @@
     "deep seek",
     "深度求索"
   ],
-  "lastVerified": "2026-08-21",
+  "lastVerified": "2026-12-14",
   "seo": {
     "title": {
-      "en": "DeepSeek API Key - Official Access for DeepSeek Models | Get Model Key",
-      "zh": "DeepSeek API Key - 深度求索模型官方入口 | Get Model Key"
+      "en": "DeepSeek API Key - deepseek-flash & V4 Pro Official Access | Get Model Key",
+      "zh": "DeepSeek API Key：deepseek-flash 与 V4 Pro 官方入口 | Get Model Key"
     },
     "description": {
-      "en": "Get the official DeepSeek API key and compare V4 Flash and V4 Pro pricing, 1M context, 384K output, API formats and concurrency limits.",
-      "zh": "获取 DeepSeek 官方 API Key，并比较 V4 Flash 与 V4 Pro 的价格、1M 上下文、384K 输出、API 格式和并发限制。"
+      "en": "Get the official DeepSeek API key and compare deepseek-flash (V4.1-Flash-1214) and deepseek-v4-pro pricing, 1M context, 384K output, and concurrency limits.",
+      "zh": "获取 DeepSeek 官方 API Key，并比较 deepseek-flash（V4.1-Flash-1214）与 deepseek-v4-pro 的价格、1M 上下文、384K 输出和并发限制。"
     }
   },
   "img": "https://aicdn.zfty.work/space_13/image_cloud/202603/1773806237995049_deepseek.webp",
   "overview": {
     "en": [
-      "DeepSeek provides coding- and reasoning-strong models through its platform API. Its current V4 endpoints are deepseek-v4-flash (DeepSeek-V4-Flash-0731) and deepseek-v4-pro (DeepSeek-V4-Pro-0813), both with thinking and non-thinking modes.",
-      "Developers often pick DeepSeek for cost-effective Chinese-friendly coding agents and long reasoning traces without hosting the weights themselves. After the August 2026 rate update, idle hours are billed at half the peak rate."
+      "DeepSeek provides coding- and reasoning-strong models through its platform API. Current endpoints are deepseek-flash (served by DeepSeek-V4.1-Flash-1214) and deepseek-v4-pro (DeepSeek-V4-Pro-0813). Both support thinking and non-thinking modes; Flash also supports vision.",
+      "As verified on December 14, 2026, Flash peak rates are ¥2.0 cache-miss input and ¥8.0 output per 1M tokens; Pro remains ¥9.0 and ¥27.0. Idle hours are billed at half the peak rate. Legacy names deepseek-v4-flash still route to the Flash model."
     ],
     "zh": [
-      "DeepSeek（深度求索）通过自有平台 API 提供偏代码与推理的模型。当前 V4 接口包括 deepseek-v4-flash（DeepSeek-V4-Flash-0731）与 deepseek-v4-pro（DeepSeek-V4-Pro-0813），均支持思考和非思考模式。",
-      "开发者常因高性价比、中文友好与较强编程/推理能力而选择 DeepSeek，无需自托管权重。2026 年 8 月调价后，空闲时段按高峰价的一半计费。"
+      "DeepSeek（深度求索）通过自有平台 API 提供偏代码与推理的模型。当前接口为 deepseek-flash（由 DeepSeek-V4.1-Flash-1214 提供服务）与 deepseek-v4-pro（DeepSeek-V4-Pro-0813）。二者均支持思考与非思考模式；Flash 另支持图像理解。",
+      "截至 2026 年 12 月 14 日核验，Flash 高峰价为缓存未命中输入 ¥2.0、输出 ¥8.0 / 百万 tokens；Pro 仍为 ¥9.0 与 ¥27.0。空闲时段按高峰价一半计费。旧名 deepseek-v4-flash 仍会路由到 Flash 模型。"
     ]
   },
   "howToGetKey": {
@@ -99,13 +91,19 @@
         "zh": "哪些 DeepSeek 模型需要平台 Key？"
       },
       "answer": {
-        "en": "Current V4 cloud endpoints use deepseek-v4-flash and deepseek-v4-pro. Older model lines may remain available; confirm current IDs in the official docs and console.",
-        "zh": "当前 V4 云端接口使用 deepseek-v4-flash 和 deepseek-v4-pro。旧模型系列可能仍然可用，请以官方文档和控制台中的当前 ID 为准。"
+        "en": "Use deepseek-flash for the current Flash line (DeepSeek-V4.1-Flash-1214) and deepseek-v4-pro for Pro. Legacy deepseek-v4-flash names still work but are served by the Flash model at Flash prices.",
+        "zh": "当前 Flash 线路请使用 deepseek-flash（DeepSeek-V4.1-Flash-1214），Pro 使用 deepseek-v4-pro。旧名 deepseek-v4-flash 仍可用，但由 Flash 模型承接并按 Flash 价格计费。"
       }
     },
     {
-      "question": {"en": "What are current DeepSeek V4 prices?", "zh": "当前 DeepSeek V4 价格是多少？"},
-      "answer": {"en": "As of August 21, 2026, V4 Flash peak rates are ¥3.0 cache-miss input and ¥9.0 output per 1M tokens; V4 Pro is ¥9.0 and ¥27.0. Idle hours (outside Beijing time 09:00–12:00 and 14:00–18:00) are half of peak. DeepSeek can still change prices, so verify before recharging.", "zh": "截至 2026 年 8 月 21 日，V4 Flash 高峰价为缓存未命中输入 ¥3.0、输出 ¥9.0 / 百万 tokens；V4 Pro 为 ¥9.0 和 ¥27.0。北京时间 9:00–12:00、14:00–18:00 之外为空闲时段，按高峰价一半计费。DeepSeek 仍可能调价，充值前请重新核验。"}
+      "question": {
+        "en": "What are current DeepSeek Flash and Pro prices?",
+        "zh": "当前 DeepSeek Flash 与 Pro 价格是多少？"
+      },
+      "answer": {
+        "en": "As of December 14, 2026 (CNY per 1M tokens): Flash peak cache-hit ¥0.04, cache-miss ¥2.0, output ¥8.0; Pro peak cache-hit ¥0.30, cache-miss ¥9.0, output ¥27.0. Idle rates are half of peak. Confirm on the official pricing page.",
+        "zh": "截至 2026 年 12 月 14 日（人民币 / 百万 tokens）：Flash 高峰缓存命中 ¥0.04、未命中 ¥2.0、输出 ¥8.0；Pro 高峰缓存命中 ¥0.30、未命中 ¥9.0、输出 ¥27.0。空闲价为高峰一半。请以官方定价页为准。"
+      }
     }
   ]
 }

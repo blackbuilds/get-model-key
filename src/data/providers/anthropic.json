@@ -1,43 +1,67 @@
 {
   "slug": "anthropic",
   "status": "active",
-  "categories": ["top-picks", "global"],
+  "categories": [
+    "top-picks",
+    "global"
+  ],
   "region": "global",
   "featured": true,
   "officialKeyUrl": "https://console.anthropic.com/account/keys",
   "officialSiteUrl": "https://www.anthropic.com/",
   "officialDocsUrl": "https://platform.claude.com/docs/zh-CN/about-claude/pricing",
-  "name": { "en": "Anthropic", "zh": "Anthropic" },
+  "name": {
+    "en": "Anthropic",
+    "zh": "Anthropic"
+  },
   "summary": {
-    "en": "Official Claude API access for Claude Fable 5, Opus 5, Sonnet 5, and Haiku 4.5, spanning frontier agents, coding, balanced production workloads, and high-throughput tasks.",
-    "zh": "Anthropic 官方 Claude API，覆盖 Claude Fable 5、Opus 5、Sonnet 5 与 Haiku 4.5，分别面向前沿 Agent、复杂编程、均衡生产负载和高吞吐任务。"
+    "en": "Official Claude API access for Claude Fable 5.2, Opus 5.5, Sonnet 5.5, and Haiku 5.5, spanning frontier agents, coding, balanced production workloads, and high-throughput tasks.",
+    "zh": "Anthropic 官方 Claude API，覆盖 Claude Fable 5.2、Opus 5.5、Sonnet 5.5 与 Haiku 5.5，分别面向前沿 Agent、复杂编程、均衡生产负载和高吞吐任务。"
   },
   "models": {
-    "en": ["Claude Fable 5", "Claude Opus 5", "Claude Sonnet 5", "Claude Haiku 4.5"],
-    "zh": ["Claude Fable 5", "Claude Opus 5", "Claude Sonnet 5", "Claude Haiku 4.5"]
+    "en": [
+      "Claude Fable 5.2",
+      "Claude Opus 5.5",
+      "Claude Sonnet 5.5",
+      "Claude Haiku 5.5"
+    ],
+    "zh": [
+      "Claude Fable 5.2",
+      "Claude Opus 5.5",
+      "Claude Sonnet 5.5",
+      "Claude Haiku 5.5"
+    ]
   },
-  "tags": ["reasoning", "coding", "long-context"],
-  "searchAliases": ["claude", "anthropic ai", "claude api"],
-  "lastVerified": "2026-08-10",
+  "tags": [
+    "reasoning",
+    "coding",
+    "long-context"
+  ],
+  "searchAliases": [
+    "claude",
+    "anthropic ai",
+    "claude api"
+  ],
+  "lastVerified": "2026-12-14",
   "seo": {
     "title": {
-      "en": "Anthropic API Key — Claude Fable 5, Opus 5, Sonnet 5 & Haiku 4.5 | Get Model Key",
-      "zh": "Anthropic API Key：Claude Fable 5、Opus 5、Sonnet 5 与 Haiku 4.5 | Get Model Key"
+      "en": "Anthropic API Key — Claude Fable 5.2, Opus 5.5, Sonnet 5.5 & Haiku 5.5 | Get Model Key",
+      "zh": "Anthropic API Key：Claude Fable 5.2、Opus 5.5、Sonnet 5.5 与 Haiku 5.5 | Get Model Key"
     },
     "description": {
-      "en": "Get an Anthropic API key and compare current Claude models, token prices, prompt caching, context windows, and output limits.",
-      "zh": "获取 Anthropic API Key，并对比当前 Claude 模型的 Token 价格、Prompt 缓存、上下文窗口与最大输出。"
+      "en": "Get an Anthropic API key and compare current Claude 5.x models, token prices, prompt caching, context windows, and output limits.",
+      "zh": "获取 Anthropic API Key，并对比当前 Claude 5.x 模型的 Token 价格、Prompt 缓存、上下文窗口与最大输出。"
     }
   },
   "img": "https://img.amz123.com/upload/image_cloud/202407/1721118005719027_Claude.webp",
   "overview": {
     "en": [
-      "Anthropic's current Claude lineup includes Fable 5 for the most demanding agentic work, Opus 5 for frontier coding and reasoning, Sonnet 5 for a balance of intelligence and cost, and Haiku 4.5 for fast, high-volume workloads.",
-      "As verified on August 10, 2026, standard input/output prices per million tokens are $10/$50 for Fable 5, $5/$25 for Opus 5, and $1/$5 for Haiku 4.5. Sonnet 5 is temporarily $2/$10 through August 31, then becomes $3/$15 on September 1."
+      "Anthropic’s current Claude lineup includes Fable 5.2 for demanding long-horizon agentic work, Opus 5.5 for long-running agentic coding and knowledge work, Sonnet 5.5 for the best combination of speed and intelligence, and Haiku 5.5 for high-volume latency-sensitive tasks.",
+      "As verified on December 14, 2026, standard input/output prices per million tokens are $8/$40 for Fable 5.2, $4/$20 for Opus 5.5, $2/$10 for Sonnet 5.5, and from $0.10/$0.50 for Haiku 5.5 (higher rates apply when prompts exceed 100,000 tokens)."
     ],
     "zh": [
-      "Anthropic 当前 Claude 阵容包括：面向高难度 Agent 任务的 Fable 5、面向前沿编程与推理的 Opus 5、兼顾能力与成本的 Sonnet 5，以及适合快速高吞吐任务的 Haiku 4.5。",
-      "截至 2026 年 8 月 10 日，每百万 Token 的标准输入/输出价分别为：Fable 5 为 $10/$50，Opus 5 为 $5/$25，Haiku 4.5 为 $1/$5。Sonnet 5 在 8 月 31 日前为限时 $2/$10，9 月 1 日起恢复为 $3/$15。"
+      "Anthropic 当前 Claude 阵容包括：面向高难度长程 Agent 任务的 Fable 5.2、面向长程编程与知识工作的 Opus 5.5、兼顾速度与智能的 Sonnet 5.5，以及适合高吞吐、延迟敏感任务的 Haiku 5.5。",
+      "截至 2026 年 12 月 14 日，每百万 Token 的标准输入/输出价分别为：Fable 5.2 为 $8/$40，Opus 5.5 为 $4/$20，Sonnet 5.5 为 $2/$10，Haiku 5.5 起价 $0.10/$0.50（提示词超过 100,000 tokens 时适用更高价格）。"
     ]
   },
   "howToGetKey": {
@@ -56,24 +80,33 @@
   },
   "faq": [
     {
-      "question": { "en": "Which current Claude model should I choose?", "zh": "当前应该选择哪款 Claude 模型？" },
+      "question": {
+        "en": "Which current Claude model should I choose?",
+        "zh": "当前应该选择哪款 Claude 模型？"
+      },
       "answer": {
-        "en": "Choose Fable 5 for maximum agent capability, Opus 5 for demanding coding and reasoning, Sonnet 5 for balanced production use, or Haiku 4.5 for latency-sensitive high-volume tasks.",
-        "zh": "追求最强 Agent 能力可选 Fable 5；复杂编程与推理选 Opus 5；常规生产任务选 Sonnet 5；对延迟和吞吐量敏感则选 Haiku 4.5。"
+        "en": "Choose Fable 5.2 for maximum long-horizon agent capability, Opus 5.5 for demanding coding and knowledge work, Sonnet 5.5 for balanced production use, or Haiku 5.5 for latency-sensitive high-volume tasks.",
+        "zh": "追求最强长程 Agent 能力可选 Fable 5.2；复杂编程与知识工作选 Opus 5.5；常规生产任务选 Sonnet 5.5；对延迟和吞吐量敏感则选 Haiku 5.5。"
       }
     },
     {
-      "question": { "en": "When does the Claude Sonnet 5 promotional price end?", "zh": "Claude Sonnet 5 的优惠价何时结束？" },
+      "question": {
+        "en": "Does Haiku 5.5 use one flat price?",
+        "zh": "Haiku 5.5 是统一单价吗？"
+      },
       "answer": {
-        "en": "The $2 input / $10 output price per million tokens ends August 31, 2026. Standard $3/$15 pricing begins September 1, 2026.",
-        "zh": "每百万 Token 输入 $2、输出 $10 的优惠价于 2026 年 8 月 31 日结束；9 月 1 日起按标准 $3/$15 计费。"
+        "en": "No. Official pricing is length-based: about $0.10/$0.50 per MTok for prompts up to 100,000 tokens, and $0.50/$2.50 when prompts exceed 100,000 tokens. Confirm on Anthropic’s pricing page.",
+        "zh": "不是。官方按提示词长度分档：不超过 100,000 tokens 时约为 $0.10/$0.50；超过后为 $0.50/$2.50。请以 Anthropic 官方定价页为准。"
       }
     },
     {
-      "question": { "en": "Can prompt caching reduce Claude API costs?", "zh": "Prompt 缓存能降低 Claude API 成本吗？" },
+      "question": {
+        "en": "Can prompt caching reduce Claude API costs?",
+        "zh": "Prompt 缓存能降低 Claude API 成本吗？"
+      },
       "answer": {
-        "en": "Yes. A cache hit costs 10% of base input pricing. Five-minute and one-hour cache writes cost 1.25× and 2× the base input price respectively.",
-        "zh": "可以。缓存命中的费用为基础输入价的 10%；5 分钟和 1 小时缓存写入分别按基础输入价的 1.25 倍和 2 倍计费。"
+        "en": "Yes. A 5-minute cache write is 1.25× base input, a 1-hour write is 2×, and cache hits are discounted further (for example 0.025× on Fable 5.2 and 0.05× on Opus 5.5 / Sonnet 5.5). Exact multipliers depend on the model.",
+        "zh": "可以。5 分钟缓存写入为基价 1.25×，1 小时写入为 2×，缓存命中另有折扣（例如 Fable 5.2 为 0.025×，Opus 5.5 / Sonnet 5.5 为 0.05×）。具体倍率因模型而异。"
       }
     }
   ]

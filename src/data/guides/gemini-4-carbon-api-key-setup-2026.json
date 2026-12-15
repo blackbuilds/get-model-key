@@ -1,0 +1,304 @@
+{
+  "slug": "gemini-4-carbon-api-key-setup-2026",
+  "status": "published",
+  "topic": "api-key-setup",
+  "pillar": false,
+  "cluster": "gemini",
+  "pillarSlug": "gemini-api-key-complete-guide",
+  "publishedAt": "2026-12-15",
+  "updatedAt": "2026-12-15",
+  "readingMinutes": 8,
+  "title": {
+    "en": "How to Get a Gemini 4 Carbon API Key (December 2026)",
+    "zh": "如何获取 Gemini 4 Carbon API Key（2026年12月）"
+  },
+  "excerpt": {
+    "en": "Gemini 4 Carbon is Google's most capable Gemini 4 reasoning model, with Standard paid pricing of $4 input / $20 output per 1M tokens and no Free tier. This guide covers creating a Gemini API key in Google AI Studio, your first Carbon call with the Google Gen AI SDK, common errors, and how Carbon compares with Neon and Hydrogen.",
+    "zh": "Gemini 4 Carbon 是 Google 能力最强的 Gemini 4 推理模型，Standard 付费价格为每百万 tokens 输入 $4 / 输出 $20，不提供免费层。本指南涵盖在 Google AI Studio 创建 Gemini API Key、使用 Google Gen AI SDK 首次调用 Carbon、常见报错，以及 Carbon 与 Neon、Hydrogen 的对比。"
+  },
+  "tags": [
+    "google",
+    "gemini",
+    "gemini 4 carbon",
+    "api key",
+    "reasoning",
+    "coding"
+  ],
+  "providerSlugs": [
+    "google"
+  ],
+  "sections": [
+    {
+      "id": "what-is-gemini-4-carbon",
+      "heading": {
+        "en": "1) What is Gemini 4 Carbon?",
+        "zh": "1）Gemini 4 Carbon 是什么？"
+      },
+      "paragraphs": {
+        "en": [
+          "Gemini 4 Carbon (model code gemini-4-carbon) is described by Google as its most capable reasoning model, built for complex software engineering, deep mathematical and scientific problem solving, autonomous multi-step agents, and long-decode generation. On hard problems it spends more thinking tokens to explore hypotheses, verify its work, and check edge cases. For the wider key and billing context, see [[guide:gemini-api-key-complete-guide|the Gemini API key guide]].",
+          "Carbon accepts text, image, video, audio, and document input (PDF, Office, OpenDocument) and returns text. Its unified context window is 1,048,576 tokens, shared by input, thinking, and output. Synchronous responses go up to 65,536 output tokens by default; long decode can go up to about 1M tokens with background execution. Thinking levels are low, medium (default), and high. Carbon is available only on the paid tier.",
+          "Gemini 4 Argon is deprecated. Starting December 15, 2026, API requests to gemini-4-argon automatically route to gemini-4-carbon at Carbon rates, so existing Argon integrations keep working, but Google recommends updating the model string."
+        ],
+        "zh": [
+          "Gemini 4 Carbon（模型代码 gemini-4-carbon）被 Google 描述为其能力最强的推理模型，面向复杂软件工程、深度数学与科学问题求解、自主多步智能体以及长解码生成。遇到难题时，它会消耗更多思考 tokens 来探索假设、验证结果并检查边界情况。如需了解密钥与计费的整体情况，请参阅 [[guide:gemini-api-key-complete-guide|Gemini API Key 获取指南]]。",
+          "Carbon 接受文本、图像、视频、音频和文档输入（PDF、Office、OpenDocument），输出文本。统一上下文窗口为 1,048,576 tokens，由输入、思考和输出共享。同步响应默认最多 65,536 输出 tokens；使用后台执行的长解码最高可达约 1M tokens。思考级别为 low、medium（默认）和 high。Carbon 仅在付费层可用。",
+          "Gemini 4 Argon 已弃用。自 2026 年 12 月 15 日起，发往 gemini-4-argon 的 API 请求会自动转发到 gemini-4-carbon，并按 Carbon 价格计费，因此原有 Argon 集成仍可工作，但 Google 建议更新模型字符串。"
+        ]
+      },
+      "bullets": {
+        "en": [
+          "Model code: gemini-4-carbon",
+          "Context window: 1,048,576 tokens (unified input and output)",
+          "Max output: 65,536 default synchronous / up to 1,048,576 with long decode",
+          "Thinking levels: low, medium (default), high",
+          "Availability: paid tier only"
+        ],
+        "zh": [
+          "模型代码：gemini-4-carbon",
+          "上下文窗口：1,048,576 tokens（输入与输出统一）",
+          "最大输出：同步默认 65,536 / 长解码最高 1,048,576",
+          "思考级别：low、medium（默认）、high",
+          "可用性：仅付费层"
+        ]
+      }
+    },
+    {
+      "id": "register-ai-studio",
+      "heading": {
+        "en": "2) Sign in to Google AI Studio and enable billing",
+        "zh": "2）登录 Google AI Studio 并开通结算"
+      },
+      "paragraphs": {
+        "en": [
+          "Sign in to Google AI Studio with a Google account and accept the Gemini API terms. A new user gets a default Google Cloud project automatically. Because Carbon is not available on the Free tier, the project needs billing enabled before Carbon requests will work. For a screen-by-screen walkthrough, see [[guide:how-to-get-gemini-api-key|the step-by-step Gemini API key tutorial]].",
+          "Google's billing guide says some accounts must prepay at least $10 when moving to the paid tier. Since March 2026, Gemini API usage is excluded from the $300 Google Cloud Free Trial credit."
+        ],
+        "zh": [
+          "使用 Google 账号登录 Google AI Studio 并接受 Gemini API 条款。新用户会自动获得一个默认 Google Cloud 项目。由于 Carbon 不提供免费层，项目需要开通结算后才能成功调用 Carbon。如需逐屏操作说明，请参阅 [[guide:how-to-get-gemini-api-key|Gemini API Key 分步教程]]。",
+          "Google 结算文档说明，部分账户升级付费层时需要至少预付 10 美元。自 2026 年 3 月起，Gemini API 用量不再适用 Google Cloud 300 美元免费试用金。"
+        ]
+      }
+    },
+    {
+      "id": "create-api-key",
+      "heading": {
+        "en": "3) Create your Gemini API Key",
+        "zh": "3）创建 Gemini API Key"
+      },
+      "paragraphs": {
+        "en": [
+          "Open the API Keys page at https://aistudio.google.com/app/apikey and create a key, or use the default key AI Studio created for you. Keys created in AI Studio are Auth keys, restricted to the Gemini API by default, and include leaked-key enforcement. There is no separate \"Carbon key\": the same Gemini API key calls Carbon by setting the model to gemini-4-carbon.",
+          "Copy the key and store it as the GEMINI_API_KEY environment variable on your server. Do not paste it into public source code or browser-side JavaScript. For project and key management, see [[guide:google-ai-studio-api-key|the Google AI Studio key management guide]]."
+        ],
+        "zh": [
+          "打开 API Keys 页面 https://aistudio.google.com/app/apikey 创建 Key，或直接使用 AI Studio 为你创建的默认 Key。AI Studio 创建的 Key 是 Auth key，默认仅限 Gemini API 使用，并带有泄漏密钥阻断机制。不存在单独的「Carbon Key」：同一个 Gemini API Key 只需把模型设为 gemini-4-carbon 即可调用 Carbon。",
+          "复制 Key，并在服务端保存为 GEMINI_API_KEY 环境变量。不要把它写进公开代码或浏览器端 JavaScript。关于项目与 Key 管理，请参阅 [[guide:google-ai-studio-api-key|Google AI Studio 密钥管理指南]]。"
+        ]
+      },
+      "bullets": {
+        "en": [
+          "Open https://aistudio.google.com/app/apikey",
+          "Create an API key or use the default key",
+          "Make sure the key's project has billing enabled for Carbon",
+          "Store the key as GEMINI_API_KEY on the server"
+        ],
+        "zh": [
+          "打开 https://aistudio.google.com/app/apikey",
+          "创建 API Key 或使用默认 Key",
+          "确认 Key 所属项目已开通结算，才能调用 Carbon",
+          "在服务端将 Key 保存为 GEMINI_API_KEY"
+        ]
+      }
+    },
+    {
+      "id": "first-call",
+      "heading": {
+        "en": "4) Your first Gemini 4 Carbon API call",
+        "zh": "4）发起第一次 Gemini 4 Carbon API 请求"
+      },
+      "paragraphs": {
+        "en": [
+          "Install Google's Gen AI SDK (pip install -U google-genai for Python, npm install @google/genai for JavaScript). Google's Carbon quickstart uses the Interactions API: client.interactions.create with model=\"gemini-4-carbon\". The client reads GEMINI_API_KEY from the environment.",
+          "Hard prompts can take several minutes, so increase client timeouts or use background execution. If you migrate from Gemini 3 or earlier, Google recommends removing temperature, top_p, and top_k (they are ignored) and not using explicit context caching, which Carbon does not support. For more code patterns, see [[guide:gemini-api-key-quickstart-2026|the Gemini API code quickstart]]."
+        ],
+        "zh": [
+          "安装 Google Gen AI SDK（Python 用 pip install -U google-genai，JavaScript 用 npm install @google/genai）。Google 的 Carbon 快速入门使用 Interactions API：调用 client.interactions.create，并设置 model=\"gemini-4-carbon\"。客户端会从环境变量读取 GEMINI_API_KEY。",
+          "难题可能需要几分钟，请调大客户端超时或使用后台执行。如果从 Gemini 3 及更早版本迁移，Google 建议移除 temperature、top_p 和 top_k（这些参数会被忽略），并不要使用 Carbon 不支持的显式上下文缓存。更多代码写法请参阅 [[guide:gemini-api-key-quickstart-2026|Gemini API 代码快速入门]]。"
+        ]
+      },
+      "codeBlocks": [
+        {
+          "language": "python",
+          "code": "from google import genai\n\nclient = genai.Client()  # reads GEMINI_API_KEY\n\ninteraction = client.interactions.create(\n    model=\"gemini-4-carbon\",\n    input=\"Find the root cause of the failing test in this module and propose a fix.\",\n    generation_config={\"thinking_level\": \"medium\"},\n)\n\nprint(interaction.output_text)",
+          "caption": {
+            "en": "Python — first call to Gemini 4 Carbon with the Interactions API",
+            "zh": "Python — 使用 Interactions API 首次调用 Gemini 4 Carbon"
+          }
+        },
+        {
+          "language": "javascript",
+          "code": "import { GoogleGenAI } from \"@google/genai\";\n\nconst client = new GoogleGenAI({}); // reads GEMINI_API_KEY\n\nconst interaction = await client.interactions.create({\n  model: \"gemini-4-carbon\",\n  input: \"Find the root cause of the failing test in this module and propose a fix.\",\n  generation_config: { thinking_level: \"medium\" },\n});\n\nconsole.log(interaction.output_text);",
+          "caption": {
+            "en": "JavaScript / Node.js — same pattern as Python",
+            "zh": "JavaScript / Node.js — 与 Python 相同模式"
+          }
+        },
+        {
+          "language": "bash",
+          "code": "curl \"https://generativelanguage.googleapis.com/v1beta/interactions\" \\\n  -H \"x-goog-api-key: $GEMINI_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -X POST \\\n  -d '{\n    \"model\": \"gemini-4-carbon\",\n    \"input\": \"Hello, Gemini 4 Carbon!\"\n  }'",
+          "caption": {
+            "en": "cURL — quick smoke test to verify your key works",
+            "zh": "cURL — 快速验证 Key 是否正常工作"
+          }
+        }
+      ]
+    },
+    {
+      "id": "common-errors",
+      "heading": {
+        "en": "5) Common errors and how to fix them",
+        "zh": "5）常见报错与解决方法"
+      },
+      "paragraphs": {
+        "en": [
+          "A 400 response usually means an invalid request or an unavailable model ID, so check that the model is exactly gemini-4-carbon. A 403 can point to a key, project, terms, API restriction, or supported-region problem. A 429 RESOURCE_EXHAUSTED response means a rate or spend limit was reached.",
+          "If a Carbon request fails on a project that has never enabled billing, check the project's billing status, because Carbon is paid-only. For 429 errors, wait and retry with backoff, reduce request size, or check the project's current limits in AI Studio. Limits apply per Google Cloud project, not per API key. Google says failed 400 and 500 requests are not billed for tokens, although they can still count against quota."
+        ],
+        "zh": [
+          "400 通常表示请求格式错误或模型 ID 不可用，请确认模型为 gemini-4-carbon。403 可能与 Key、项目、条款、API 限制或支持地区有关。429 RESOURCE_EXHAUSTED 表示触发了速率或消费限制。",
+          "如果项目从未开通结算而 Carbon 请求失败，请检查项目的结算状态，因为 Carbon 仅付费可用。遇到 429 时，等待并指数退避重试、缩小请求，或在 AI Studio 查看项目当前限额。限额按 Google Cloud 项目计算，而不是按单个 API Key。Google 说明，失败的 400 和 500 请求不收取 Token 费用，但仍可能计入配额。"
+        ]
+      },
+      "bullets": {
+        "en": [
+          "400 Bad Request → check request format and that the model ID is gemini-4-carbon",
+          "401 / 403 → check the key is valid, is an Auth key or a restricted Standard key, and the project accepted the terms",
+          "Carbon request rejected on a free project → enable billing for the key's project",
+          "429 RESOURCE_EXHAUSTED → retry with backoff and check project limits in AI Studio",
+          "Timeout on hard prompts → raise HTTP timeouts or use background=True",
+          "Answer cut off → thinking counts toward max_output_tokens; raise the limit or lower thinking_level"
+        ],
+        "zh": [
+          "400 Bad Request → 检查请求格式，并确认模型 ID 为 gemini-4-carbon",
+          "401 / 403 → 检查 Key 是否有效、是否为 Auth key 或受限的 Standard key，以及项目是否已接受条款",
+          "免费项目调用 Carbon 被拒 → 为 Key 所属项目开通结算",
+          "429 RESOURCE_EXHAUSTED → 退避重试，并在 AI Studio 查看项目限额",
+          "难题超时 → 调大 HTTP 超时或使用 background=True",
+          "回答被截断 → 思考 tokens 计入 max_output_tokens，请提高上限或降低 thinking_level"
+        ]
+      }
+    },
+    {
+      "id": "pricing-comparison",
+      "heading": {
+        "en": "6) Pricing comparison — Gemini 4 Carbon vs. Neon and Hydrogen",
+        "zh": "6）定价对比——Gemini 4 Carbon 与 Neon、Hydrogen"
+      },
+      "paragraphs": {
+        "en": [
+          "As checked on December 15, 2026, Gemini 4 Carbon Standard paid pricing is $4.00 per 1M input tokens and $20.00 per 1M output tokens, including thinking tokens. Cached input is $0.20 per 1M tokens through implicit caching only. The introductory pricing period ended on November 30, 2026. Batch and Flex are $2.00 / $10.00, and Priority is $7.20 / $36.00.",
+          "Carbon is the highest-priced of the three current Gemini 4 models and is built for the deepest reasoning. Neon offers faster end-to-end completion, and Hydrogen is the efficient everyday option with a Free tier. For side-by-side details, see [[guide:gemini-models-comparison|the Gemini models comparison]] and [[guide:google-gemini-api-pricing|the Gemini API pricing guide]]."
+        ],
+        "zh": [
+          "截至 2026 年 12 月 15 日核验，Gemini 4 Carbon 的 Standard 付费价格为每百万输入 tokens $4.00、每百万输出 tokens $20.00（含思考 tokens）。缓存输入为每百万 tokens $0.20，仅支持隐式缓存。优惠价格期已于 2026 年 11 月 30 日结束。Batch 与 Flex 为 $2.00 / $10.00，Priority 为 $7.20 / $36.00。",
+          "Carbon 是当前三个 Gemini 4 模型中价格最高的，面向最深度的推理。Neon 端到端完成更快，Hydrogen 是高效的日常选择并提供免费层。详细对比请参阅 [[guide:gemini-models-comparison|Gemini 模型对比]] 和 [[guide:google-gemini-api-pricing|Gemini API 定价指南]]。"
+        ]
+      },
+      "bullets": {
+        "en": [
+          "Gemini 4 Carbon (gemini-4-carbon): $4.00 input / $20.00 output · cached input $0.20 · paid only",
+          "Gemini 4 Neon (gemini-4-neon): $3.00 / $15.00 · paid only",
+          "Gemini 4 Hydrogen (gemini-4-hydrogen): $1.50 / $7.50 · free + paid",
+          "Carbon Batch / Flex: $2.00 / $10.00 · Priority: $7.20 / $36.00",
+          "All prices: USD per 1M tokens, paid tier"
+        ],
+        "zh": [
+          "Gemini 4 Carbon（gemini-4-carbon）：输入 $4.00 / 输出 $20.00 · 缓存输入 $0.20 · 仅付费",
+          "Gemini 4 Neon（gemini-4-neon）：$3.00 / $15.00 · 仅付费",
+          "Gemini 4 Hydrogen（gemini-4-hydrogen）：$1.50 / $7.50 · 免费 + 付费",
+          "Carbon Batch / Flex：$2.00 / $10.00 · Priority：$7.20 / $36.00",
+          "以上均为美元 / 百万 tokens，付费层"
+        ]
+      }
+    }
+  ],
+  "faq": [
+    {
+      "question": {
+        "en": "Do I need a separate API key for Gemini 4 Carbon?",
+        "zh": "Gemini 4 Carbon 需要单独的 API Key 吗？"
+      },
+      "answer": {
+        "en": "No. Create a Gemini API key in Google AI Studio and set the model to gemini-4-carbon. The project behind the key must have billing enabled, because Carbon is paid-only.",
+        "zh": "不需要。在 Google AI Studio 创建 Gemini API Key，并把模型设为 gemini-4-carbon。由于 Carbon 仅付费可用，Key 所属项目必须已开通结算。"
+      }
+    },
+    {
+      "question": {
+        "en": "Is Gemini 4 Carbon free?",
+        "zh": "Gemini 4 Carbon 免费吗？"
+      },
+      "answer": {
+        "en": "No. Google states that Gemini 4 Carbon is not available on the Free tier. Standard paid pricing is $4.00 per 1M input tokens and $20.00 per 1M output tokens, including thinking tokens.",
+        "zh": "不免费。Google 说明 Gemini 4 Carbon 不提供免费层。Standard 付费价格为每百万输入 tokens $4.00、每百万输出 tokens $20.00（含思考 tokens）。"
+      }
+    },
+    {
+      "question": {
+        "en": "What happens to Gemini 4 Argon requests?",
+        "zh": "Gemini 4 Argon 的请求会怎样？"
+      },
+      "answer": {
+        "en": "Gemini 4 Argon is deprecated. Starting December 15, 2026, requests to gemini-4-argon automatically route to gemini-4-carbon at Carbon rates. Google recommends updating the model string to gemini-4-carbon.",
+        "zh": "Gemini 4 Argon 已弃用。自 2026 年 12 月 15 日起，发往 gemini-4-argon 的请求会自动转发到 gemini-4-carbon，并按 Carbon 价格计费。Google 建议将模型字符串改为 gemini-4-carbon。"
+      }
+    },
+    {
+      "question": {
+        "en": "Which thinking level should I use?",
+        "zh": "应该使用哪个思考级别？"
+      },
+      "answer": {
+        "en": "Google recommends medium, the default, for most tasks. Use low for simpler or cost-sensitive work, and high for the hardest reasoning, math, science, or coding tasks. Thinking tokens are billed as output.",
+        "zh": "Google 建议大多数任务使用默认的 medium；较简单或对成本敏感的任务用 low；最难的推理、数学、科学或编程任务用 high。思考 tokens 按输出计费。"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "Gemini 4 Carbon model card",
+      "url": "https://ai.google.dev/gemini-api/docs/models/gemini-4-carbon",
+      "site": "Google AI for Developers",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "label": "What's new in Gemini 4 Carbon",
+      "url": "https://ai.google.dev/gemini-api/docs/whats-new-gemini-4-carbon",
+      "site": "Google AI for Developers",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "label": "Gemini Developer API pricing",
+      "url": "https://ai.google.dev/gemini-api/docs/pricing",
+      "site": "Google AI for Developers",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "label": "Using Gemini API keys",
+      "url": "https://ai.google.dev/gemini-api/docs/api-key",
+      "site": "Google AI for Developers",
+      "checkedAt": "2026-12-15"
+    }
+  ],
+  "seo": {
+    "title": {
+      "en": "How to Get a Gemini 4 Carbon API Key — Setup, Code & Pricing (2026) | Get Model Key",
+      "zh": "Gemini 4 Carbon API Key 申请教程——接入、代码与定价（2026）| Get Model Key"
+    },
+    "description": {
+      "en": "Step-by-step guide to get a Gemini API key in Google AI Studio and call Gemini 4 Carbon. Includes Python/JS/cURL examples, error fixes, and pricing vs Neon and Hydrogen.",
+      "zh": "一步步在 Google AI Studio 获取 Gemini API Key 并调用 Gemini 4 Carbon，含 Python/JS/cURL 示例、报错排查，以及与 Neon、Hydrogen 的定价对比。"
+    }
+  }
+}

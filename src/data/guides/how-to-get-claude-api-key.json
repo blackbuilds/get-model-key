@@ -6,7 +6,7 @@
   "cluster": "claude",
   "pillarSlug": "claude-api-key-complete-guide",
   "publishedAt": "2026-06-28",
-  "updatedAt": "2026-08-07",
+  "updatedAt": "2026-12-14",
   "readingMinutes": 7,
   "title": {
     "en": "How to Get a Claude API Key (2026 Step-by-Step Guide)",
@@ -174,19 +174,19 @@
       "label": "Anthropic Console",
       "url": "https://console.anthropic.com/",
       "site": "Anthropic",
-      "checkedAt": "2026-07-29"
+      "checkedAt": "2026-12-14"
     },
     {
       "label": "Anthropic API Documentation",
       "url": "https://docs.anthropic.com/",
       "site": "Anthropic",
-      "checkedAt": "2026-07-29"
+      "checkedAt": "2026-12-14"
     },
     {
       "label": "Anthropic API Pricing",
       "url": "https://www.anthropic.com/pricing",
       "site": "Anthropic",
-      "checkedAt": "2026-07-29"
+      "checkedAt": "2026-12-14"
     }
   ],
   "seo": {

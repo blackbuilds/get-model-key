@@ -5,7 +5,7 @@
   "pillar": true,
   "cluster": "deepseek",
   "publishedAt": "2026-06-18",
-  "updatedAt": "2026-08-21",
+  "updatedAt": "2026-12-14",
   "readingMinutes": 12,
   "title": {
     "en": "DeepSeek API Key Complete Guide (2026): Setup, Pricing & Usage",
@@ -34,14 +34,14 @@
       },
       "paragraphs": {
         "en": [
-          "DeepSeek is a Chinese AI company that has gained significant international attention for its high-performance, low-cost language models. The DeepSeek API provides programmatic access to current V4 endpoints — deepseek-v4-flash and deepseek-v4-pro — with OpenAI-compatible and Anthropic-compatible base URLs.",
+          "DeepSeek is a Chinese AI company that has gained significant international attention for its high-performance, low-cost language models. The DeepSeek API provides programmatic access to current V4 endpoints — deepseek-flash and deepseek-v4-pro — with OpenAI-compatible and Anthropic-compatible base URLs.",
           "DeepSeek's search interest grew over 60% in 2026, making it one of the fastest-rising AI API providers. Its combination of competitive pricing, strong reasoning capabilities, and OpenAI SDK compatibility has made it a popular choice for developers worldwide.",
-          "What surprised us most in testing was the cost-to-quality ratio. Even after the August 2026 rate update, DeepSeek V4 Flash remains far cheaper than GPT-4-class international APIs for comparable Chinese-language and coding workloads. For budget-conscious projects or high-volume applications, it is still hard to beat — especially if you shift non-interactive jobs into idle hours."
+          "What surprised us most in testing was the cost-to-quality ratio. Even after the August 2026 rate update, DeepSeek V4.1 Flash remains far cheaper than GPT-4-class international APIs for comparable Chinese-language and coding workloads. For budget-conscious projects or high-volume applications, it is still hard to beat — especially if you shift non-interactive jobs into idle hours."
         ],
         "zh": [
-          "DeepSeek 是一家中国 AI 公司，因其高性能、低成本的模型而获得国际关注。DeepSeek API 提供对当前 V4 接口 deepseek-v4-flash 和 deepseek-v4-pro 的编程访问，同时兼容 OpenAI 与 Anthropic 格式。",
+          "DeepSeek 是一家中国 AI 公司，因其高性能、低成本的模型而获得国际关注。DeepSeek API 提供对当前 V4 接口 deepseek-flash 和 deepseek-v4-pro 的编程访问，同时兼容 OpenAI 与 Anthropic 格式。",
           "DeepSeek 的搜索热度在 2026 年增长超过 60%，是增长最快的 AI API 供应商之一。竞争性定价、强推理能力和 OpenAI SDK 兼容性的组合，使其成为全球开发者的热门选择。",
-          "测试中最让我们惊讶的是性价比。即便经历 2026 年 8 月调价，DeepSeek V4 Flash 在中文和编程负载上仍远低于 GPT-4 级别国际 API。对于预算敏感的项目或高用量应用，尤其是把非交互任务排到空闲时段时，仍然很难找到更好的选择。"
+          "测试中最让我们惊讶的是性价比。即便经历 2026 年 8 月调价，DeepSeek V4.1 Flash 在中文和编程负载上仍远低于 GPT-4 级别国际 API。对于预算敏感的项目或高用量应用，尤其是把非交互任务排到空闲时段时，仍然很难找到更好的选择。"
         ]
       }
     },
@@ -53,20 +53,20 @@
       },
       "paragraphs": {
         "en": [
-          "DeepSeek currently offers two V4 API models. For a full price table, cache rates, peak/idle windows, and concurrency limits, see [[guide:deepseek-v4-models-pricing|DeepSeek V4 Flash vs V4 Pro pricing]]."
+          "DeepSeek currently offers two V4 API models. For a full price table, cache rates, peak/idle windows, and concurrency limits, see [[guide:deepseek-v4-models-pricing|DeepSeek V4.1 Flash vs V4 Pro pricing]]."
         ],
         "zh": [
-          "DeepSeek 目前通过 API 提供两款 V4 模型。完整价格表、缓存费率、高峰/空闲时段和并发限制见 [[guide:deepseek-v4-models-pricing|DeepSeek V4 Flash 与 V4 Pro 定价]]。"
+          "DeepSeek 目前通过 API 提供两款 V4 模型。完整价格表、缓存费率、高峰/空闲时段和并发限制见 [[guide:deepseek-v4-models-pricing|DeepSeek V4.1 Flash 与 V4 Pro 定价]]。"
         ]
       },
       "bullets": {
         "en": [
-          "deepseek-v4-flash (DeepSeek-V4-Flash-0731) — High-throughput V4 model. 1M context, 384K max output, thinking and non-thinking modes, OpenAI and Anthropic API formats. Best default for cost and concurrency (limit 2500).",
+          "deepseek-flash (DeepSeek-V4.1-Flash-1214) — High-throughput V4 model. 1M context, 384K max output, thinking and non-thinking modes, OpenAI and Anthropic API formats. Best default for cost and concurrency (limit 2500).",
           "deepseek-v4-pro (DeepSeek-V4-Pro-0813) — Higher-capability V4 tier at 3× Flash token rates. Same 1M context and 384K output, concurrency limit 500.",
           "Older aliases such as deepseek-chat / deepseek-reasoner may still appear in older code samples. Confirm current IDs in the official docs and console before production use."
         ],
         "zh": [
-          "deepseek-v4-flash（DeepSeek-V4-Flash-0731）—— 高吞吐 V4 模型。1M 上下文、最大 384K 输出，支持思考与非思考，兼容 OpenAI 与 Anthropic API。成本和并发的默认首选（并发限制 2500）。",
+          "deepseek-flash（DeepSeek-V4.1-Flash-1214）—— 高吞吐 V4 模型。1M 上下文、最大 384K 输出，支持思考与非思考，兼容 OpenAI 与 Anthropic API。成本和并发的默认首选（并发限制 2500）。",
           "deepseek-v4-pro（DeepSeek-V4-Pro-0813）—— 更高能力的 V4 档，token 单价约为 Flash 的 3 倍。同样是 1M 上下文和 384K 输出，并发限制 500。",
           "旧代码示例里仍可能出现 deepseek-chat / deepseek-reasoner 等别名。投产前请以官方文档和控制台中的当前 ID 为准。"
         ]
@@ -105,14 +105,14 @@
       },
       "bullets": {
         "en": [
-          "deepseek-v4-flash: cache-hit ¥0.05 idle / ¥0.10 peak · cache-miss ¥1.5 idle / ¥3.0 peak · output ¥4.5 idle / ¥9.0 peak",
+          "deepseek-flash: cache-hit ¥0.05 idle / ¥0.10 peak · cache-miss ¥1.5 idle / ¥3.0 peak · output ¥4.5 idle / ¥9.0 peak",
           "deepseek-v4-pro: cache-hit ¥0.15 idle / ¥0.30 peak · cache-miss ¥4.5 idle / ¥9.0 peak · output ¥13.5 idle / ¥27.0 peak",
           "Fee formula: token usage × the applicable model rate; promotional balance is deducted before prepaid balance",
           "Prompt caching still matters: cache-hit input is a small fraction of cache-miss input, so keep reusable prefixes stable",
           "Idle-window discount: schedule batch jobs outside Beijing time 09:00–12:00 and 14:00–18:00 to pay half the peak rate"
         ],
         "zh": [
-          "deepseek-v4-flash：缓存命中 空闲 ¥0.05 / 高峰 ¥0.10 · 缓存未命中 空闲 ¥1.5 / 高峰 ¥3.0 · 输出 空闲 ¥4.5 / 高峰 ¥9.0",
+          "deepseek-flash：缓存命中 空闲 ¥0.05 / 高峰 ¥0.10 · 缓存未命中 空闲 ¥1.5 / 高峰 ¥3.0 · 输出 空闲 ¥4.5 / 高峰 ¥9.0",
           "deepseek-v4-pro：缓存命中 空闲 ¥0.15 / 高峰 ¥0.30 · 缓存未命中 空闲 ¥4.5 / 高峰 ¥9.0 · 输出 空闲 ¥13.5 / 高峰 ¥27.0",
           "扣费公式：token 消耗量 × 对应单价；赠送余额优先于充值余额扣减",
           "提示缓存仍然关键：缓存命中输入远低于缓存未命中，应保持可复用前缀稳定",
@@ -137,7 +137,7 @@
       "codeBlocks": [
         {
           "language": "python",
-          "code": "from openai import OpenAI\n\n# Before (OpenAI):\n# client = OpenAI(api_key=\"sk-...\", base_url=\"https://api.openai.com/v1\")\n\n# After (DeepSeek) — only 2 lines change:\nclient = OpenAI(\n    api_key=\"your-deepseek-key\",\n    base_url=\"https://api.deepseek.com\"  # Official OpenAI-compatible base URL\n)\n\nresponse = client.chat.completions.create(\n    model=\"deepseek-v4-flash\",  # or \"deepseek-v4-pro\"\n    messages=[{\"role\": \"user\", \"content\": \"Hello!\"}]\n)\n\nprint(response.choices[0].message.content)",
+          "code": "from openai import OpenAI\n\n# Before (OpenAI):\n# client = OpenAI(api_key=\"sk-...\", base_url=\"https://api.openai.com/v1\")\n\n# After (DeepSeek) — only 2 lines change:\nclient = OpenAI(\n    api_key=\"your-deepseek-key\",\n    base_url=\"https://api.deepseek.com\"  # Official OpenAI-compatible base URL\n)\n\nresponse = client.chat.completions.create(\n    model=\"deepseek-flash\",  # or \"deepseek-v4-pro\"\n    messages=[{\"role\": \"user\", \"content\": \"Hello!\"}]\n)\n\nprint(response.choices[0].message.content)",
           "caption": {
             "en": "Tested August 2026 — works with openai SDK >= 1.0",
             "zh": "2026 年 8 月实测 —— 适用于 openai SDK >= 1.0"
@@ -259,13 +259,13 @@
       "label": "DeepSeek API Documentation",
       "url": "https://api-docs.deepseek.com/",
       "site": "DeepSeek",
-      "checkedAt": "2026-08-21"
+      "checkedAt": "2026-12-14"
     },
     {
       "label": "DeepSeek API Pricing",
       "url": "https://api-docs.deepseek.com/quick_start/pricing",
       "site": "DeepSeek",
-      "checkedAt": "2026-08-21"
+      "checkedAt": "2026-12-14"
     }
   ],
   "seo": {

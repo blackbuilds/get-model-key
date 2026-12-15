@@ -6,7 +6,7 @@
   "cluster": "gemini",
   "pillarSlug": "gemini-api-key-complete-guide",
   "publishedAt": "2026-03-31",
-  "updatedAt": "2026-08-07",
+  "updatedAt": "2026-12-14",
   "readingMinutes": 7,
   "title": {
     "en": "Gemini API Code Quickstart: Python, Environment Variables and Errors",
@@ -219,13 +219,13 @@
       "label": "Gemini API Key Documentation",
       "url": "https://ai.google.dev/gemini-api/docs/api-key",
       "site": "Google AI for Developers",
-      "checkedAt": "2026-03-31"
+      "checkedAt": "2026-12-14"
     },
     {
       "label": "Gemini API Quickstart",
       "url": "https://ai.google.dev/gemini-api/docs/quickstart",
       "site": "Google AI for Developers",
-      "checkedAt": "2026-03-31"
+      "checkedAt": "2026-12-14"
     }
   ],
   "seo": {

@@ -2,89 +2,87 @@ import Link from 'next/link';
 import type { Lang } from '@/lib/shared';
 
 type GeminiModel = {
-  key: 'prism' | 'pulse' | 'lite';
+  key: 'carbon' | 'neon' | 'hydrogen';
   name: string;
   modelId: string;
   description: Record<Lang, string>;
   input: string;
   cachedInput: string;
   output: string;
-  batchInput: string;
-  batchOutput: string;
-  priorityInput: string;
-  priorityOutput: string;
+  freeTier: Record<Lang, string>;
   latestUpdate: string;
 };
 
 const MODELS: GeminiModel[] = [
   {
-    key: 'prism',
-    name: 'Gemini 3.6 Flash',
-    modelId: 'gemini-3.6-flash',
+    key: 'carbon',
+    name: 'Gemini 4 Carbon',
+    modelId: 'gemini-4-carbon',
     description: {
-      en: 'Google’s latest stable balance of speed and intelligence for agentic and multimodal work.',
-      zh: 'Google 最新稳定模型，在速度与智能之间取得平衡，适合智能体和多模态任务。',
+      en: 'Most capable Gemini 4 reasoning model for complex software engineering and long-horizon agents.',
+      zh: 'Gemini 4 中能力最强的推理模型，面向复杂软件工程与长程智能体。',
     },
-    input: '$1.50', cachedInput: '$0.15', output: '$7.50',
-    batchInput: '$0.75', batchOutput: '$3.75',
-    priorityInput: '$2.70', priorityOutput: '$13.50', latestUpdate: 'Jul 2026',
+    input: '$4.00', cachedInput: '$0.20', output: '$20.00',
+    freeTier: { en: 'Paid only', zh: '仅付费层' },
+    latestUpdate: 'Dec 2026',
   },
   {
-    key: 'pulse',
-    name: 'Gemini 3.5 Flash',
-    modelId: 'gemini-3.5-flash',
+    key: 'neon',
+    name: 'Gemini 4 Neon',
+    modelId: 'gemini-4-neon',
     description: {
-      en: 'Sustained frontier performance for agentic workflows and coding tasks.',
-      zh: '面向智能体工作流与编程任务，提供稳定持续的前沿性能。',
+      en: 'Frontier-level intelligence with faster end-to-end completion for coding and knowledge work.',
+      zh: '具备前沿智能，端到端完成更快，适合编程与知识工作。',
     },
-    input: '$1.50', cachedInput: '$0.15', output: '$9.00',
-    batchInput: '$0.75', batchOutput: '$4.50',
-    priorityInput: '$2.70', priorityOutput: '$16.20', latestUpdate: 'May 2026',
+    input: '$3.00', cachedInput: '$0.15', output: '$15.00',
+    freeTier: { en: 'Paid only', zh: '仅付费层' },
+    latestUpdate: 'Dec 2026',
   },
   {
-    key: 'lite',
-    name: 'Gemini 3.5 Flash-Lite',
-    modelId: 'gemini-3.5-flash-lite',
+    key: 'hydrogen',
+    name: 'Gemini 4 Hydrogen',
+    modelId: 'gemini-4-hydrogen',
     description: {
-      en: 'The fastest, most cost-efficient stable 3.5 model for high-throughput execution.',
-      zh: 'Gemini 3.5 系列中速度最快、成本最低的稳定模型，适合高吞吐执行。',
+      en: 'Everyday coding and agentic workflows with strong efficiency and a free tier.',
+      zh: '面向日常编程与智能体工作流，效率更高，并提供免费层。',
     },
-    input: '$0.30', cachedInput: '$0.03', output: '$2.50',
-    batchInput: '$0.15', batchOutput: '$1.25',
-    priorityInput: '$0.54', priorityOutput: '$4.50', latestUpdate: 'Jul 2026',
+    input: '$1.50', cachedInput: '$0.075', output: '$7.50',
+    freeTier: { en: 'Free + paid', zh: '免费 + 付费' },
+    latestUpdate: 'Dec 2026',
   },
 ];
 
 const COPY = {
   en: {
-    eyebrow: 'Google Gemini stable models', title: 'Intelligence across the spectrum',
-    intro: 'Start with 3.6 Flash for the latest balance, use 3.5 Flash for sustained frontier work, or scale with 3.5 Flash-Lite.',
-    modelId: 'Model ID', status: 'Status', stable: 'Stable', input: 'Input', cached: 'Cached input', output: 'Output',
-    batch: 'Batch / Flex', priority: 'Priority', inputLimit: 'Input limit', outputLimit: 'Output limit',
-    latestUpdate: 'Latest update', capabilities: 'Capabilities',
-    capabilityValue: 'Thinking, functions, code execution, file search, Search & Maps grounding, URL context, structured outputs, Computer use (Preview)',
+    eyebrow: 'Google Gemini 4 models', title: 'Intelligence across the spectrum',
+    intro: 'Start with Carbon for maximum reasoning, Neon for faster frontier work, or Hydrogen for efficient everyday agents. Gemini 3.8 Flash remains available as a Flash-tier option.',
+    modelId: 'Model ID', status: 'Availability', input: 'Input', cached: 'Cached input', output: 'Output',
+    inputLimit: 'Context window', outputLimit: 'Long-decode output',
+    latestUpdate: 'Latest update', capabilities: 'Notes',
+    capabilityValue: 'Thinking tokens billed as output. Implicit caching only on these Gemini 4 models. Argon routes to Carbon from Dec 15, 2026.',
     unit: 'USD per 1M tokens · Paid tier · Standard',
-    checked: 'Official Gemini Developer API snapshot checked August 10, 2026. Pricing may change.',
+    checked: 'Official Gemini Developer API snapshot checked December 14, 2026. Pricing may change.',
     full: 'Explore the complete Gemini pricing guide',
   },
   zh: {
-    eyebrow: 'Google Gemini 稳定模型', title: '覆盖不同负载的智能光谱',
-    intro: '最新综合能力选择 3.6 Flash，持续前沿任务选择 3.5 Flash，高吞吐低成本场景选择 3.5 Flash-Lite。',
-    modelId: '模型 ID', status: '状态', stable: '稳定版', input: '输入', cached: '缓存输入', output: '输出',
-    batch: 'Batch / Flex', priority: 'Priority', inputLimit: '输入上限', outputLimit: '输出上限',
-    latestUpdate: '最近更新', capabilities: '能力',
-    capabilityValue: 'Thinking、函数调用、代码执行、文件搜索、Search/Maps grounding、URL Context、结构化输出、Computer Use（预览）',
-    unit: '美元 / 百万 tokens · 付费层级 · Standard',
-    checked: 'Gemini Developer API 官方价格快照核验于 2026 年 8 月 10 日，价格可能变化。',
+    eyebrow: 'Google Gemini 4 模型', title: '覆盖不同负载的智能光谱',
+    intro: '最强推理选择 Carbon，更快的前沿任务选择 Neon，日常高效智能体选择 Hydrogen。Flash 档仍可使用 Gemini 3.8 Flash。',
+    modelId: '模型 ID', status: '可用性', input: '输入', cached: '缓存输入', output: '输出',
+    inputLimit: '上下文窗口', outputLimit: '长解码输出',
+    latestUpdate: '最近更新', capabilities: '说明',
+    capabilityValue: '思考 tokens 按输出计费。上述 Gemini 4 模型目前仅支持隐式缓存。Argon 自 2026-12-15 起转发至 Carbon。',
+    unit: '美元 / 百万 tokens · 付费层 · Standard',
+    checked: 'Gemini Developer API 官方价格快照核验于 2026 年 12 月 14 日，价格可能变化。',
     full: '查看完整 Gemini 定价指南',
   },
 } as const;
 
 function Spectrum({ model }: { model: GeminiModel }) {
+  const label = model.key === 'carbon' ? 'C' : model.key === 'neon' ? 'Ne' : 'H';
   return (
     <div className={`gemini-spectrum gemini-spectrum-${model.key}`} aria-hidden="true">
       <div className="gemini-grid" />
-      <div className="gemini-glyph"><span>{model.key === 'prism' ? '3.6' : model.key === 'pulse' ? '3.5' : 'Lite'}</span></div>
+      <div className="gemini-glyph"><span>{label}</span></div>
     </div>
   );
 }
@@ -112,7 +110,7 @@ export default function GoogleGeminiModels({ lang, compact = false }: { lang: La
 
             <dl className="mt-5 divide-y divide-white-06 border-y border-white-06 text-body-sm">
               <div className="flex items-center justify-between gap-4 py-3"><dt className="text-text-tertiary">{copy.modelId}</dt><dd><code className="rounded-md bg-white-06 px-2 py-1 font-mono text-xs text-text-primary">{model.modelId}</code></dd></div>
-              <div className="flex items-center justify-between gap-4 py-3"><dt className="text-text-tertiary">{copy.status}</dt><dd className="rounded-full border border-[#34a853]/30 bg-[#34a853]/10 px-2 py-0.5 text-xs font-semibold text-[#7bd991]">{copy.stable}</dd></div>
+              <div className="flex items-center justify-between gap-4 py-3"><dt className="text-text-tertiary">{copy.status}</dt><dd className="rounded-full border border-[#34a853]/30 bg-[#34a853]/10 px-2 py-0.5 text-xs font-semibold text-[#7bd991]">{model.freeTier[lang]}</dd></div>
             </dl>
 
             <dl className="mt-4 grid grid-cols-3 gap-2">
@@ -123,9 +121,7 @@ export default function GoogleGeminiModels({ lang, compact = false }: { lang: La
 
             <dl className="mt-4 divide-y divide-white-06 border-y border-white-06 text-body-sm">
               {[
-                [copy.batch, `${model.batchInput} / ${model.batchOutput}`],
-                [copy.priority, `${model.priorityInput} / ${model.priorityOutput}`],
-                [copy.inputLimit, '1,048,576'], [copy.outputLimit, '65,536'],
+                [copy.inputLimit, '1M'], [copy.outputLimit, 'Up to 1M'],
                 [copy.latestUpdate, model.latestUpdate], [copy.capabilities, copy.capabilityValue],
               ].map(([label, value]) => (
                 <div key={label} className="flex items-start justify-between gap-5 py-3"><dt className="shrink-0 text-text-tertiary">{label}</dt><dd className="text-right font-medium text-text-primary">{value}</dd></div>

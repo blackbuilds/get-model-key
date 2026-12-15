@@ -6,7 +6,7 @@
   "cluster": "openai",
   "pillarSlug": "openai-api-key-complete-guide",
   "publishedAt": "2026-07-15",
-  "updatedAt": "2026-08-07",
+  "updatedAt": "2026-12-14",
   "readingMinutes": 8,
   "title": {
     "en": "How to Get an OpenAI API Key (2026 Step-by-Step Guide)",
@@ -123,10 +123,10 @@
       },
       "paragraphs": {
         "en": [
-          "Install the official OpenAI Python SDK and make your first call. The example below uses GPT-4o-mini, which is the most cost-effective model for general tasks."
+          "Install the official OpenAI Python SDK and make your first call. The example below uses GPT-4o-mini, which is the most cost-effective model for general tasks. To call the current flagship instead, set the model to gpt-6.3-astra; [[guide:gpt-6-3-astra-api-key-setup-2026|the GPT-6.3 Astra API key guide]] shows Python, JavaScript, and cURL examples."
         ],
         "zh": [
-          "安装 OpenAI 官方 Python SDK 并发送第一个请求。以下示例使用 GPT-4o-mini，这是通用任务中最具性价比的模型。"
+          "安装 OpenAI 官方 Python SDK 并发送第一个请求。以下示例使用 GPT-4o-mini，这是通用任务中最具性价比的模型。如需改为调用当前旗舰模型，请将 model 设为 gpt-6.3-astra；[[guide:gpt-6-3-astra-api-key-setup-2026|GPT-6.3 Astra API Key 教程]] 提供了 Python、JavaScript 和 cURL 示例。"
         ]
       },
       "codeBlocks": [
@@ -227,19 +227,19 @@
       "label": "OpenAI Platform",
       "url": "https://platform.openai.com/",
       "site": "OpenAI",
-      "checkedAt": "2026-07-29"
+      "checkedAt": "2026-12-14"
     },
     {
       "label": "OpenAI API Documentation",
       "url": "https://platform.openai.com/docs",
       "site": "OpenAI",
-      "checkedAt": "2026-07-29"
+      "checkedAt": "2026-12-14"
     },
     {
       "label": "OpenAI API Pricing",
       "url": "https://openai.com/api/pricing/",
       "site": "OpenAI",
-      "checkedAt": "2026-07-29"
+      "checkedAt": "2026-12-14"
     }
   ],
   "seo": {

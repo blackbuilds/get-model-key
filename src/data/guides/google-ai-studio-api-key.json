@@ -6,7 +6,7 @@
   "cluster": "gemini",
   "pillarSlug": "gemini-api-key-complete-guide",
   "publishedAt": "2026-07-25",
-  "updatedAt": "2026-08-07",
+  "updatedAt": "2026-12-14",
   "readingMinutes": 7,
   "title": {
     "en": "Google AI Studio Key Management: Projects, Auth Keys and Security",
@@ -122,12 +122,12 @@
       },
       "paragraphs": {
         "en": [
-          "Google AI Studio provides a free tier for the Gemini API that is generous enough for development, testing, and small projects. The free tier includes access to all available Gemini models, including Gemini 2.5 Pro and Gemini 2.5 Flash.",
+          "Google AI Studio provides a free tier for the Gemini API that is generous enough for development, testing, and small projects. The free tier includes access to all available Gemini models, including Gemini 4 Pro and Gemini 4 Flash.",
           "The free tier has per-minute rate limits (typically 15 requests per minute for most models) but does not impose a daily cap. This makes it well-suited for iterative development where you need to test prompts and adjust parameters repeatedly.",
           "When you need higher rate limits or are ready for production, you can upgrade to the paid tier by enabling billing in Google Cloud. Paid pricing is per million tokens, with separate rates for input and output tokens. Prompt caching is also available at a discount on supported models. To choose the right model for your workload, see our [[guide:gemini-models-comparison|Gemini models comparison]]. And for a detailed walkthrough of both key creation methods, the [[guide:how-to-get-gemini-api-key|step-by-step key guide]] covers AI Studio and Vertex AI side by side."
         ],
         "zh": [
-          "Google AI Studio 为 Gemini API 提供了免费额度，足够用于开发、测试和小型项目。免费额度包括对所有可用 Gemini 模型的访问，包括 Gemini 2.5 Pro 和 Gemini 2.5 Flash。",
+          "Google AI Studio 为 Gemini API 提供了免费额度，足够用于开发、测试和小型项目。免费额度包括对所有可用 Gemini 模型的访问，包括 Gemini 4 Pro 和 Gemini 4 Flash。",
           "免费额度有每分钟速率限制（大多数模型通常每分钟 15 次请求），但没有每日上限。这非常适合需要反复测试提示词和调整参数的迭代开发。",
           "当你需要更高速率限制或准备投入生产时，可以在 Google Cloud 中启用计费升级到付费版。付费版按百万 token 计费，输入和输出 token 分别定价。支持的模型还提供提示缓存折扣。如需选择适合你工作负载的模型，请参阅我们的 [[guide:gemini-models-comparison|Gemini 模型对比]]。如需两种密钥创建方式的详细说明，[[guide:how-to-get-gemini-api-key|逐步密钥指南]] 并列介绍了 AI Studio 和 Vertex AI。"
         ]
@@ -223,8 +223,8 @@
         "zh": "用 Google AI Studio API Key 可以访问哪些模型？"
       },
       "answer": {
-        "en": "A Google AI Studio API key gives you access to all available Gemini models, including Gemini 2.5 Pro, Gemini 2.5 Flash, and Gemini 2.5 Flash-Lite. The same key works across all models, and you specify the model name in your API request.",
-        "zh": "Google AI Studio API Key 可以访问所有可用的 Gemini 模型，包括 Gemini 2.5 Pro、Gemini 2.5 Flash 和 Gemini 2.5 Flash-Lite。同一个 Key 适用于所有模型，在 API 请求中指定模型名称即可。"
+        "en": "A Google AI Studio API key gives you access to all available Gemini models, including Gemini 4 Pro, Gemini 4 Flash, and Gemini 4 Flash-Lite. The same key works across all models, and you specify the model name in your API request.",
+        "zh": "Google AI Studio API Key 可以访问所有可用的 Gemini 模型，包括 Gemini 4 Pro、Gemini 4 Flash 和 Gemini 4 Flash-Lite。同一个 Key 适用于所有模型，在 API 请求中指定模型名称即可。"
       }
     },
     {
@@ -243,25 +243,25 @@
       "label": "Google AI Studio",
       "url": "https://aistudio.google.com/",
       "site": "Google",
-      "checkedAt": "2026-07-29"
+      "checkedAt": "2026-12-14"
     },
     {
       "label": "Gemini API Documentation",
       "url": "https://ai.google.dev/gemini-api/docs",
       "site": "Google AI for Developers",
-      "checkedAt": "2026-07-29"
+      "checkedAt": "2026-12-14"
     },
     {
       "label": "Gemini API Pricing",
       "url": "https://ai.google.dev/gemini-api/docs/pricing",
       "site": "Google AI for Developers",
-      "checkedAt": "2026-07-29"
+      "checkedAt": "2026-12-14"
     },
     {
       "label": "Google Gen AI SDK",
       "url": "https://ai.google.dev/gemini-api/docs/sdks",
       "site": "Google AI for Developers",
-      "checkedAt": "2026-07-29"
+      "checkedAt": "2026-12-14"
     }
   ],
   "seo": {
